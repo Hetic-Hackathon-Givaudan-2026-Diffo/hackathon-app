@@ -5,7 +5,10 @@ info:
   description: >
     Contrat entre le front (web/) et l'API (api/). Fondation : les routes des
     écrans s'ajoutent une par une, par pull request, une fois les maquettes
-    validées. Toutes les données sont simulées.
+    validées. Toutes les données sont simulées. Toute adresse sous /api qui
+    n'est pas décrite ici répond 404 (voir components/responses/RouteInconnue),
+    et toute erreur non prévue répond 500 (ErreurInterne), avec le schéma
+    Erreur.
 servers:
   - url: http://localhost:3000
     description: API dans le dev container
@@ -30,6 +33,8 @@ paths:
                   status:
                     type: string
                     example: ok
+        '500':
+          $ref: '#/components/responses/ErreurInterne'
         '503':
           description: La base de données ne répond pas
           content:
@@ -86,6 +91,8 @@ paths:
                 $ref: '#/components/schemas/Erreur'
               example:
                 erreur: 'Période inconnue : 2y. Valeurs possibles : 1m, 6m, 12m, 36m, all'
+        '500':
+          $ref: '#/components/responses/ErreurInterne'
         '503':
           description: La base de données ne répond pas
           content:
@@ -124,6 +131,8 @@ paths:
                 $ref: '#/components/schemas/Erreur'
               example:
                 erreur: 'Tube introuvable : vanille-fumee'
+        '500':
+          $ref: '#/components/responses/ErreurInterne'
         '503':
           description: La base de données ne répond pas
           content:
@@ -132,6 +141,25 @@ paths:
                 $ref: '#/components/schemas/Erreur'
 
 components:
+  responses:
+    RouteInconnue:
+      description: >
+        Adresse sous /api absente de ce contrat. Les adresses hors /api sont
+        laissées au front.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erreur'
+          example:
+            erreur: 'Route inconnue : GET /api/inconnue'
+    ErreurInterne:
+      description: Erreur non prévue de l'API
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erreur'
+          example:
+            erreur: "Erreur interne de l'API"
   schemas:
     Verdict:
       description: Classement d'un tube ou d'une goutte
