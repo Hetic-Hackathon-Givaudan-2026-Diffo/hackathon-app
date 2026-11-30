@@ -3,6 +3,7 @@ import express, {
   type Request,
   type Response,
 } from 'express';
+import path from 'node:path';
 import pg from 'pg';
 import { createPgTubeCatalog } from './infrastructure/pgTubeCatalog.js';
 import { createPgTubeReader } from './infrastructure/pgTubeReader.js';
@@ -15,7 +16,7 @@ try {
   // Pas de .env : on garde l'environnement tel quel
 }
 
-const { DATABASE_URL } = process.env;
+const { DATABASE_URL, STATIC_DIR } = process.env;
 const PORT = Number(process.env.PORT ?? 3000);
 
 const db = new pg.Pool({ connectionString: DATABASE_URL });
@@ -45,6 +46,17 @@ app.use('/api', (req, res) => {
     .status(404)
     .json({ erreur: `Route inconnue : ${req.method} ${req.originalUrl}` });
 });
+
+// En production, l'API sert aussi le front construit (voir Dockerfile).
+// En dev, STATIC_DIR n'est pas défini : Vite sert le front sur le port 5173.
+if (STATIC_DIR) {
+  const staticDir = path.resolve(STATIC_DIR);
+  app.use(express.static(staticDir));
+  // Le front lit l'adresse (/tubes/:slug) : un rechargement renvoie index.html
+  app.get(/^\/(?!api(?:\/|$))/, (_req, res) => {
+    res.sendFile(path.join(staticDir, 'index.html'));
+  });
+}
 
 /** Code HTTP 4xx porté par une erreur Express (JSON mal formé, corps trop gros). */
 function clientStatus(error: unknown): number | null {
