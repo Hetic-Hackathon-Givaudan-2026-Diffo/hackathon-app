@@ -4,7 +4,7 @@ API Express et front Vite en TypeScript, avec une usine en 3D (React Three Fiber
 
 ## Lancer (dans le dev container)
 
-- `npm run dev` : API sur le port 3000, front sur le port 5173. Pages : `/combinee/` (version principale), `/v2-2d/` (repli en 2D), `/v2-3d/`, `/combinee/presentoir/`.
+- `npm run dev` : API sur le port 3000, front sur le port 5173. Pages : `/` (version principale, aussi servie en `/combinee/` pour les anciens liens), `/v2-2d/` (repli en 2D), `/v2-3d/`, `/combinee/presentoir/`.
 - `curl -s localhost:3000/api/health` répond `"status":"ok"`.
 - Avant de finir : `npm run lint && npm run format:check && npm run build`, comme la CI `qualite`.
 

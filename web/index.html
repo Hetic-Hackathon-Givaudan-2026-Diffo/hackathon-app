@@ -5,12 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- En ligne mais non répertorié : aucun moteur de recherche n'indexe le site (adr D5, article 10 du règlement) -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <!-- L'accueil envoie directement sur la version combinée ; /v2-2d/ reste disponible comme repli -->
-    <meta http-equiv="refresh" content="0; url=combinee/" />
     <title>TrendLab</title>
+    <style>
+      html,
+      body,
+      #racine {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        background: #ead9c6;
+        overflow: hidden;
+      }
+    </style>
   </head>
   <body>
-    <p><a href="combinee/">Ouvrir TrendLab</a></p>
-    <p><small>Données simulées.</small></p>
+    <div id="racine"></div>
+    <script type="module" src="/src/combinee/main.tsx"></script>
   </body>
 </html>
