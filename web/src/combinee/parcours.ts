@@ -1,5 +1,6 @@
 import { estLaboPresent, type Lieu } from '../batiment/plan';
 import { monde } from '../chaine/programmes';
+import { CLASSEMENT } from '../donnees/opportunites';
 
 // Les commandes du parcours d'un signal (menu « Les coulisses ») : lancer, pause, étape précédente et suivante, saut à
 // une étape, arrêt.
@@ -29,11 +30,12 @@ export const etapeDeLieu = (l: Lieu): number =>
           ? 4
           : 1;
 
+// L'étape 4 mène au labo du meilleur produit (avec les données du pipeline, un labo peut n'avoir aucun produit).
 export const lieuDeLEtape: Record<number, Lieu> = {
   1: 'mine',
   2: 'garde-fous',
   3: 'juges',
-  4: 'labo-sucre',
+  4: CLASSEMENT[0]?.labo ?? 'labo-sucre',
 };
 
 // Où en est le parcours : l'étape en cours, et s'il est fini (le signal est arrivé).

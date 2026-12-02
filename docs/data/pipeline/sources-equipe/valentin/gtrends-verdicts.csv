@@ -1,0 +1,11 @@
+produit,terme,tube,zone,debut,fin,statut,verdict,regle,fiabilite,raisons
+chamoy_pickle,,,,2021-12,2026-11,classee,buzz,declin,1.0,"moyenne de la dernière année 3 sur 100, contre 11 la première année : perte de 69% | sommet en 2024-01, le niveau n'y est jamais revenu"
+crookie,,,,2021-12,2026-11,classee,buzz,retombee,1.0,"moyenne de la dernière année 8 sur 100, contre 0 la première année, mais la meilleure année était à 20 sur 100 | la dernière année n'en garde que 39% : la montée est retombée | sommet en 2024-04, il y a 31 mois"
+grimace_shake,,,,2021-12,2026-11,classee,buzz,retombee,1.0,"moyenne de la dernière année 1 sur 100, contre 0 la première année, mais la meilleure année était à 8 sur 100 | la dernière année n'en garde que 10% : la montée est retombée | sommet en 2023-07, il y a 40 mois"
+hojicha,,,,2021-12,2026-11,classee,durable,croissance,1.0,"moyenne de la dernière année 82 sur 100, contre 15 la première année : 5.4 fois plus haut | la dernière année tient à 100% de la meilleure année"
+hot_honey,,,,2021-12,2026-11,classee,durable,croissance,1.0,"moyenne de la dernière année 81 sur 100, contre 24 la première année : 3.4 fois plus haut | la dernière année tient à 100% de la meilleure année"
+lunchly,,,,2021-12,2026-11,classee,buzz,retombee,1.0,"moyenne de la dernière année 1 sur 100, contre 0 la première année, mais la meilleure année était à 11 sur 100 | la dernière année n'en garde que 13% : la montée est retombée | sommet en 2024-10, il y a 25 mois"
+matcha,,,,2021-12,2026-11,classee,durable,croissance,1.0,"moyenne de la dernière année 81 sur 100, contre 21 la première année : 3.8 fois plus haut | la dernière année tient à 100% de la meilleure année"
+prime_drink,,,,2021-12,2026-11,classee,buzz,declin,1.0,"moyenne de la dernière année 6 sur 100, contre 14 la première année : perte de 56% | sommet en 2023-03, le niveau n'y est jamais revenu"
+smash_burger,,,,2021-12,2026-11,classee,durable,croissance,1.0,"moyenne de la dernière année 73 sur 100, contre 16 la première année : 4.6 fois plus haut | la dernière année tient à 100% de la meilleure année"
+yuzu,,,,2021-12,2026-11,classee,durable,fort,1.0,les 3 derniers mois sont à 53% du sommet (2023-06) | 60 mois sur 60 au-dessus de 40% du sommet

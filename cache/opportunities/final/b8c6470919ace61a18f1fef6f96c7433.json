@@ -1,0 +1,75 @@
+{
+  "trend": "yuzu",
+  "ideas": [
+    {
+      "trend": "yuzu",
+      "name": "Thé vert à la pêche et yuzu",
+      "lab": "labo-boissons",
+      "sub_category": "Thés et infusions de plantes",
+      "flavors": [
+        {
+          "name": "Zeste de yuzu",
+          "code": "AR-AGR-0087",
+          "in_catalogue": true,
+          "color": "#F3E3A0"
+        },
+        {
+          "name": "Citron de Sicile",
+          "code": "AR-AGR-0152",
+          "in_catalogue": true,
+          "color": "#F6EBAF"
+        }
+      ],
+      "ingredients": [
+        "Feuille de thé vert",
+        "Purée de pêche",
+        "Zeste de yuzu",
+        "Citron de Sicile"
+      ],
+      "differentiation": "Les thés verts restent classiques : ce thé apporte une touche de fraîcheur et de douceur inédite.",
+      "actions": [
+        "Vérifier la disponibilité des purées de pêche chez les fournisseurs",
+        "Proposer le brief au labo Boissons pour un client de thé",
+        "Tester la stabilité du goût et de la couleur en infusion"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    {
+      "trend": "yuzu",
+      "name": "Yaourt aux pétales de yuzu",
+      "lab": "labo-laitiers",
+      "sub_category": "Yaourts",
+      "flavors": [
+        {
+          "name": "Zeste de yuzu",
+          "code": "AR-AGR-0087",
+          "in_catalogue": true,
+          "color": "#F3E3A0"
+        },
+        {
+          "name": "Rose de Damas",
+          "code": "AR-FLE-0423",
+          "in_catalogue": true,
+          "color": "#F1C6D3"
+        }
+      ],
+      "ingredients": [
+        "Lait entier",
+        "Pétales de yuzu",
+        "Crème fraîche",
+        "Sirop de rose"
+      ],
+      "differentiation": "Les yaourts classiques restent doux et crémeux : ce yaourt apporte une touche florale et citronnée.",
+      "actions": [
+        "Vérifier la disponibilité des pétales de yuzu en fournisseur",
+        "Présenter le brief à des marques de yaourts premium",
+        "Tester la stabilité de la couleur et du goût en conservation"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    }
+  ]
+}

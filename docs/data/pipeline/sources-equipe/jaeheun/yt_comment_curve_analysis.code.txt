@@ -1,0 +1,194 @@
+### [markdown 0]
+# YOUTUBE CURVE ANALYSIS
+
+### [markdown 1]
+# We will analalyze the number of comments per month
+
+### [code 2]
+from pathlib import Path
+import pandas as pd
+
+### [code 3]
+import pandas as pd
+from pathlib import Path
+
+folder = Path("raw_data/product_yt_comments")
+
+df_chamoy_pickle = pd.read_csv(folder / "chamoy_pickle_top_to_keep_comments.csv")
+df_crookie       = pd.read_csv(folder / "crookie_top_to_keep_comments.csv")
+df_grimace_shake = pd.read_csv(folder / "grimace_shake_top_to_keep_comments.csv")
+df_hojicha       = pd.read_csv(folder / "hojicha_top_to_keep_comments.csv")
+df_hot_honey     = pd.read_csv(folder / "hot_honey_top_to_keep_comments.csv")
+df_lunchly       = pd.read_csv(folder / "lunchly_top_to_keep_comments.csv")
+df_matcha        = pd.read_csv(folder / "matcha_top_to_keep_comments.csv")
+df_prime_drink   = pd.read_csv(folder / "prime_drink_top_to_keep_comments.csv")
+df_smash_burger  = pd.read_csv(folder / "smash_burger_top_to_keep_comments.csv")
+df_yuzu          = pd.read_csv(folder / "yuzu_citrus_top_to_keep_comments.csv")
+
+### [code 4]
+df_chamoy_pickle.head()
+
+### [code 5]
+# for all df remove the text column 
+# and ensure that the column date is in date format with YYYY-MM
+for df in [df_chamoy_pickle, df_crookie, df_grimace_shake, df_hojicha, df_hot_honey, df_lunchly, df_matcha, df_prime_drink, df_smash_burger, df_yuzu]:
+    df.drop(columns=['text'], inplace=True)
+    df['date'] = pd.to_datetime(df['date']).dt.to_period('M')
+
+df_yuzu.head()
+
+### [code 6]
+def comments_per_month(df):
+    return (
+        df.groupby(["product", "date"])
+          .size()
+          .reset_index(name="number_of_comments")
+          .sort_values("date")
+    )
+
+### [code 7]
+df_chamoy_pickle_monthly = comments_per_month(df_chamoy_pickle)
+df_crookie_monthly       = comments_per_month(df_crookie)
+df_grimace_shake_monthly = comments_per_month(df_grimace_shake)
+df_hojicha_monthly       = comments_per_month(df_hojicha)
+df_hot_honey_monthly     = comments_per_month(df_hot_honey)
+df_lunchly_monthly       = comments_per_month(df_lunchly)
+df_matcha_monthly        = comments_per_month(df_matcha)
+df_prime_drink_monthly   = comments_per_month(df_prime_drink)
+df_smash_burger_monthly  = comments_per_month(df_smash_burger)
+df_yuzu_monthly          = comments_per_month(df_yuzu)
+
+df_matcha_monthly.head()
+
+
+### [code 8]
+import matplotlib.pyplot as plt
+
+### [code 9]
+
+monthly = {
+    "chamoy_pickle": df_chamoy_pickle_monthly,
+    "crookie":       df_crookie_monthly,
+    "grimace_shake": df_grimace_shake_monthly,
+    "hojicha":       df_hojicha_monthly,
+    "hot_honey":     df_hot_honey_monthly,
+    "lunchly":       df_lunchly_monthly,
+    "matcha":        df_matcha_monthly,
+    "prime_drink":   df_prime_drink_monthly,
+    "smash_burger":  df_smash_burger_monthly,
+    "yuzu":          df_yuzu_monthly,
+}
+
+fig, axes = plt.subplots(5, 2, figsize=(14, 18))
+
+for ax, (name, df) in zip(axes.flat, monthly.items()):
+    x = df["date"].dt.to_timestamp()
+    ax.plot(x, df["number_of_comments"], marker="o", markersize=3)
+    ax.set_title(name)
+    ax.set_ylabel("comments / month")
+    ax.grid(alpha=0.3)
+    ax.tick_params(axis="x", rotation=45)
+
+plt.tight_layout()
+plt.show()
+
+### [code 10]
+import pandas as pd
+from pathlib import Path
+
+# =====================================================================
+# SETTINGS: the only numbers you might want to change
+# =====================================================================
+RECENT_MONTHS = 6    # the last 6 months count as "now"
+PAST_MONTHS   = 12   # the 12 months before that count as "before"
+TREND_GROWTH  = 1.5  # "now" must be at least 1.5x "before" to be called a TREND
+SPIKE_RATIO   = 5    # the biggest month must be at least 5x a normal month to be called a BUZZ
+MIN_VOLUME    = 50   # fewer than this per month means too little data to judge
+
+# Folder where the CSV files will be saved (created automatically if it doesn't exist)
+OUTPUT_FOLDER = Path("../youtube_comments_curves_verdicts")
+OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
+
+
+# =====================================================================
+# STEP 1: turn a dataframe into a clean "one value per month" list
+# =====================================================================
+def to_monthly_series(df, date_col="date", value_col="number_of_comments"):
+    # Take the date column
+    dates = df[date_col]
+
+    # The dates can come in different formats, so we make them all the same:
+    if isinstance(dates.dtype, pd.PeriodDtype):
+        # Case 1: pandas "Period" dates (like your YouTube data) -> normal dates
+        dates = dates.dt.to_timestamp()
+    else:
+        # Case 2: text like "2026-12" or "2026-12-01T03:58:32Z"
+        # -> keep only the first 7 characters "YYYY-MM" and read them as a date
+        dates = pd.to_datetime(dates.astype(str).str[:7], format="%Y-%m")
+
+    # Build a list of values indexed by month.
+    # groupby + sum merges any duplicate months; sort_index puts them in order.
+    s = pd.Series(df[value_col].values, index=dates).groupby(level=0).sum().sort_index()
+
+    # The current month is not finished yet, so it always looks like a drop.
+    # We stop at the last complete month (e.g. today is December -> stop at November).
+    last_full_month = pd.Timestamp.today().to_period("M").to_timestamp() - pd.offsets.MonthBegin(1)
+
+    # Create every month from the first one to the last complete month,
+    # and put 0 for the months with no data (otherwise those months would just be missing)
+    all_months = pd.date_range(s.index.min(), last_full_month, freq="MS")
+    return s.reindex(all_months, fill_value=0)
+
+
+# =====================================================================
+# STEP 2: decide trend (1), buzz (0) or can't say (-1)
+# =====================================================================
+def get_verdict(s):
+    # Not enough months of history to compare "now" with "before" -> can't say
+    if len(s) < RECENT_MONTHS + PAST_MONTHS:
+        return -1
+
+    # Median = the "middle" value. Unlike the average, one huge month barely changes it,
+    # so it shows the normal level and ignores single spikes.
+    now     = s.iloc[-RECENT_MONTHS:].median()                               # normal level now
+    before  = s.iloc[-(RECENT_MONTHS + PAST_MONTHS):-RECENT_MONTHS].median() # normal level before
+    typical = s.median()                                                     # normal level over all time
+    peak    = s.max()                                                        # biggest month ever
+
+    # Rule 1: even the biggest month is tiny -> too little data -> can't say
+    if peak < 2 * MIN_VOLUME:
+        return -1
+
+    # Rule 2: TREND = the normal level keeps going up.
+    # (+1 avoids dividing by zero when a value is 0)
+    growth = (now + 1) / (before + 1)
+    if growth >= TREND_GROWTH and now >= MIN_VOLUME:
+        return 1
+
+    # Rule 3: BUZZ = one month was far above normal, but the normal level didn't rise
+    spike = (peak + 1) / (typical + 1)
+    if spike >= SPIKE_RATIO:
+        return 0
+
+    # Nothing clear: flat curve, slow decline, etc. -> can't say
+    return -1
+
+
+# =====================================================================
+# STEP 3: run it on every product and save one CSV per product
+# =====================================================================
+for name, df in monthly.items():
+    # Use the product name stored inside the data (e.g. "yuzu_citrus"),
+    # so it matches the names in your other files when you combine them later
+    product = df["product"].iloc[0] if "product" in df.columns else name
+
+    series  = to_monthly_series(df)   # step 1
+    verdict = get_verdict(series)     # step 2
+
+    # Make a tiny table with one row: product + verdict
+    result = pd.DataFrame({"product": [product], "verdict": [verdict]})
+
+    # Save it, e.g. output_verdicts/youtube_comments/matcha_verdict.csv
+    result.to_csv(OUTPUT_FOLDER / f"{product}_yt_comment_curve_verdict.csv", index=False)
+
+    print(f"{product:15} -> {verdict}")

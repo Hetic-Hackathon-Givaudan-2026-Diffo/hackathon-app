@@ -1,0 +1,40 @@
+{
+  "trend": "hot_honey",
+  "ideas": [
+    {
+      "trend": "hot_honey",
+      "name": "Snack de patate douce au miel pimenté",
+      "lab": "labo-snacks",
+      "sub_category": "Snacks « meilleurs pour la santé »",
+      "flavors": [
+        {
+          "name": "Miel de fleurs",
+          "code": "AR-SUC-1023",
+          "in_catalogue": true,
+          "color": "#F3DCA2"
+        },
+        {
+          "name": "Piment de Cayenne",
+          "code": "AR-EPI-0603",
+          "in_catalogue": true,
+          "color": "#EDB3AA"
+        }
+      ],
+      "ingredients": [
+        "Patate douce rôtie",
+        "Miel de fleurs",
+        "Piment de Cayenne",
+        "Huile de tournesol"
+      ],
+      "differentiation": "Les snacks salés restent classiques : ce snack allie douceur et chaleur pour un goût plus raffiné.",
+      "actions": [
+        "Vérifier la disponibilité des patates douces en provenance bio",
+        "Proposer le brief au laboratoire de snacks santé",
+        "Tester la stabilité du miel pimenté à la cuisson"
+      ],
+      "lead_time": "6 à 12 mois",
+      "written_by_ai": true,
+      "fallback": false
+    }
+  ]
+}

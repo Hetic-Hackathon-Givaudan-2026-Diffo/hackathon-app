@@ -1,0 +1,68 @@
+{
+  "origine": "pipeline",
+  "mention": "Tendances : données réelles (GDELT, Google Trends, YouTube). Produit et catalogue d’arômes simulés.",
+  "etapes": [
+    {
+      "numero": 1,
+      "nom": "Les signaux",
+      "phrase": "On lit la presse mondiale (GDELT), les recherches Google et les commentaires YouTube.",
+      "chiffre": "361 553 données comptées"
+    },
+    {
+      "numero": 2,
+      "nom": "Le tri",
+      "phrase": "Chaque donnée est rangée sous sa tendance ; le hors sujet est écarté.",
+      "chiffre": "881 commentaires et 30 articles lus par l’IA"
+    },
+    {
+      "numero": 3,
+      "nom": "L’analyse",
+      "phrase": "Chaque source donne un signal par tendance ; on les croise : durable, à confirmer ou buzz.",
+      "chiffre": "10 tendances jugées"
+    },
+    {
+      "numero": 4,
+      "nom": "Le score",
+      "phrase": "Le calcul : chaque produit reçoit une note sur 100, critère par critère.",
+      "chiffre": "8 produits notés"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "GDELT (presse mondiale)",
+      "court": "GDELT",
+      "forme": "sphere",
+      "pourquoi": "le globe : la presse du monde entier",
+      "regle": "données publiques (BigQuery et API)",
+      "volumeJour": 15
+    },
+    {
+      "nom": "Google Trends (recherches)",
+      "court": "Google Trends",
+      "forme": "cone",
+      "pourquoi": "la flèche des recherches qui montent",
+      "regle": "export fait à la main",
+      "volumeJour": 1
+    },
+    {
+      "nom": "YouTube (commentaires)",
+      "court": "YouTube",
+      "forme": "cube",
+      "pourquoi": "l’écran des vidéos",
+      "regle": "API publique",
+      "volumeJour": 181
+    }
+  ],
+  "chiffres": {
+    "donneesLues": 361553,
+    "commentaires": 330884,
+    "articles": 28059,
+    "tendancesJugees": 10,
+    "produitsNotes": 8,
+    "verdicts": {
+      "durable": 4,
+      "a-confirmer": 1,
+      "buzz": 5
+    }
+  }
+}

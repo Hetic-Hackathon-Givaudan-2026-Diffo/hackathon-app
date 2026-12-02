@@ -1,0 +1,13 @@
+{
+  "signals_read": 361740,
+  "comments": 331054,
+  "articles": 28066,
+  "source_volumes": {
+    "google_trends": 2620,
+    "gdelt": 28066,
+    "youtube": 331054
+  },
+  "period_days": 1826,
+  "trends_judged": 4,
+  "products_scored": 5
+}

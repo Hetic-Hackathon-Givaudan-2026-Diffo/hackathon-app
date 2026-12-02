@@ -292,6 +292,10 @@ export default function AppCombinee() {
         <header className="hud-haut">
           <div className="marque">
             <h1>TrendLab</h1>
+            <p className="mention-donnees">
+              Tendances : données réelles (Google Trends, GDELT, YouTube).
+              Catalogue d’arômes simulé.
+            </p>
             <LesCoulisses
               lieu={lieu}
               suivi={suivi}
@@ -406,23 +410,25 @@ export default function AppCombinee() {
           }
         />
       )}
-      <VolProduit
-        produit={pOuvert ?? CLASSEMENT[0]}
-        phase={vol && pOuvert ? vol.phase : 'repos'}
-        onPret={() => setVol((v) => (v ? { ...v, pret: true } : v))}
-        onRevele={() => setRevele(true)}
-        onArrive={() => {
-          const ferme = fermetureDemandee.current;
-          fermetureDemandee.current = false;
-          setVol((v) =>
-            v ? { ...v, phase: ferme ? 'retour' : 'fenetre' } : v,
-          );
-        }}
-        onFini={() => {
-          setOuvert(null);
-          razVol();
-        }}
-      />
+      {(pOuvert ?? CLASSEMENT[0]) && (
+        <VolProduit
+          produit={pOuvert ?? CLASSEMENT[0]}
+          phase={vol && pOuvert ? vol.phase : 'repos'}
+          onPret={() => setVol((v) => (v ? { ...v, pret: true } : v))}
+          onRevele={() => setRevele(true)}
+          onArrive={() => {
+            const ferme = fermetureDemandee.current;
+            fermetureDemandee.current = false;
+            setVol((v) =>
+              v ? { ...v, phase: ferme ? 'retour' : 'fenetre' } : v,
+            );
+          }}
+          onFini={() => {
+            setOuvert(null);
+            razVol();
+          }}
+        />
+      )}
     </>
   );
 }
