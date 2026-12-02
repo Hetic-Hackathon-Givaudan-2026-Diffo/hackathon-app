@@ -1,0 +1,81 @@
+{
+  "trend": "smash_burger",
+  "ideas": [
+    {
+      "trend": "smash_burger",
+      "name": "Burger Smash au bœuf grillé",
+      "lab": "labo-sale",
+      "sub_category": "Plats préparés",
+      "flavors": [
+        {
+          "name": "Bœuf grillé",
+          "code": "AR-VIA-1348",
+          "in_catalogue": true,
+          "color": "#D6B5A8"
+        },
+        {
+          "name": "Oignon caramélisé",
+          "code": "AR-UMA-1222",
+          "in_catalogue": true,
+          "color": "#ECD3B0"
+        }
+      ],
+      "ingredients": [
+        "Viande de bœuf hachée",
+        "Oignon caramélisé",
+        "Beurre salé",
+        "Pain de campagne"
+      ],
+      "differentiation": "Les burgers restent classiques : ce produit apporte une texture croustillante et une saveur de bœuf grillé intense.",
+      "actions": [
+        "Vérifier la disponibilité du pain de campagne chez les fournisseurs",
+        "Présenter le brief au laboratoire de bœuf grillé",
+        "Tester la tenue de la texture croustillante en cuisson"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    {
+      "trend": "smash_burger",
+      "name": "Snack bœuf smash bio",
+      "lab": "labo-snacks",
+      "sub_category": "Snacks « meilleurs pour la santé »",
+      "flavors": [
+        {
+          "name": "Bœuf grillé",
+          "code": "AR-VIA-1348",
+          "in_catalogue": true,
+          "color": "#D6B5A8"
+        },
+        {
+          "name": "Paprika fumé",
+          "code": "AR-EPI-0687",
+          "in_catalogue": true,
+          "color": "#E8B9A8"
+        },
+        {
+          "name": "Cacahuète grillée",
+          "code": "AR-COQ-1131",
+          "in_catalogue": true,
+          "color": "#E5CBA6"
+        }
+      ],
+      "ingredients": [
+        "Purée de bœuf",
+        "Cacahuète grillée",
+        "Paprika fumé",
+        "Huile de tournesol"
+      ],
+      "differentiation": "Les snacks végétariens restent neutres : ce snack apporte une texture et un goût de bœuf.",
+      "actions": [
+        "Vérifier la disponibilité de la purée de bœuf bio",
+        "Briefer les marques de snacks santé",
+        "Tester la stabilité du bœuf en purée"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    }
+  ]
+}

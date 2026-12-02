@@ -8,6 +8,12 @@ db/data/
 __pycache__/
 .pytest_cache/
 
+# Pipeline Data : cache des appels réseau et du modèle, sauf les produits figés
+cache/*
+!cache/opportunities/
+# Pipeline Data : sorties régénérées à chaque lancement (l'écran lit web/src/donnees/pipeline/)
+/sorties/
+
 # Réglages des éditeurs, propres à chaque poste
 .idea/
 .claude/

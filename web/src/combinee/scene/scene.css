@@ -59,6 +59,14 @@ canvas {
   line-height: 1;
   letter-spacing: -0.02em;
 }
+/* Ce qui est réel et ce qui est simulé (AGENTS.md, ADR 0007) : une ligne discrète sous le titre. */
+.mention-donnees {
+  margin: 4px 0 0;
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(29, 27, 32, 0.68);
+}
 .play {
   display: inline-flex;
   align-items: center;

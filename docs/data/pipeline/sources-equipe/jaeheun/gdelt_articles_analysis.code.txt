@@ -1,0 +1,280 @@
+### [markdown 0]
+# Articles de presse (GDELT) : tendance ou buzz ?
+
+## C'est quoi GDELT ?
+
+**GDELT** est une énorme base de données qui recense **les articles de presse du monde entier**, en continu.
+On l'a interrogée (avec Google BigQuery) pour savoir, **chaque mois depuis janvier 2022**, combien d'articles parlent de chacun de nos produits.
+
+👉 L'idée : **si les journalistes parlent d'un produit, c'est qu'il compte vraiment**, au-delà des réseaux sociaux.
+
+Requête SQL Google Cloud utilisée pour récuperer la donnée
+
+```
+WITH articles AS (
+  SELECT
+    DATE_TRUNC(DATE(_PARTITIONTIME), MONTH) AS month,
+    LOWER(CONCAT(
+      DocumentIdentifier, ' ',
+      IFNULL(REGEXP_EXTRACT(Extras, r'<PAGE_TITLE>(.*?)</PAGE_TITLE>'), '')
+    )) AS text
+  FROM `gdelt-bq.gdeltv2.gkg_partitioned`
+  WHERE _PARTITIONTIME >= TIMESTAMP('2022-01-01')
+    AND SourceCollectionIdentifier = 1
+)
+SELECT
+  month,
+  product,
+  COUNTIF(REGEXP_CONTAINS(text, pattern)) AS articles,
+  COUNT(*) AS total_articles
+FROM articles
+CROSS JOIN UNNEST([
+  STRUCT('matcha' AS product, r'matcha' AS pattern),
+  ('hojicha',       r'hojicha'),
+  ('hot_honey',     r'hot[-_ ]honey'),
+  ('crookie',       r'crookie'),
+  ('smash_burger',  r'smash[-_ ]burger'),
+  ('grimace_shake', r'grimace[-_ ]?shake'),
+  ('lunchly',       r'lunchly'),
+  ('chamoy_pickle', r'chamoy[-_ ]?pickle'),
+  ('prime_drink',   r'prime[-_ ](drink|hydration|energy)|logan[-_ ]paul.{0,4}prime|ksi.{0,4}prime')
+])
+GROUP BY month, product
+ORDER BY product, month
+```
+
+---
+
+## Ce qu'on a fait, étape par étape
+
+### 1. On récupère les données
+Un tableau avec, pour chaque produit et chaque mois, le **nombre d'articles** qui en parlent.
+
+### 2. On nettoie
+- On enlève la colonne `total_articles` (le nombre total d'articles dans GDELT ce mois-là, tous sujets confondus), dont on n'a pas besoin ici.
+- On met les dates au format **année-mois** (ex. 2025-03).
+- On ne garde pas le **mois en cours** : il n'est pas fini, donc il a l'air d'une chute.
+
+### 3. On dessine la courbe de chaque produit
+Une courbe = le nombre d'articles par mois.
+
+### 4. On donne une note à chaque courbe
+
+| Note | Signification |
+|---|---|
+| **1** | Tendance 📈 : on en parle de plus en plus, ou tout le temps |
+| **0** | Buzz 🔥 : un gros pic, puis plus rien |
+| **-1** | On ne peut pas savoir : pas assez d'articles |
+
+---
+
+## Comment on décide (version simple)
+
+On compare le **niveau normal** du produit à différents moments.
+*(Le "niveau normal", c'est la **médiane** : la valeur du milieu. Un seul mois énorme ne la fausse pas, contrairement à la moyenne.)*
+
+On pose les questions **dans l'ordre**, et on s'arrête à la première réponse "oui" :
+
+1. **Presque aucun article, et pas régulier ?** → **-1** (pas assez de données)
+2. **Ça monte en ce moment ?** Les 6 derniers mois sont au moins **1,5 fois** plus hauts que l'année d'avant → **1**
+3. **Ça a grandi depuis 2022 ?** Les 12 derniers mois sont au moins **1,5 fois** plus hauts que les 12 premiers mois (2022) → **1**
+4. **C'est installé ?** On en parle au moins **9 mois sur 12**, le niveau ne s'effondre pas, et ce n'est pas juste la fin d'un vieux pic → **1**
+5. **Il y a eu un gros pic ?** Un mois au moins **5 fois** plus haut que la normale → **0**
+6. **Sinon** → **-1**
+
+### Les réglages principaux
+
+| Réglage | Valeur | En clair |
+|---|---|---|
+| `MIN_VOLUME` | 5 | Les articles de presse sont rares : **5 par mois**, c'est déjà un vrai signal. |
+| `TREND_GROWTH` | 1,5 | Pour dire "ça monte", il faut **+50 %**. |
+| `SPIKE_RATIO` | 5 | Pour dire "buzz", il faut un mois **5 fois** au-dessus de la normale. |
+| `ACTIVE_SHARE` | 0,75 | Pour dire "installé", il faut des articles **9 mois sur 12**. |
+| `MAX_PEAK_VS_NOW` | 10 | Si le vieux pic est **10 fois** plus haut qu'aujourd'hui, les articles actuels ne sont que **les restes d'un buzz**. |
+
+---
+
+## Résultats
+
+| Produit | Note | En une phrase |
+|---|---|---|
+| **matcha** | **1** | De **209** articles/mois en 2022 à **395** aujourd'hui : presque **doublé**. |
+| **hot_honey** | **1** | De **4** à **23** articles/mois. |
+| **smash_burger** | **1** | De **5** à **28** articles/mois, sans pic géant. |
+| **hojicha** | **1** | De **0** à **8** articles/mois : petit, mais en vraie croissance. |
+| **prime_drink** | **0** | Pic de **662** articles, puis environ 10/mois : ce qui reste d'un vieux buzz. |
+| **grimace_shake** | **0** | Pic de **186** articles, puis presque rien. |
+| **crookie** | **0** | Pic de **98** articles, puis presque rien. |
+| **lunchly** | **0** | Pic de **37** articles, puis zéro. |
+| **chamoy_pickle** | **-1** | Au maximum **4** articles dans un mois : trop peu pour juger. |
+
+*yuzu_citrus n'a pas de données GDELT, donc pas de note.*
+
+---
+
+## À garder en tête
+
+- **La presse réagit plus lentement que les réseaux sociaux** : un produit peut buzzer sur TikTok des mois avant que les journalistes en parlent.
+- **Un article ne dit pas si c'est positif ou négatif** : on compte seulement combien on en parle (un scandale fait aussi des articles).
+- **C'est une source parmi d'autres** : on croise ces notes avec les commentaires YouTube et l'analyse de sentiment. Un produit est une vraie tendance quand **plusieurs sources** disent la même chose.
+
+### [code 1]
+import pandas as pd
+import csv
+
+
+### [code 2]
+# import csv
+df = pd.read_csv(r'raw_data\gdelt_bigquery_articles.csv')
+
+
+### [code 3]
+df.head()
+
+### [code 4]
+# remove total_articles column
+df = df.drop(columns=['total_articles'])
+
+# in date column set date format to YYYY-MM
+df['date'] = pd.to_datetime(df['date']).dt.to_period('M')
+
+### [code 5]
+df.head()
+
+### [code 6]
+import matplotlib.pyplot as plt
+
+# Reshape: one row per month, one column per product, articles as values
+pivot = df.pivot_table(index="date", columns="product", values="articles", aggfunc="sum").fillna(0)
+
+# Period dates -> normal dates so matplotlib can draw them
+pivot.index = pivot.index.to_timestamp()
+
+# One small line chart per product, in a 5 x 2 grid, each with its own scale
+pivot.plot(subplots=True, layout=(5, 2), figsize=(14, 18), sharex=False,
+           legend=False, title=list(pivot.columns), marker="o", markersize=3)
+
+plt.tight_layout()
+plt.show()
+
+### [code 7]
+import pandas as pd
+from pathlib import Path
+
+# =====================================================================
+# SETTINGS: the only numbers you might want to change
+# =====================================================================
+RECENT_MONTHS = 6    # the last 6 months count as "now"
+PAST_MONTHS   = 12   # the 12 months before that count as "before"
+TREND_GROWTH  = 1.5  # RISING TREND: "now" must be at least 1.5x "before"
+SPIKE_RATIO   = 5    # BUZZ: the biggest month must be at least 5x a normal month
+MIN_VOLUME    = 5    # news articles are rare (most products get < 30 a month),
+                     # so 5 articles a month is already a real signal
+LONG_TERM_MONTHS = 12   # LONG-TERM TREND: compare the first 12 months of data with the last 12 months
+
+# --- settings for the STEADY TREND rule ---
+ACTIVE_WINDOW   = 12    # look at the last 12 months
+MIN_MONTHLY     = 1     # a month counts as "active" if it has at least 1 article
+ACTIVE_SHARE    = 0.75  # the product must be active in at least 75% of those months (9 out of 12)
+MAX_DROP        = 0.5   # the level now must be at least half the level before (not dying out)
+MAX_PEAK_VS_NOW = 10    # the biggest month ever must be less than 10x the level now
+                        # (otherwise the small articles are just the leftovers of an old buzz)
+
+# Output folder, next to "notebooks" (".." = go up one folder from notebooks/)
+OUTPUT_FOLDER = Path("../gdelt_articles_verdicts")
+OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)   # create it if it doesn't exist
+print("Saving to:", OUTPUT_FOLDER.resolve())       # check this ends in "Hackathon GIVAUDAN\gdelt_articles_verdicts"
+
+
+# =====================================================================
+# STEP 1: turn one product's rows into a clean "one value per month" list
+# =====================================================================
+def to_monthly_series(product_df):
+    # Your dates are pandas "Period" months (2022-01, 2022-02...): turn them into normal dates
+    dates = product_df["date"].dt.to_timestamp()
+
+    # Build a list of article counts indexed by month.
+    # groupby + sum merges any duplicate months; sort_index puts them in order.
+    s = pd.Series(product_df["articles"].values, index=dates).groupby(level=0).sum().sort_index()
+
+    # The current month is not finished yet, so it always looks like a drop.
+    # We stop at the last complete month (e.g. today is December -> stop at November).
+    last_full_month = pd.Timestamp.today().to_period("M").to_timestamp() - pd.offsets.MonthBegin(1)
+
+    # Every month from the first one to the last complete month, with 0 for missing months
+    all_months = pd.date_range(s.index.min(), last_full_month, freq="MS")
+    return s.reindex(all_months, fill_value=0)
+
+
+# =====================================================================
+# STEP 2: decide trend (1), buzz (0) or can't say (-1)
+# =====================================================================
+def get_verdict(s):
+    # Not enough months of history to compare "now" with "before" -> can't say
+    if len(s) < RECENT_MONTHS + PAST_MONTHS:
+        return -1
+
+    # Median = the "middle" value: it shows the normal level and ignores single spikes
+    now     = s.iloc[-RECENT_MONTHS:].median()                               # normal level now
+    before  = s.iloc[-(RECENT_MONTHS + PAST_MONTHS):-RECENT_MONTHS].median() # normal level before
+    typical = s.median()                                                     # normal level over all time
+    peak    = s.max()                                                        # biggest month ever
+
+    # How regular is it? Share of the last 12 months with at least 1 article.
+    # (last_year >= MIN_MONTHLY) gives True/False per month; .mean() turns that into a share
+    # e.g. 9 active months out of 12 -> 0.75
+    last_year    = s.iloc[-ACTIVE_WINDOW:]
+    active_share = (last_year >= MIN_MONTHLY).mean()
+
+    # Rule 1: tiny AND irregular -> too little data -> can't say
+    # (tiny but regular is allowed through: that can be a steady trend)
+    if peak < 2 * MIN_VOLUME and active_share < ACTIVE_SHARE:
+        return -1
+
+    # Rule 2: RISING TREND = the normal level is going up (last 6 months vs the 12 before)
+    # (+1 avoids dividing by zero when a value is 0)
+    growth = (now + 1) / (before + 1)
+    if growth >= TREND_GROWTH and now >= MIN_VOLUME:
+        return 1
+
+    # Rule 2b (NEW): LONG-TERM TREND = the normal level grew over the whole history
+    # We compare the very first 12 months of data with the last 12 months.
+    # We need at least 24 months, otherwise the two periods would overlap.
+    if len(s) >= 2 * LONG_TERM_MONTHS:
+        first_year  = s.iloc[:LONG_TERM_MONTHS].median()    # normal level at the start of the data
+        last_12     = s.iloc[-LONG_TERM_MONTHS:].median()   # normal level over the last year
+        long_growth = (last_12 + 1) / (first_year + 1)
+        if long_growth >= TREND_GROWTH and last_12 >= MIN_VOLUME:
+            return 1
+
+    # Rule 3: STEADY TREND = present almost every month, not dying out, not an old buzz's tail
+    is_regular       = active_share >= ACTIVE_SHARE              # shows up 9+ months out of 12
+    is_not_dying     = now >= MAX_DROP * before                  # kept at least half its level
+    is_not_buzz_tail = (peak + 1) / (now + 1) < MAX_PEAK_VS_NOW  # no giant old spike dwarfing today
+    if is_regular and is_not_dying and is_not_buzz_tail:
+        return 1
+
+    # Rule 4: BUZZ = one month was far above normal, and none of the trend rules matched
+    spike = (peak + 1) / (typical + 1)
+    if spike >= SPIKE_RATIO:
+        return 0
+
+    # Rule 5: nothing clear -> can't say
+    return -1
+
+# =====================================================================
+# STEP 3: run it on every product and save one CSV per product
+# =====================================================================
+# Your table holds all products together, so we split it by product:
+# each loop turn gives one product name + only that product's rows
+for product, product_df in df.groupby("product"):
+    series  = to_monthly_series(product_df)   # step 1
+    verdict = get_verdict(series)             # step 2
+
+    # Make a tiny table with one row: product + verdict
+    result = pd.DataFrame({"product": [product], "verdict": [verdict]})
+
+    # Save it, e.g. gdelt_articles_verdicts/matcha_gdelt_articles_curve_verdict.csv
+    result.to_csv(OUTPUT_FOLDER / f"{product}_gdelt_articles_curve_verdict.csv", index=False)
+
+    print(f"{product:15} -> {verdict}")

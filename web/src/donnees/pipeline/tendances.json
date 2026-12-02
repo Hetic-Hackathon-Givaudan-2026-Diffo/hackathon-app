@@ -1,0 +1,1881 @@
+[
+  {
+    "id": "matcha",
+    "nom": "Matcha",
+    "embleme": {
+      "type": "feuilles",
+      "couleur": "#5E8C3A",
+      "nombre": 5
+    },
+    "couleur": "#CFE3B4",
+    "verdict": "durable",
+    "confiance": 1.0,
+    "phase": "maturite",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.3,
+        "poidsEffectif": 0.15,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 81 sur 100, contre 21 la première année : 3,8 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.2,
+        "poidsEffectif": 0.18,
+        "confiance": 0.9,
+        "raison": "La presse en parle bien plus qu'au début : 395 articles par mois sur les 12 derniers mois contre 209 en 2022 (part de la presse multipliée par 1,9)."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.05,
+        "poidsEffectif": 0.02,
+        "confiance": 0.8,
+        "raison": "Les commentaires montent : 1 914 par mois ces 6 derniers mois contre 861 les 12 mois d'avant (multipliés par 2,2)."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.25,
+        "poidsEffectif": 0.171,
+        "confiance": 0.69,
+        "raison": "Sur 17 articles lus qui parlent vraiment du produit, 9 décrivent une adoption durable, 4 décrivent un effet de mode et 4 n'en disent rien."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.12,
+        "poidsEffectif": 0.017,
+        "confiance": 0.14,
+        "raison": "3,7 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 54 commentaires lus) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.08,
+        "poidsEffectif": 0.014,
+        "confiance": 0.18,
+        "raison": "25,9 % des commentaires sont négatifs (14 sur 54 commentaires lus) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "preuves": [
+      {
+        "titre": "Matcha : 4 985 articles de presse sur les 12 derniers mois, plus forte part de la presse en février 2023 (838 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Seized matcha leaves tea lovers hoping for auction",
+        "source": "GDELT",
+        "date": "2026-10-21",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://www.bangkokpost.com/thailand/general/3341078/seized-matcha-leaves-tea-lovers-hoping-for-auction",
+        "extrait": "The current global matcha shortage reflects a severe supply-and-demand mismatch driven by a wellness boom amplified by social media, extreme weather harming harvests, and an ageing Japanese farming workforce, market analysts say."
+      },
+      {
+        "titre": "Recherches Google « matcha » : la dernière année est 3,8 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=matcha"
+      },
+      {
+        "titre": "Matcha : 39 657 commentaires YouTube lus d'avril 2024 à novembre 2026, mois le plus fort juillet 2026 (5 925)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Matcha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2024-05-08",
+        "fiabilite": 14,
+        "statut": "Retenu",
+        "extrait": "Soon everything will be made of Matcha"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Matcha",
+        "source": "YouTube",
+        "date": "2026-05-25",
+        "fiabilite": 18,
+        "statut": "À confirmer",
+        "extrait": "Macho's disgusting it's literally dirt blended up with grass"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        66.0,
+        70.5,
+        86.5,
+        79.6,
+        92.2,
+        91.0,
+        85.2,
+        87.2,
+        93.0,
+        89.5,
+        68.0,
+        64.8
+      ],
+      "prevu": [
+        65.1,
+        71.9,
+        78.6,
+        86.0,
+        88.7,
+        88.4
+      ],
+      "bas": [
+        56.4,
+        59.0,
+        61.6,
+        64.8,
+        65.1,
+        63.2
+      ],
+      "haut": [
+        74.1,
+        86.9,
+        99.3,
+        112.6,
+        121.2,
+        125.1
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": 0.538
+  },
+  {
+    "id": "hojicha",
+    "nom": "Hojicha",
+    "embleme": {
+      "type": "tasse",
+      "couleur": "#EFE4D4",
+      "dessus": "#8B5A36"
+    },
+    "couleur": "#E3CDB5",
+    "verdict": "durable",
+    "confiance": 0.98,
+    "phase": "croissance",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.3,
+        "poidsEffectif": 0.15,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 82 sur 100, contre 15 la première année : 5,4 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.2,
+        "poidsEffectif": 0.1,
+        "confiance": 1.0,
+        "raison": "La presse en parle de plus en plus : 6 articles par mois ces 6 derniers mois contre 4 les 12 mois d'avant (part de la presse multipliée par 1,6)."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.05,
+        "poidsEffectif": 0.014,
+        "confiance": 0.55,
+        "raison": "Un pic de commentaires sans hausse durable : 342 en novembre 2026, contre 0 par mois d'habitude (343 fois plus), et 6 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.25,
+        "poidsEffectif": 0.2,
+        "confiance": 0.8,
+        "raison": "Sur 13 articles lus qui parlent vraiment du produit, 8 décrivent une adoption durable, aucun ne décrit un effet de mode et 5 n'en disent rien."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.12,
+        "poidsEffectif": 0.074,
+        "confiance": 0.62,
+        "raison": "5,2 % des commentaires décrivent une habitude, une recette ou un rachat (6 sur 116 commentaires lus) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.08,
+        "poidsEffectif": 0.042,
+        "confiance": 0.53,
+        "raison": "6,9 % des commentaires sont négatifs (8 sur 116 commentaires lus) : c'est au plus 15 %, léger signe de tendance durable."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "preuves": [
+      {
+        "titre": "JENKI launches autumn menu with three new matcha and hojicha drinks across its London bars",
+        "source": "GDELT",
+        "date": "2026-10-19",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://www.theupcoming.co.uk/2026/10/19/jenki-launches-autumn-menu-with-three-new-matcha-and-hojicha-drinks-across-its-london-bars/",
+        "extrait": "Hojicha in particular has become more common on menus in recent years, appearing alongside matcha as an alternative for drinkers who want a roasted, lower-intensity tea flavour."
+      },
+      {
+        "titre": "Recherches Google « hojicha » : la dernière année est 5,4 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=hojicha"
+      },
+      {
+        "titre": "Hojicha : 93 articles de presse sur les 12 derniers mois, plus forte part de la presse en mai 2026 (19 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=hojicha&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2022-04-23",
+        "fiabilite": 62,
+        "statut": "Retenu",
+        "extrait": "my fav way having hojicha is put some evaporated milk in it."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Hojicha",
+        "source": "YouTube",
+        "date": "2022-04-21",
+        "fiabilite": 53,
+        "statut": "Retenu",
+        "extrait": "Love hojicha! That roasted rice flavor is perfect and nutty. Matcha tends to taste like fish oil to me so I stay away from it."
+      },
+      {
+        "titre": "Hojicha : 682 commentaires YouTube lus d'avril 2022 à novembre 2026, mois le plus fort novembre 2026 (342)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 55,
+        "statut": "À confirmer"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        69.5,
+        72.0,
+        67.2,
+        82.8,
+        85.5,
+        88.4,
+        79.5,
+        80.8,
+        87.2,
+        92.5,
+        90.2,
+        93.0
+      ],
+      "prevu": [
+        95.9,
+        98.6,
+        101.9,
+        104.9,
+        107.9,
+        111.5
+      ],
+      "bas": [
+        84.5,
+        83.5,
+        83.1,
+        84.1,
+        85.0,
+        85.5
+      ],
+      "haut": [
+        110.4,
+        119.3,
+        127.9,
+        136.1,
+        144.2,
+        151.7
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": 0.553
+  },
+  {
+    "id": "hot-honey",
+    "nom": "Hot honey",
+    "embleme": {
+      "type": "pot",
+      "couleur": "#E0A030",
+      "couvercle": "#B8322A"
+    },
+    "couleur": "#F5DDA8",
+    "verdict": "a-confirmer",
+    "confiance": 0.75,
+    "phase": "croissance",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.3,
+        "poidsEffectif": 0.15,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 81 sur 100, contre 24 la première année : 3,4 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.2,
+        "poidsEffectif": 0.09,
+        "confiance": 0.9,
+        "raison": "La presse en parle bien plus qu'au début : 23 articles par mois sur les 12 derniers mois contre 4 en 2022 (part de la presse multipliée par 4,6)."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.05,
+        "poidsEffectif": 0.02,
+        "confiance": 0.8,
+        "raison": "Les commentaires montent : 3 557 par mois ces 6 derniers mois contre 585 les 12 mois d'avant (multipliés par 6,1)."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.12,
+        "poidsEffectif": 0.023,
+        "confiance": 0.19,
+        "raison": "2,9 % des commentaires décrivent une habitude, une recette ou un rachat (3 sur 102 commentaires lus) : entre 1,5 % et 3 %, on ne conclut pas."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.08,
+        "poidsEffectif": 0.016,
+        "confiance": 0.2,
+        "raison": "18,6 % des commentaires sont négatifs (19 sur 102 commentaires lus) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « hot honey » : la dernière année est 3,4 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=hot%20honey"
+      },
+      {
+        "titre": "Hot honey : 409 articles de presse sur les 12 derniers mois, plus forte part de la presse en mars 2026 (108 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Hot honey : 30 098 commentaires YouTube lus de juin 2025 à novembre 2026, mois le plus fort août 2026 (6 461)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hot honey : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2026-08-12",
+        "fiabilite": 19,
+        "statut": "À confirmer",
+        "extrait": "And bro just makes this on a daily basis"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hot honey : une réaction de passage",
+        "source": "YouTube",
+        "date": "2026-11-27",
+        "fiabilite": 19,
+        "statut": "À confirmer",
+        "extrait": "that look good I want some"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Hot honey",
+        "source": "YouTube",
+        "date": "2026-10-03",
+        "fiabilite": 20,
+        "statut": "À confirmer",
+        "extrait": "Guys listen warning no hates but de cruch is fake"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        72.2,
+        84.0,
+        88.2,
+        81.2,
+        87.2,
+        91.2,
+        86.5,
+        80.8,
+        79.8,
+        88.0,
+        67.2,
+        73.0
+      ],
+      "prevu": [
+        84.9,
+        90.5,
+        95.5,
+        94.6,
+        95.5,
+        89.9
+      ],
+      "bas": [
+        74.6,
+        74.8,
+        75.3,
+        71.6,
+        70.8,
+        65.3
+      ],
+      "haut": [
+        97.5,
+        109.9,
+        122.2,
+        124.3,
+        129.5,
+        125.1
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": 0.26
+  },
+  {
+    "id": "smash-burger",
+    "nom": "Smash burger",
+    "embleme": {
+      "type": "fruit-rond",
+      "couleur": "#B9783F",
+      "picots": 0.1,
+      "aplati": 0.6
+    },
+    "couleur": "#E9C9B0",
+    "verdict": "durable",
+    "confiance": 0.75,
+    "phase": "maturite",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.3,
+        "poidsEffectif": 0.15,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 73 sur 100, contre 16 la première année : 4,6 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.2,
+        "poidsEffectif": 0.18,
+        "confiance": 0.9,
+        "raison": "La presse en parle bien plus qu'au début : 28 articles par mois sur les 12 derniers mois contre 5 en 2022 (part de la presse multipliée par 4,6)."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.05,
+        "poidsEffectif": 0.02,
+        "confiance": 0.8,
+        "raison": "Les commentaires montent : 2 286 par mois ces 6 derniers mois contre 94 les 12 mois d'avant (multipliés par 24)."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.12,
+        "poidsEffectif": 0.066,
+        "confiance": 0.55,
+        "raison": "8,6 % des commentaires décrivent une habitude, une recette ou un rachat (8 sur 93 commentaires lus) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.08,
+        "poidsEffectif": 0.03,
+        "confiance": 0.38,
+        "raison": "22,6 % des commentaires sont négatifs (21 sur 93 commentaires lus) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Presse mondiale (nombre d'articles), le verdict deviendrait « à confirmer ».",
+      "Sans Commentaires YouTube (vocabulaire), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Smash burger : 396 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2025 (102 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22smash%20burger%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Recherches Google « smash burger » : la dernière année est 4,6 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=smash%20burger"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2025-05-09",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "The real Smashburger started over 50 years ago in eastern Kentucky at dairy cheer"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-12-21",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "Mmmm omelette smash burger, my personal favorite."
+      },
+      {
+        "titre": "Smash burger : 37 769 commentaires YouTube lus de janvier 2013 à novembre 2026, mois le plus fort juin 2026 (11 088)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Smash burger",
+        "source": "YouTube",
+        "date": "2021-01-30",
+        "fiabilite": 38,
+        "statut": "À confirmer",
+        "extrait": "I tried their burger once, 4 years ago...NEVER AGAIN, HAVE I ATTEMPTED TO EAT ANOTHER ONE...NOT EVEN FREE!!! IT WAS THAT BAD!!"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        66.0,
+        72.0,
+        68.2,
+        73.6,
+        74.5,
+        84.0,
+        80.5,
+        76.2,
+        72.0,
+        70.0,
+        67.8,
+        70.0
+      ],
+      "prevu": [
+        70.9,
+        78.3,
+        80.8,
+        84.7,
+        89.6,
+        93.9
+      ],
+      "bas": [
+        64.9,
+        69.6,
+        70.1,
+        71.9,
+        74.6,
+        76.0
+      ],
+      "haut": [
+        78.6,
+        89.0,
+        94.2,
+        101.2,
+        109.6,
+        116.5
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": 0.416
+  },
+  {
+    "id": "yuzu",
+    "nom": "Yuzu",
+    "embleme": {
+      "type": "fruit-rond",
+      "couleur": "#E8C33A",
+      "picots": 0.35,
+      "feuille": true,
+      "aplati": 0.92
+    },
+    "couleur": "#F3DC85",
+    "verdict": "durable",
+    "confiance": 0.5,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Les 3 derniers mois sont à 53 % du sommet (2023-06)"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 0,
+        "poids": 0.2,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "Pas de données GDELT pour ce produit."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": 0,
+        "poids": 0.05,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "Trop peu de commentaires pour juger : au plus 51 dans un mois (il en faut 100 au moins une fois)."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.12,
+        "poidsEffectif": 0.058,
+        "confiance": 0.48,
+        "raison": "7,1 % des commentaires décrivent une habitude, une recette ou un rachat (5 sur 70 commentaires lus) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.08,
+        "poidsEffectif": 0.026,
+        "confiance": 0.33,
+        "raison": "4,3 % des commentaires sont négatifs (3 sur 70 commentaires lus) : c'est au plus 15 %, léger signe de tendance durable."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Recherches Google (courbe), le verdict deviendrait « à confirmer ».",
+      "Sans Commentaires YouTube (vocabulaire), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « yuzu » : les 3 derniers mois sont à 53 % du sommet de juin 2023",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=yuzu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-10-17",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Once you go Yuzu you never go back!"
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        33.5,
+        31.5,
+        30.5,
+        32.2,
+        35.5,
+        34.2,
+        32.2,
+        31.0,
+        30.4,
+        27.5,
+        25.2,
+        26.0
+      ],
+      "prevu": [
+        26.0,
+        26.0,
+        26.2,
+        26.2,
+        26.3,
+        26.1
+      ],
+      "bas": [
+        21.5,
+        19.2,
+        17.3,
+        16.0,
+        14.8,
+        14.1
+      ],
+      "haut": [
+        32.7,
+        37.6,
+        41.6,
+        43.9,
+        45.9,
+        48.6
+      ]
+    },
+    "sources": [
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": 0.384
+  },
+  {
+    "id": "prime-drink",
+    "nom": "Prime",
+    "embleme": {
+      "type": "bouteille",
+      "liquide": "#5FB8E0",
+      "etiquette": "#F4EEE4",
+      "bouchon": "#2F3A8F"
+    },
+    "couleur": "#BFE3EA",
+    "verdict": "buzz",
+    "confiance": 0.73,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 6 sur 100, contre 14 la première année : perte de 56 %"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.2,
+        "poidsEffectif": 0.2,
+        "confiance": 1.0,
+        "raison": "Un gros pic puis la retombée : 662 articles en janvier 2023, contre 12 par mois d'habitude (part de la presse 63 fois au-dessus de la normale), et 11 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.05,
+        "poidsEffectif": 0.04,
+        "confiance": 0.8,
+        "raison": "Un pic de commentaires sans hausse durable : 3 549 en janvier 2022, contre 3 par mois d'habitude (888 fois plus), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": 1,
+        "poids": 0.12,
+        "poidsEffectif": 0.017,
+        "confiance": 0.14,
+        "raison": "3,7 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 54 commentaires lus) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.08,
+        "poidsEffectif": 0.006,
+        "confiance": 0.07,
+        "raison": "31,5 % des commentaires sont négatifs (17 sur 54 commentaires lus) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Recherches Google (courbe), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « prime drink » : perte de 56 % entre la première et la dernière année",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=prime%20drink"
+      },
+      {
+        "titre": "Prime : 106 articles de presse sur les 12 derniers mois, plus forte part de la presse en janvier 2023 (662 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22prime%20hydration%22%20OR%20%22prime%20energy%22%20OR%20%22prime%20drink%22%29&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Prime : 5 662 commentaires YouTube lus de janvier 2022 à novembre 2026, mois le plus fort janvier 2022 (3 549)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Prime",
+        "source": "YouTube",
+        "date": "2024-10-20",
+        "fiabilite": 7,
+        "statut": "À confirmer",
+        "extrait": "Bro the lemon lime prime is fake cause the liquid is yellow when it should be white"
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Prime",
+        "source": "YouTube",
+        "date": "2023-02-15",
+        "fiabilite": 7,
+        "statut": "À confirmer",
+        "extrait": "Ah yes I love eating prime"
+      },
+      {
+        "titre": "Commentaire YouTube sur Prime : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-10-25",
+        "fiabilite": 14,
+        "statut": "À confirmer",
+        "extrait": "I drink one sip everyday and this guy"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        6.5,
+        6.2,
+        6.0,
+        7.4,
+        9.5,
+        9.4,
+        7.0,
+        5.2,
+        4.2,
+        4.2,
+        3.2,
+        3.0
+      ],
+      "prevu": [
+        2.8,
+        2.6,
+        2.4,
+        2.3,
+        2.2,
+        2.2
+      ],
+      "bas": [
+        1.8,
+        1.1,
+        0.8,
+        0.6,
+        0.4,
+        0.2
+      ],
+      "haut": [
+        4.7,
+        6.1,
+        8.0,
+        9.0,
+        10.1,
+        11.1
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": -0.523
+  },
+  {
+    "id": "grimace-shake",
+    "nom": "Grimace shake",
+    "embleme": {
+      "type": "tasse",
+      "couleur": "#8A5BB8",
+      "dessus": "#D9C3F0"
+    },
+    "couleur": "#D9C8EE",
+    "verdict": "buzz",
+    "confiance": 0.7,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 1 sur 100, contre 0 la première année, mais la meilleure année était à 8 sur 100"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.2,
+        "poidsEffectif": 0.2,
+        "confiance": 1.0,
+        "raison": "Un gros pic puis la retombée : 186 articles en août 2024, contre 0 par mois d'habitude (part de la presse 173 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": 1,
+        "poids": 0.05,
+        "poidsEffectif": 0.04,
+        "confiance": 0.8,
+        "raison": "Les commentaires montent : 800 par mois ces 6 derniers mois contre 484 les 12 mois d'avant (multipliés par 1,7)."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.12,
+        "poidsEffectif": 0.02,
+        "confiance": 0.17,
+        "raison": "1,3 % des commentaires décrivent une habitude, une recette ou un rachat (1 sur 80 commentaires lus) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.08,
+        "poidsEffectif": 0.035,
+        "confiance": 0.44,
+        "raison": "50 % des commentaires sont négatifs (40 sur 80 commentaires lus) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Recherches Google (courbe), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « grimace shake » : la dernière année ne garde que 10 % de la meilleure année",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=grimace%20shake"
+      },
+      {
+        "titre": "Grimace shake : 7 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2024 (186 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22grimace%20shake%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Grimace shake",
+        "source": "YouTube",
+        "date": "2023-10-20",
+        "fiabilite": 44,
+        "statut": "Retenu",
+        "extrait": "is there poison in grimace shake"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Grimace shake",
+        "source": "YouTube",
+        "date": "2023-07-07",
+        "fiabilite": 44,
+        "statut": "Retenu",
+        "extrait": "WHYYY WHYY!!!! WHY AMERIKA HATE GRIMACE!!!!"
+      },
+      {
+        "titre": "Commentaire YouTube sur Grimace shake : une réaction de passage",
+        "source": "YouTube",
+        "date": "2023-07-02",
+        "fiabilite": 17,
+        "statut": "Retenu",
+        "extrait": "The grimace shake is fake bro"
+      },
+      {
+        "titre": "Grimace shake : 115 978 commentaires YouTube lus de juin 2023 à novembre 2026, mois le plus fort juillet 2023 (68 271)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "À confirmer"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        0.0,
+        0.2,
+        0.8,
+        1.2,
+        2.0,
+        1.4,
+        1.0,
+        1.0,
+        0.8,
+        0.8,
+        1.0,
+        0.0
+      ],
+      "prevu": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "haut": [
+        1.1,
+        2.6,
+        3.8,
+        4.4,
+        5.9,
+        6.3
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": -0.516
+  },
+  {
+    "id": "crookie",
+    "nom": "Crookie",
+    "embleme": {
+      "type": "fruit-rond",
+      "couleur": "#D9A45F",
+      "picots": 0.8,
+      "aplati": 0.65
+    },
+    "couleur": "#EAD7C8",
+    "verdict": "buzz",
+    "confiance": 0.75,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 8 sur 100, contre 0 la première année, mais la meilleure année était à 20 sur 100"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.2,
+        "poidsEffectif": 0.2,
+        "confiance": 1.0,
+        "raison": "Un gros pic puis la retombée : 98 articles en avril 2024, contre 2 par mois d'habitude (part de la presse 31 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.05,
+        "poidsEffectif": 0.04,
+        "confiance": 0.8,
+        "raison": "Un pic de commentaires sans hausse durable : 8 790 en mars 2024, contre 281 par mois d'habitude (31 fois plus), et 51 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.12,
+        "poidsEffectif": 0.022,
+        "confiance": 0.18,
+        "raison": "1,1 % des commentaires décrivent une habitude, une recette ou un rachat (1 sur 94 commentaires lus) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.08,
+        "poidsEffectif": 0.015,
+        "confiance": 0.19,
+        "raison": "38,3 % des commentaires sont négatifs (36 sur 94 commentaires lus) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « crookie » : la dernière année ne garde que 39 % de la meilleure année",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=crookie"
+      },
+      {
+        "titre": "Crookie : 42 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2024 (98 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=crookie&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Crookie : 33 494 commentaires YouTube lus de mai 2023 à novembre 2026, mois le plus fort mars 2024 (8 790)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Crookie : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-10-06",
+        "fiabilite": 18,
+        "statut": "Retenu",
+        "extrait": "Det looks good but it is not good"
+      },
+      {
+        "titre": "Commentaire YouTube sur Crookie : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-07-13",
+        "fiabilite": 18,
+        "statut": "Retenu",
+        "extrait": "That look good"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Crookie",
+        "source": "YouTube",
+        "date": "2024-07-19",
+        "fiabilite": 19,
+        "statut": "Retenu",
+        "extrait": "Ewww brother ewww"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        8.5,
+        7.2,
+        8.8,
+        9.4,
+        9.0,
+        7.6,
+        7.5,
+        7.2,
+        7.8,
+        6.2,
+        6.0,
+        6.5
+      ],
+      "prevu": [
+        5.8,
+        5.8,
+        6.2,
+        6.3,
+        6.5,
+        6.9
+      ],
+      "bas": [
+        3.7,
+        2.8,
+        2.3,
+        2.0,
+        1.7,
+        1.5
+      ],
+      "haut": [
+        11.1,
+        15.2,
+        19.2,
+        22.4,
+        27.4,
+        30.6
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": -0.577
+  },
+  {
+    "id": "lunchly",
+    "nom": "Lunchly",
+    "embleme": {
+      "type": "pot",
+      "couleur": "#F2C94C",
+      "couvercle": "#2E6FB7"
+    },
+    "couleur": "#F2D3C4",
+    "verdict": "buzz",
+    "confiance": 0.75,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 1 sur 100, contre 0 la première année, mais la meilleure année était à 11 sur 100"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.2,
+        "poidsEffectif": 0.126,
+        "confiance": 0.63,
+        "raison": "Un gros pic puis la retombée : 37 articles en octobre 2024, contre 0 par mois d'habitude (part de la presse 33 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.05,
+        "poidsEffectif": 0.04,
+        "confiance": 0.8,
+        "raison": "Un pic de commentaires sans hausse durable : 16 304 en octobre 2024, contre 66 par mois d'habitude (243 fois plus), et 58 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.12,
+        "poidsEffectif": 0.028,
+        "confiance": 0.23,
+        "raison": "1,4 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 147 commentaires lus) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.08,
+        "poidsEffectif": 0.047,
+        "confiance": 0.59,
+        "raison": "46,9 % des commentaires sont négatifs (69 sur 147 commentaires lus) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Recherches Google (courbe), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « lunchly » : la dernière année ne garde que 13 % de la meilleure année",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=lunchly"
+      },
+      {
+        "titre": "Lunchly : aucun article de presse sur les 12 derniers mois, plus forte part de la presse en octobre 2024 (37 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 63,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=lunchly&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Lunchly",
+        "source": "YouTube",
+        "date": "2024-11-06",
+        "fiabilite": 59,
+        "statut": "Retenu",
+        "extrait": "Lunchly is good I just tried it the nachos but lunchables is very good so stop lying about that and also the salsa tastes horrible"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Lunchly",
+        "source": "YouTube",
+        "date": "2024-10-17",
+        "fiabilite": 59,
+        "statut": "Retenu",
+        "extrait": "Lunchables and lunchly are bad but lunch makers are the goat"
+      },
+      {
+        "titre": "Lunchly : 41 402 commentaires YouTube lus de septembre 2024 à novembre 2026, mois le plus fort octobre 2024 (16 304)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Lunchly : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-11-06",
+        "fiabilite": 23,
+        "statut": "Retenu",
+        "extrait": "Lunchly is good I just tried it the nachos but lunchables is very good so stop lying about that and also the salsa tastes horrible"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        1.8,
+        2.0,
+        1.5,
+        1.0,
+        1.2,
+        1.0,
+        2.2,
+        1.5,
+        1.6,
+        1.0,
+        1.2,
+        1.0
+      ],
+      "prevu": [
+        1.0,
+        0.9,
+        0.8,
+        0.8,
+        0.7,
+        0.7
+      ],
+      "bas": [
+        0.4,
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "haut": [
+        1.8,
+        2.2,
+        2.9,
+        3.2,
+        3.9,
+        6.1
+      ]
+    },
+    "sources": [
+      "GDELT",
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": -0.541
+  },
+  {
+    "id": "chamoy-pickle",
+    "nom": "Chamoy pickle",
+    "embleme": {
+      "type": "fruit-rond",
+      "couleur": "#6A8A3A",
+      "picots": 0.8,
+      "aplati": 1.25
+    },
+    "couleur": "#F0C2B8",
+    "verdict": "buzz",
+    "confiance": 0.55,
+    "phase": "declin",
+    "pourquoi": [
+      {
+        "source": "google_trends",
+        "libelle": "Recherches Google (courbe)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.3,
+        "poidsEffectif": 0.3,
+        "confiance": 1.0,
+        "raison": "Moyenne de la dernière année 3 sur 100, contre 11 la première année : perte de 69 %"
+      },
+      {
+        "source": "gdelt_curve",
+        "libelle": "Presse mondiale (nombre d'articles)",
+        "famille": "attention",
+        "valeur": 0,
+        "poids": 0.2,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "Trop peu d'articles pour juger : au plus 4 articles dans un mois (il en faut 10 au moins une fois) et des articles 0 mois sur 12 seulement (il en faut 9)."
+      },
+      {
+        "source": "youtube_curve",
+        "libelle": "Commentaires YouTube (nombre)",
+        "famille": "attention",
+        "valeur": -1,
+        "poids": 0.05,
+        "poidsEffectif": 0.04,
+        "confiance": 0.8,
+        "raison": "Un pic de commentaires sans hausse durable : 7 043 en juillet 2023, contre 131 par mois d'habitude (54 fois plus), et 93 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "libelle": "Presse mondiale (ce que disent les articles)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.25,
+        "poidsEffectif": 0.0,
+        "confiance": 0.0,
+        "raison": "articles pas encore lus pour cette tendance"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "libelle": "Commentaires YouTube (vocabulaire)",
+        "famille": "content",
+        "valeur": -1,
+        "poids": 0.12,
+        "poidsEffectif": 0.037,
+        "confiance": 0.31,
+        "raison": "0 % des commentaires décrivent une habitude, une recette ou un rachat (0 sur 67 commentaires lus) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "libelle": "Commentaires YouTube (ressenti négatif)",
+        "famille": "content",
+        "valeur": 0,
+        "poids": 0.08,
+        "poidsEffectif": 0.019,
+        "confiance": 0.24,
+        "raison": "23,9 % des commentaires sont négatifs (16 sur 67 commentaires lus) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "ceQuiFeraitChanger": [
+      "Sans Recherches Google (courbe), le verdict deviendrait « à confirmer »."
+    ],
+    "preuves": [
+      {
+        "titre": "Recherches Google « chamoy pickle » : perte de 69 % entre la première et la dernière année",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=chamoy%20pickle"
+      },
+      {
+        "titre": "Chamoy pickle : 26 020 commentaires YouTube lus d'août 2021 à novembre 2026, mois le plus fort juillet 2023 (7 043)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-03-21",
+        "fiabilite": 31,
+        "statut": "Retenu",
+        "extrait": "By the way guys it just taste like a normal pickle I’ve tried it before with my family :/"
+      },
+      {
+        "titre": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2022-05-20",
+        "fiabilite": 31,
+        "statut": "Retenu",
+        "extrait": "Hey spice man. I love CHAMOY. Wonder if they have the in Northern California???? Want to try that."
+      },
+      {
+        "titre": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2021-09-13",
+        "fiabilite": 31,
+        "statut": "Retenu",
+        "extrait": "Try a cool aid pickle"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Chamoy pickle",
+        "source": "YouTube",
+        "date": "2023-09-01",
+        "fiabilite": 24,
+        "statut": "À confirmer",
+        "extrait": "All that sounds disgusting"
+      }
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        4.0,
+        3.5,
+        3.8,
+        3.8,
+        3.2,
+        4.6,
+        4.0,
+        3.5,
+        3.0,
+        2.2,
+        2.8,
+        2.5
+      ],
+      "prevu": [
+        2.0,
+        1.9,
+        1.9,
+        1.8,
+        1.7,
+        1.7
+      ],
+      "bas": [
+        0.9,
+        0.5,
+        0.3,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "haut": [
+        3.6,
+        5.0,
+        6.6,
+        8.1,
+        9.6,
+        11.4
+      ]
+    },
+    "sources": [
+      "Google Trends",
+      "YouTube"
+    ],
+    "score": -0.377
+  }
+]

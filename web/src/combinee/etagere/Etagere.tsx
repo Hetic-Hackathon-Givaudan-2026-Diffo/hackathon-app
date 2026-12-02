@@ -288,8 +288,9 @@ export function Etagere({
             ))}
             {!liste.length && (
               <p className="eta-vide">
-                Aucun produit pour ce filtre. Effacez la recherche ou changez
-                d’onglet.
+                {lab && filtre === 'tout'
+                  ? 'Aucune opportunité dans ce labo pour l’instant.' // données du pipeline : un labo peut n'avoir aucun produit
+                  : 'Aucun produit pour ce filtre. Effacez la recherche ou changez d’onglet.'}
               </p>
             )}
           </div>

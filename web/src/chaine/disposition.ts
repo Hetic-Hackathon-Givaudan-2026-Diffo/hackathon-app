@@ -37,6 +37,9 @@ export const Z_VEINE = MINE.zFond + 0.06; // la face des veines
 export const Z_MINEUR = MINE.zFond + 0.62; // où le Mineur pioche, face à sa veine
 export const Z_RAIL = -7.25;
 export const Z_ABORD_RAIL = Z_RAIL - 0.5; // où il pose la donnée dans le wagonnet
+// Les veines se répartissent sur la largeur de la galerie (de 11,4 à 17,9) : 1,3 entre deux pour six sources (données
+// inventées), plus d'écart quand il y en a moins (données du pipeline : trois sources).
+const PAS_VEINE = SOURCES.length > 1 ? 6.5 / (SOURCES.length - 1) : 0;
 export const VEINES: {
   source: string;
   court: string;
@@ -45,7 +48,7 @@ export const VEINES: {
 }[] = SOURCES.map((s, i) => ({
   source: s.nom,
   court: s.court,
-  x: 11.4 + i * 1.3,
+  x: 11.4 + i * PAS_VEINE,
   poids: s.volumeJour,
 }));
 export const GALERIE_CONDAMNEE = { x: 19.2, largeur: 0.9 };

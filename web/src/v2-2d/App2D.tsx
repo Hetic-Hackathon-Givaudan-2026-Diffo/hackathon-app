@@ -313,7 +313,8 @@ export default function App2D() {
           <div className="brand">TrendLab</div>
           <div className="right">
             <span className="mock">
-              Maquette interactive · données fictives
+              Tendances : données réelles (Google Trends, GDELT, YouTube).
+              Catalogue d’arômes simulé.
             </span>
             <div className="me">
               <i />

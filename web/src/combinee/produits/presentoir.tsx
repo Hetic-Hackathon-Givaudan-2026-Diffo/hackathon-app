@@ -10,7 +10,12 @@ import '@fontsource/atkinson-hyperlegible-next/700.css';
 import '../../style.css';
 import '../../commun/commun.css';
 import './produits.css';
-import { LABOS, PRODUITS, type Produit } from '../../donnees/fictives';
+import {
+  LABOS,
+  PRODUITS,
+  PRODUITS_FICTIFS,
+  type Produit,
+} from '../../donnees/fictives';
 import { Produit3D } from './Produit3D';
 import { PlaqueProduit } from './PlaqueProduit';
 
@@ -41,7 +46,8 @@ const NOM_PALIER = [
 ];
 
 // Un produit d'exemple par segment et par score : le vrai produit du segment, rebaptisé « Exemple … », avec un score
-// imposé et des arômes tous au catalogue (éclair) ou non (fiole), en alternance.
+// imposé et des arômes tous au catalogue (éclair) ou non (fiole), en alternance. Un segment sans produit (données du
+// pipeline) prend son produit inventé : le présentoir montre les objets des 7 segments quelles que soient les données.
 const NOM_COURT: Record<string, string> = {
   'labo-laitiers': 'laitiers',
   'labo-complements': 'compléments',
@@ -52,7 +58,9 @@ function exemple(
   score: number,
   i: number,
 ): Produit {
-  const base = PRODUITS.find((p) => p.labo === labo.id)!;
+  const base =
+    PRODUITS.find((p) => p.labo === labo.id) ??
+    PRODUITS_FICTIFS.find((p) => p.labo === labo.id)!;
   const surEtagere = i % 2 === 0;
   return {
     ...base,

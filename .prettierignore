@@ -1,0 +1,11 @@
+# Pipeline Data (docs/data/pipeline/) : fichiers écrits ou relus tels quels par le code Python.
+# Les reformater casserait la vérification à chaque nouveau calcul, ou changerait le texte envoyé au modèle
+# (et donc les clés du cache des produits figés).
+sorties/
+cache/
+data/
+ia/tests/fixtures/
+ia/pipeline/prompts/
+web/src/donnees/pipeline/
+# Copies du code d'origine de chacun, gardées telles quelles
+docs/data/pipeline/sources-equipe/

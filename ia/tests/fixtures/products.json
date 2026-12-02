@@ -1,0 +1,257 @@
+[
+  {
+    "id": "matcha-the-glace",
+    "idea": {
+      "trend": "matcha",
+      "name": "Thé glacé au matcha, peu sucré",
+      "lab": "labo-boissons",
+      "sub_category": "Thés et infusions de plantes",
+      "flavors": [
+        {
+          "name": "Thé vert matcha",
+          "code": "AR-MAT-0112",
+          "in_catalogue": true,
+          "color": "#8DB46A"
+        },
+        {
+          "name": "Lait d’avoine",
+          "code": "AR-AVO-0204",
+          "in_catalogue": true,
+          "color": "#EFE6D2"
+        }
+      ],
+      "ingredients": [
+        "Poudre de matcha",
+        "Eau",
+        "Lait d’avoine",
+        "Sucre de canne"
+      ],
+      "differentiation": "Un matcha prêt à boire, doux et peu sucré : les boissons au matcha suivies restent très sucrées.",
+      "actions": [
+        "Proposer la formule à deux clients boissons",
+        "Préparer un échantillon peu sucré",
+        "Vérifier la tenue de la couleur verte à la lumière"
+      ],
+      "lead_time": "1 à 2 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    "criteria": [
+      72,
+      83,
+      95,
+      82
+    ],
+    "score": 82,
+    "criteria_notes": [
+      "Les recherches tiennent haut (x1,14 sur un an) : 72 sur 100.",
+      "Cinq sources sur six vont dans le sens du verdict, dans les deux familles : 83 sur 100.",
+      "La confiance du verdict est de 0,95 : 95 sur 100.",
+      "Les deux arômes sont au catalogue et le labo Boissons fait déjà des thés : 82 sur 100."
+    ]
+  },
+  {
+    "id": "matcha-glace-sesame",
+    "idea": {
+      "trend": "matcha",
+      "name": "Glace au matcha et sésame grillé",
+      "lab": "labo-laitiers",
+      "sub_category": "Glaces",
+      "flavors": [
+        {
+          "name": "Thé vert matcha",
+          "code": "AR-MAT-0112",
+          "in_catalogue": true,
+          "color": "#8DB46A"
+        },
+        {
+          "name": "Sésame grillé",
+          "code": null,
+          "in_catalogue": false,
+          "color": "#C9A66B"
+        }
+      ],
+      "ingredients": [
+        "Lait entier",
+        "Crème",
+        "Poudre de matcha",
+        "Pâte de sésame"
+      ],
+      "differentiation": "Le matcha sort des boissons : une glace au goût d’herbe grillée, rare en grande surface.",
+      "actions": [
+        "Développer l’arôme sésame grillé",
+        "Tester la couleur auprès de deux clients glaciers",
+        "Revoir le score dans trois mois"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    "criteria": [
+      72,
+      83,
+      95,
+      61
+    ],
+    "score": 77,
+    "criteria_notes": [
+      "Les recherches tiennent haut (x1,14 sur un an) : 72 sur 100.",
+      "Cinq sources sur six vont dans le sens du verdict, dans les deux familles : 83 sur 100.",
+      "La confiance du verdict est de 0,95 : 95 sur 100.",
+      "Un arôme sur deux est au catalogue : 61 sur 100."
+    ]
+  },
+  {
+    "id": "hot-honey-chips",
+    "idea": {
+      "trend": "hot_honey",
+      "name": "Chips au miel pimenté",
+      "lab": "labo-snacks",
+      "sub_category": "Chips et nachos",
+      "flavors": [
+        {
+          "name": "Miel de fleurs",
+          "code": "AR-MIE-0310",
+          "in_catalogue": true,
+          "color": "#E0A030"
+        },
+        {
+          "name": "Piment chipotle fumé",
+          "code": null,
+          "in_catalogue": false,
+          "color": "#B5523A"
+        }
+      ],
+      "ingredients": [
+        "Pommes de terre",
+        "Huile de tournesol",
+        "Miel en poudre",
+        "Piment"
+      ],
+      "differentiation": "Le sucré-piquant passe des pizzas aux snacks : les chips suivies restent salées ou fumées.",
+      "actions": [
+        "Développer l’arôme piment chipotle fumé",
+        "Présenter la piste à un client de chips",
+        "Doser le piquant pour un large public"
+      ],
+      "lead_time": "3 à 6 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    "criteria": [
+      80,
+      75,
+      88,
+      63
+    ],
+    "score": 77,
+    "criteria_notes": [
+      "Les recherches montent (x1,4 sur un an) : 80 sur 100.",
+      "Quatre sources sur six vont dans le sens du verdict : 75 sur 100.",
+      "La confiance du verdict est de 0,88 : 88 sur 100.",
+      "Un arôme sur deux est au catalogue : 63 sur 100."
+    ]
+  },
+  {
+    "id": "hot-honey-sauce",
+    "idea": {
+      "trend": "hot_honey",
+      "name": "Sauce miel pimenté pour pizza",
+      "lab": "labo-sale",
+      "sub_category": "Sauces et dips",
+      "flavors": [
+        {
+          "name": "Miel de fleurs",
+          "code": "AR-MIE-0310",
+          "in_catalogue": true,
+          "color": "#E0A030"
+        },
+        {
+          "name": "Piment rouge",
+          "code": "AR-PIM-0118",
+          "in_catalogue": true,
+          "color": "#C0503A"
+        }
+      ],
+      "ingredients": [
+        "Miel",
+        "Piment rouge",
+        "Vinaigre de cidre",
+        "Sel"
+      ],
+      "differentiation": "Une sauce prête à verser, au piquant dosé : la plupart des pizzerias la font encore elles-mêmes.",
+      "actions": [
+        "Proposer la formule à deux clients de sauces",
+        "Préparer un échantillon pour la restauration",
+        "Vérifier la tenue du miel à la cuisson"
+      ],
+      "lead_time": "1 à 2 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    "criteria": [
+      80,
+      75,
+      88,
+      85
+    ],
+    "score": 82,
+    "criteria_notes": [
+      "Les recherches montent (x1,4 sur un an) : 80 sur 100.",
+      "Quatre sources sur six vont dans le sens du verdict : 75 sur 100.",
+      "La confiance du verdict est de 0,88 : 88 sur 100.",
+      "Les deux arômes sont au catalogue et le labo fait déjà des sauces : 85 sur 100."
+    ]
+  },
+  {
+    "id": "yuzu-limonade",
+    "idea": {
+      "trend": "yuzu",
+      "name": "Limonade pétillante au yuzu",
+      "lab": "labo-boissons",
+      "sub_category": "Boissons gazeuses",
+      "flavors": [
+        {
+          "name": "Zeste de yuzu",
+          "code": "AR-YUZ-0087",
+          "in_catalogue": true,
+          "color": "#EBCB4F"
+        },
+        {
+          "name": "Citron vert",
+          "code": "AR-CIT-0145",
+          "in_catalogue": true,
+          "color": "#A8C66C"
+        }
+      ],
+      "ingredients": [
+        "Jus de yuzu",
+        "Eau gazeuse",
+        "Sucre de canne",
+        "Jus de citron vert"
+      ],
+      "differentiation": "Un agrume rare dans une limonade peu sucrée : les limonades suivies restent au citron.",
+      "actions": [
+        "Garder en veille et relire le score chaque mois",
+        "Vérifier le coût du jus de yuzu",
+        "Attendre une hausse des recherches avant un brief"
+      ],
+      "lead_time": "1 à 2 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    "criteria": [
+      38,
+      40,
+      73,
+      88
+    ],
+    "score": 60,
+    "criteria_notes": [
+      "Les recherches se tassent (x0,86 sur un an) : 38 sur 100.",
+      "Deux sources sur six vont dans le sens du verdict : 40 sur 100.",
+      "La confiance du verdict est de 0,73 : 73 sur 100.",
+      "Les deux arômes sont au catalogue : 88 sur 100."
+    ]
+  }
+]

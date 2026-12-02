@@ -1,0 +1,400 @@
+### [markdown 0]
+# Collecte des commentaires YouTube
+
+## L'idée
+
+Pour savoir comment les gens réagissent à un produit, on récupère les **commentaires des vidéos YouTube** qui en parlent.
+On ne peut pas copier-coller des milliers de commentaires à la main : on passe par l'**API YouTube**, un service de Google qui permet à notre code de demander les données directement à YouTube.
+
+Pour chaque produit :
+1. on cherche les vidéos les plus vues ;
+2. on garde les plus commentées, en anglais ;
+3. on choisit à la main celles qui parlent vraiment du produit ;
+4. on télécharge leurs commentaires avec leur date.
+
+---
+
+## Étape 0 : obtenir une clé API (à faire une seule fois)
+
+Une **clé API**, c'est comme un **badge d'accès** : elle dit à Google "c'est notre projet qui fait la demande". Sans elle, YouTube refuse de répondre.
+
+On a utilisé **notre compte Google personnel**. C'est **gratuit**, pas besoin de carte bancaire.
+
+### 1. Créer un projet Google Cloud
+1. Aller sur **https://console.cloud.google.com** et se connecter avec son compte Google.
+2. En haut de la page, cliquer sur le **sélecteur de projet**, puis **Nouveau projet**.
+3. Donner un nom (ex. `hackathon-givaudan`), puis cliquer sur **Créer**.
+4. Vérifier que ce projet est bien **sélectionné** en haut de la page.
+
+### 2. Activer l'API YouTube
+1. Menu ☰ (en haut à gauche) → **API et services** → **Bibliothèque**.
+2. Chercher **YouTube Data API v3**.
+3. Cliquer dessus, puis sur **Activer**.
+
+### 3. Créer la clé API
+1. Menu ☰ → **API et services** → **Identifiants**.
+2. Cliquer sur **+ Créer des identifiants** → **Clé API**.
+3. Google affiche la clé (une longue suite de lettres et de chiffres) : la **copier**.
+
+### 4. Protéger la clé (conseillé)
+1. Dans **Identifiants**, cliquer sur la clé qu'on vient de créer.
+2. Dans **Restrictions relatives aux API**, choisir **Restreindre la clé**, puis cocher **YouTube Data API v3**.
+3. Cliquer sur **Enregistrer**.
+
+→ Si quelqu'un vole la clé, il ne pourra s'en servir que pour YouTube.
+
+### 5. Ranger la clé dans un fichier `.env`
+On ne met **jamais** la clé directement dans le notebook : si on le partage ou si on le met sur GitHub, tout le monde la verrait.
+
+À la racine du projet (à côté du dossier `notebooks`), on crée un fichier nommé **`.env`** qui contient une seule ligne :
+
+```
+YT_API_KEY=colle_ta_clé_ici
+```
+
+- Le fichier `.env` est dans le **`.gitignore`** : il n'est **jamais envoyé sur GitHub**.
+- Dans le notebook, `load_dotenv()` lit ce fichier, et `os.getenv("YT_API_KEY")` récupère la clé.
+- Si la cellule affiche `Key loaded: True`, tout est bon ✅
+
+---
+
+## Le quota : la limite de Google
+
+L'API est gratuite, mais Google donne un **budget de 10 000 "unités" par jour** et par projet. Chaque demande coûte des unités :
+
+| Demande | Coût | Ce qu'on en fait |
+|---|---|---|
+| Rechercher des vidéos (`search`) | **100** unités par page de 50 vidéos | Trouver les vidéos sur un produit |
+| Infos sur des vidéos (`videos`) | **1** unité pour 50 vidéos | Connaître la langue et le nombre de commentaires |
+| Lire des commentaires (`commentThreads`) | **1** unité pour 100 commentaires | Télécharger les commentaires |
+
+→ La **recherche** est de loin le plus cher : 5 pages = **500 unités par produit**.
+→ Le budget se remet à zéro **chaque nuit à minuit, heure de Californie** (vers 9 h du matin en France).
+
+---
+
+## Partie 1 : test sur une seule vidéo
+
+Avant de tout lancer, on vérifie que ça marche sur **une vidéo** dont on connaît l'identifiant (`VIDEO_ID`, la partie après `v=` dans le lien YouTube).
+
+- `get_comments()` récupère **tous les commentaires** de la vidéo, page par page (100 par page), avec leurs réponses.
+- On enregistre seulement le **texte** dans `youtube_comments.csv`.
+
+---
+
+## Partie 2 : plusieurs vidéos par produit
+
+On change le nom du produit dans **`product_to_search`** (ex. `"lunchly"`), puis on lance les cellules dans l'ordre. **On recommence pour chaque produit.**
+
+### 1. Chercher les vidéos : `search_video_ids()`
+On demande à YouTube les vidéos sur le produit, **triées par nombre de vues**, en privilégiant l'**anglais**.
+5 pages de 50 → jusqu'à **250 vidéos**. Les doublons sont retirés.
+
+### 2. Garder les meilleures : `top_by_comments()`
+Pour chaque vidéo, on récupère sa **langue** et son **nombre de commentaires** :
+- on garde seulement les vidéos **en anglais** (langue indiquée par YouTube, ou devinée à partir du titre et de la description avec `langdetect`) ;
+- on garde les **10 vidéos les plus commentées**.
+
+Le notebook affiche le classement avec le lien de chaque vidéo.
+
+### 3. Choisir à la main : `top_to_keep`
+Certaines vidéos du top 10 ne parlent pas vraiment du produit (le mot apparaît juste dans le titre, par exemple).
+On ouvre les liens, et on garde à la main **les vidéos les plus pertinentes** (3 à 5 selon le produit).
+
+### 4. Télécharger les commentaires : `get_comments()`
+Pour chaque vidéo gardée, on récupère **tous les commentaires principaux** (sans les réponses), avec :
+- le **texte** du commentaire ;
+- sa **date** de publication.
+
+Si une vidéo a les commentaires désactivés, elle est simplement **ignorée**.
+
+### 5. Enregistrer
+Tous les commentaires du produit vont dans un seul fichier :
+`raw_data/product_yt_comments/<produit>_top_to_keep_comments.csv`
+
+| Colonne | Contenu |
+|---|---|
+| `product` | le nom du produit (pour pouvoir mélanger les fichiers plus tard) |
+| `text` | le texte du commentaire |
+| `date` | la date du commentaire (ex. `2024-03-15T12:34:56Z`) |
+
+Ces fichiers servent ensuite à **compter les commentaires par mois** (courbes YouTube) et à **l'analyse de sentiment**.
+
+---
+
+## À garder en tête
+
+- **On ne prend pas toutes les vidéos** : seulement quelques vidéos très commentées par produit. C'est un **échantillon**, pas tout YouTube.
+- **Le choix des vidéos est fait à la main** : c'est plus pertinent, mais un peu subjectif.
+- **Seulement l'anglais** : pour pouvoir comparer les produits entre eux et faciliter l'analyse de sentiment.
+- **Une vidéo virale pèse lourd** : une seule vidéo avec 60 000 commentaires peut créer un énorme pic dans la courbe.
+
+### [markdown 1]
+### COLLECT FOR ONE VIDEO
+
+### [code 2]
+import os
+from pathlib import Path
+from googleapiclient.discovery import build
+from dotenv import load_dotenv, find_dotenv
+
+
+load_dotenv()
+print("Key loaded:", os.getenv("YT_API_KEY") is not None)   # should print True
+
+### [code 3]
+# --- Setup -------------------------------------------------------------------
+
+# Read the YouTube Data API key from an environment variable so it never ends up in the notebook
+API_KEY = os.getenv("YT_API_KEY")
+print("Key loaded:", API_KEY is not None)  # Quick check that the key was found
+
+# ID of the video to scrape (the part after "v=" in the YouTube URL)
+VIDEO_ID = "hnh_xDOxnzE"
+
+# Build a client for the YouTube Data API v3, authenticated with the API key
+youtube = build("youtube", "v3", developerKey=API_KEY)
+
+
+# --- Helpers -----------------------------------------------------------------
+
+def get_all_replies(parent_id):
+    """commentThreads only includes up to 5 replies per thread; this fetches all of them."""
+    replies, token = [], None
+    while True:
+        # comments().list with parentId returns the replies to one top-level comment.
+        # maxResults=100 is the API's per-page maximum.
+        resp = youtube.comments().list(
+            part="snippet", parentId=parent_id, maxResults=100,
+            pageToken=token, textFormat="plainText"  # plainText strips HTML from the comment text
+        ).execute()
+
+        # Keep only the "snippet" of each reply (author, text, likes, date, ...)
+        replies += [r["snippet"] for r in resp["items"]]
+
+        # If there's another page of results, loop again with its token; otherwise stop
+        token = resp.get("nextPageToken")
+        if not token:
+            return replies
+
+
+def get_comments(video_id, include_replies=True):
+    """Fetch every top-level comment on a video, optionally with all of its replies."""
+    comments, token = [], None
+    while True:
+        # commentThreads().list returns top-level comments plus a preview of their replies.
+        # order="time" sorts newest first; maxResults=100 is the per-page maximum.
+        resp = youtube.commentThreads().list(
+            part="snippet,replies", videoId=video_id, maxResults=100,
+            pageToken=token, order="time", textFormat="plainText"
+        ).execute()
+
+        for item in resp["items"]:
+            # The top-level comment's data sits inside the thread object
+            top = item["snippet"]["topLevelComment"]["snippet"]
+
+            # Keep only the fields we need for the analysis
+            entry = {
+                "author": top["authorDisplayName"],
+                "text": top["textDisplay"],
+                "likes": top["likeCount"],
+                "published": top["publishedAt"],                  # ISO 8601 timestamp (UTC)
+                "reply_count": item["snippet"]["totalReplyCount"],
+                "replies": [],
+            }
+
+            if include_replies and entry["reply_count"] > 0:
+                # The thread already includes a few replies (max 5).
+                # If those are all of them, use them directly and skip the extra API call...
+                if entry["reply_count"] <= len(item.get("replies", {}).get("comments", [])):
+                    entry["replies"] = [r["snippet"] for r in item["replies"]["comments"]]
+                # ...otherwise fetch the full list of replies with a separate request
+                else:
+                    entry["replies"] = get_all_replies(item["id"])
+
+            comments.append(entry)
+
+        # Move on to the next page of threads, or stop when there are none left
+        token = resp.get("nextPageToken")
+        if not token:
+            return comments
+
+
+# --- Run ---------------------------------------------------------------------
+
+comments = get_comments(VIDEO_ID)
+print(f"Fetched {len(comments)} top-level comments")
+
+# Preview the first 5 comments: author, like count, and the first 80 characters of the text
+for c in comments[:5]:
+    print(f"{c['author']} ({c['likes']} likes): {c['text'][:80]}")
+
+### [code 4]
+import csv  # Standard library module for writing CSV files
+
+# Fetch every top-level comment (and its replies) for the video
+comments = get_comments(VIDEO_ID)
+print(f"Fetched {len(comments)} top-level comments")
+
+# Open the output file for writing:
+# - "w" creates the file, or overwrites it if it already exists
+# - newline="" stops csv from adding blank lines between rows on Windows
+# - "utf-8-sig" adds a BOM so Excel shows emojis and accents correctly
+with open("youtube_comments.csv", "w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.writer(f)  # Takes care of quoting commas, quotes and line breaks inside comments
+    writer.writerow(["text"])           # header
+    for c in comments:
+        # Write one row per top-level comment, with only its text
+        # (author, likes, date and replies are not saved)
+        writer.writerow([c["text"]])
+
+print("Saved to youtube_comments.csv")
+
+### [markdown 5]
+### GET COMMENTS FROM MULTIPLE VIDEOS
+
+### [code 6]
+import os
+from googleapiclient.discovery import build  # Google's client library for its APIs
+
+# Create a YouTube Data API v3 client. os.environ[...] raises a KeyError if the key
+# is missing, so a missing key stops the cell straight away.
+youtube = build("youtube", "v3", developerKey=os.environ["YT_API_KEY"])
+product_to_search = "lunchly"  # replace with your product name
+
+
+def search_video_ids(query, pages=5):
+    """Search YouTube for `query` and return up to pages*50 unique video IDs, most viewed first."""
+    ids, token = [], None
+    for _ in range(pages):
+        # search().list is expensive: each call costs 100 quota units (5 pages = 500 units)
+        resp = youtube.search().list(
+            q=query, part="id", type="video",       # only videos (no channels or playlists), IDs only
+            order="viewCount", maxResults=50, pageToken=token,  # most viewed first, 50 = max per page
+            relevanceLanguage="en",   # bias results toward English
+        ).execute()
+
+        # Pull the video ID out of each search result
+        ids += [item["id"]["videoId"] for item in resp["items"]]
+
+        # Go to the next page of results, or stop early if there isn't one
+        token = resp.get("nextPageToken")
+        if not token:
+            break
+
+    # Remove duplicates but keep the original order (dict keys keep insertion order)
+    return list(dict.fromkeys(ids))
+
+
+def is_english(snippet):
+    """Return True if a video's snippet looks English, False otherwise."""
+    # Prefer the spoken-audio language, then the metadata language.
+    lang = snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage")
+    if lang:
+        return lang.lower().startswith("en")   # matches "en", "en-US", "en-GB", ...
+    # No language set: fall back to detecting it from the title + description.
+    try:
+        from langdetect import detect  # imported here so the cell still runs without langdetect
+        text = f'{snippet.get("title", "")} {snippet.get("description", "")}'
+        return detect(text) == "en"
+    except Exception:
+        return False   # can't tell (or langdetect not installed), so leave it out
+
+
+def top_by_comments(ids, n=5):
+    """Look up the stats for each video, keep the English ones, and return the n with the most comments."""
+    videos = []
+    # videos().list accepts at most 50 IDs per call, so go through the IDs in batches of 50
+    # (this costs only 1 quota unit per batch)
+    for i in range(0, len(ids), 50):
+        resp = youtube.videos().list(
+            part="snippet,statistics", id=",".join(ids[i:i + 50]),  # snippet = title/language, statistics = counts
+        ).execute()
+        for v in resp["items"]:
+            # Skip videos that aren't in English
+            if not is_english(v["snippet"]):
+                continue
+            videos.append({
+                "id": v["id"],
+                "title": v["snippet"]["title"],
+                # commentCount is missing when comments are disabled, so default to 0.
+                # The API returns counts as strings, so convert to int for sorting.
+                "comments": int(v["statistics"].get("commentCount", 0)),
+            })
+    # Sort by comment count, highest first, and keep the top n
+    return sorted(videos, key=lambda v: v["comments"], reverse=True)[:n]
+
+
+def get_comments(video_id, max_comments=None):
+    """Fetch top-level comments for a video, with their publish date."""
+    comments, token = [], None
+    while True:
+        try:
+            resp = youtube.commentThreads().list(
+                part="snippet", videoId=video_id,     # "snippet" only: no replies
+                maxResults=100, pageToken=token, textFormat="plainText",  # 100 = max per page
+            ).execute()
+        except Exception as e:
+            # e.g. comments disabled on this video
+            print(f"  Skipping {video_id}: {e}")
+            break
+        for item in resp.get("items", []):
+            s = item["snippet"]["topLevelComment"]["snippet"]
+            comments.append({
+                "text": s["textDisplay"],
+                "date": s["publishedAt"],   # e.g. "2024-03-15T12:34:56Z"
+            })
+            # Stop as soon as we hit the optional limit (None = no limit, fetch everything)
+            if max_comments and len(comments) >= max_comments:
+                return comments
+        # Go to the next page of comments, or stop when there are none left
+        token = resp.get("nextPageToken")
+        if not token:
+            break
+    return comments
+
+
+# 1. Find the top videos by comment count
+#    search -> up to 250 video IDs -> keep the English ones -> the 10 with the most comments
+top10 = top_by_comments(search_video_ids(product_to_search), n=10)
+
+# Print the ranking: comment count (with thousands separators), short link, title
+for rank, v in enumerate(top10, 1):
+    print(f'{rank}. {v["comments"]:,} comments  https://youtu.be/{v["id"]}  {v["title"]}')
+
+# Keep only the video IDs, to pass to get_comments() later
+top10_ids = [v["id"] for v in top10]
+
+### [code 7]
+# remove non-relevant video links from the list of top 10 video IDs
+# We chose the most releveant to get a top 5 or 4
+top_to_keep = [top10_ids[0], top10_ids[1], top10_ids[2]]
+print("Top video IDs to keep:", top_to_keep)
+
+
+### [code 8]
+# Fetch the comments for every selected video and collect them all into one list
+all_comments = []
+for video_id in top_to_keep:
+    print(f"Fetching comments for video {video_id}...")
+    comments = get_comments(video_id)  # list of {"text", "date"} dicts; empty if comments are disabled
+    for c in comments:
+        # Keep only the text and publish date of each comment
+        all_comments.append({
+            "text": c["text"],
+            "date": c["date"],
+        })
+
+# Write every comment into one CSV per product, in raw_data/product_yt_comments/
+# - rf"..." = raw f-string: backslashes stay as-is and {product_to_search} is filled in
+# - "w" overwrites any previous file for this product
+# - newline="" stops blank lines between rows on Windows
+# - "utf-8-sig" adds a BOM so Excel shows emojis and accents correctly
+with open(rf"notebooks\raw_data\product_yt_comments\{product_to_search}_top_to_keep_comments.csv", "w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.writer(f)  # takes care of quoting commas, quotes and line breaks inside comments
+    writer.writerow(["product", "text", "date"])           # header
+    for c in all_comments:
+        # One row per comment, tagged with the product name so the CSVs can be combined later
+        writer.writerow([product_to_search, c["text"], c["date"]])
+
+print(f"Saved to notebooks\raw_data\product_yt_comments\{product_to_search}_top_to_keep_comments.csv")
