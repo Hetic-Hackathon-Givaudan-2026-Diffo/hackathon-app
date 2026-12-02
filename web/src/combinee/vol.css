@@ -1,0 +1,120 @@
+/* Vague 4 : ouvrir un produit (C22 à C25). Voir VolProduit.tsx pour la technique. */
+
+/* Le noir léger qui s'installe pendant la lévitation : au-dessus de toute l'interface (30), sous la fenêtre (100) et sous
+   l'objet volant (150). Il bloque les clics pendant le vol. */
+.vol-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(10, 55, 58, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.vol-voile.actif {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* La fenêtre pendant le vol : montée mais invisible (sa place d'objet se mesure déjà), puis elle apparaît autour de
+   l'objet par un simple fondu (pas de glissement : la place de l'objet ne doit pas bouger sous lui). */
+.fp-voile.fp-3d .fp {
+  animation: fp-fondu 0.3s ease both;
+}
+@keyframes fp-fondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fp-voile.fp-3d.attente {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+.fp-voile.fp-3d.attente .fp {
+  animation: none;
+  opacity: 0;
+}
+.fp-voile.fp-3d.sortie {
+  animation: fp-sortie 0.25s ease both;
+  pointer-events: none;
+}
+@keyframes fp-sortie {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* La place de l'objet 3D (la View de VolProduit se cale dessus) : vide, plus grande que l'ancien emballage 2D. */
+.fp-voile.fp-3d .fp-pack {
+  display: block;
+  width: 100%;
+  height: 250px;
+  animation: none;
+}
+@media (max-height: 780px) {
+  .fp-voile.fp-3d .fp-pack {
+    height: 200px;
+  }
+}
+
+/* Le zoom du fond (correction du 01/12, C23) : pendant le vol, la vue AVANCE vers le produit. VolProduit écrit --zoom
+   (1 à 1,08) et le point de zoom (--zoom-x, --zoom-y : le centre de la case, en pixels) sur <html>, image après image. Sont
+   agrandis ensemble : la scène (.fond-zoom) et l'étagère avec son canvas (.eta-zoom). Au repos --zoom vaut 1 : rien ne bouge. */
+.fond-zoom {
+  position: fixed;
+  inset: 0;
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+.hud > .eta-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+/* Le canvas des objets de l'étagère reçoit la transformation inverse : à l'écran il garde sa taille, et chaque <View> dessine
+   l'objet dans le rectangle (déjà agrandi) de sa case. */
+.eta-zoom > .eta-canvas {
+  transform: scale(calc(1 / var(--zoom, 1)));
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+
+/* Correction du 01/12 : une colonne de la fenêtre produit qui déborde défile, et le dit : une barre bien visible (la barre fine
+   de macOS disparaît au repos) et, en haut et en bas, un dégradé d'ombre qui n'apparaît que s'il reste du contenu à voir
+   (technique des « ombres de défilement » : deux voiles qui défilent avec le texte masquent les deux ombres fixes). Le
+   défilement se fait à la molette, ou au clavier (la colonne prend le focus avec Tab : flèches haut et bas, page, fin). */
+.fp-voile.fp-3d .fp-volet {
+  scrollbar-width: thin;
+  scrollbar-color: #a9a39a #f6f4f1;
+  background:
+    linear-gradient(#f6f4f1 30%, rgba(246, 244, 241, 0)) 0 0 / 100% 26px
+      no-repeat local,
+    linear-gradient(rgba(246, 244, 241, 0), #f6f4f1 70%) 0 100% / 100% 26px
+      no-repeat local,
+    radial-gradient(
+        farthest-side at 50% 0,
+        rgba(20, 32, 30, 0.22),
+        rgba(20, 32, 30, 0)
+      )
+      0 0 / 100% 9px no-repeat scroll,
+    radial-gradient(
+        farthest-side at 50% 100%,
+        rgba(20, 32, 30, 0.22),
+        rgba(20, 32, 30, 0)
+      )
+      0 100% / 100% 9px no-repeat scroll,
+    #f6f4f1;
+}
+.fp-voile.fp-3d .fp-volet:focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: -2px;
+}

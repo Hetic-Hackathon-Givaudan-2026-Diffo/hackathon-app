@@ -12,6 +12,8 @@ ENV HUSKY=0
 COPY package.json package-lock.json ./
 COPY api/package.json api/
 COPY web/package.json web/
+# Le correctif de drei, appliqué par le postinstall (patch-package)
+COPY patches patches
 RUN npm ci
 COPY api api
 COPY web web

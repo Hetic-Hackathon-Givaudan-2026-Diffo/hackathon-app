@@ -3,21 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <!-- En ligne mais non répertorié : aucun moteur de recherche n'indexe le site (adr D5, article 10 du règlement) -->
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <!-- L'accueil envoie directement sur la version combinée ; /v2-2d/ reste disponible comme repli -->
+    <meta http-equiv="refresh" content="0; url=combinee/" />
     <title>TrendLab</title>
-    <script>
-      // Applique le thème mémorisé avant le premier rendu, sans flash
-      // (même clé que web/src/infrastructure/themeStorage.ts)
-      try {
-        var storedTheme = localStorage.getItem('trendlab-theme');
-        if (storedTheme === 'light' || storedTheme === 'dark') {
-          document.documentElement.dataset.theme = storedTheme;
-        }
-      } catch (error) {}
-    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <p><a href="combinee/">Ouvrir TrendLab</a></p>
+    <p><small>Données simulées.</small></p>
   </body>
 </html>

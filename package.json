@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "format": "prettier --write . '!db/data'",
     "format:check": "prettier --check . '!db/data'",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "patch-package"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs}": [
@@ -31,6 +32,7 @@
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "patch-package": "8.0.1",
     "prettier": "^3.9.10",
     "typescript-eslint": "^8.72.1"
   }

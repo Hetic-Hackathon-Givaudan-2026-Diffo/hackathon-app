@@ -1,0 +1,1041 @@
+/* Conventions de D13 : deux polices, trois tailles (40, 22, 16), 16 px au minimum. */
+:root {
+  --encre: #14201e;
+  --fond: #e3cdb3;
+  --papier: #fbf5ec;
+  --trait: rgba(20, 32, 30, 0.14);
+  --durable: #0f7b6c;
+  --buzz: #ee8a3c;
+  --ecarte: #6f6963;
+  --titre: 'Familjen Grotesk', system-ui, sans-serif;
+  --texte: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+}
+
+html,
+body,
+#racine {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+/* L'interface passe toujours devant les étiquettes posées dans la scène (leur z-index va jusqu'à 20). */
+.interface {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Le titre du lieu, à droite du volet de gauche (v2). */
+.bandeau {
+  position: absolute;
+  top: 28px;
+  left: 378px;
+}
+.sur-titre {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.72;
+}
+.titre {
+  margin: 2px 0 10px;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: -0.01em;
+}
+.mention-fictive {
+  display: inline-block;
+  font-size: 16px;
+  padding: 4px 12px;
+  border: 1.5px dashed var(--encre);
+  border-radius: 999px;
+  background: rgba(251, 245, 236, 0.6);
+}
+
+.aide {
+  position: absolute;
+  right: 32px;
+  top: 32px;
+  z-index: 1;
+  max-width: 440px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(251, 245, 236, 0.75);
+  font-size: 16px;
+  text-align: right;
+}
+
+/* ---------- Panneaux (fiche du produit, équipes, benne, dossier) ---------- */
+.fiche {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 440px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+  background: var(--papier);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(70, 45, 20, 0.22);
+  pointer-events: auto;
+  animation: entree 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+@keyframes entree {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.fiche h1 {
+  font: 700 40px/1.05 var(--titre);
+  margin: 6px 0 18px;
+  letter-spacing: -0.01em;
+}
+.fiche h2 {
+  font: 600 22px/1.2 var(--titre);
+  margin: 0 0 10px;
+}
+.fiche section {
+  padding: 18px 0;
+  border-top: 1px solid var(--trait);
+}
+.fiche p {
+  margin: 0;
+}
+.fiche ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Le bouton Fermer reste au-dessus du texte (il était recouvert par le sur-titre). */
+.fiche-fermer {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  font: 600 16px var(--titre);
+  color: var(--encre);
+  background: transparent;
+  border: 1.5px solid var(--encre);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.fiche > .sur-titre {
+  padding-right: 96px;
+}
+
+.chaine {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.chaine li {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--trait);
+}
+.chaine li.fait {
+  background: var(--encre);
+}
+.chaine li.en-cours {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--encre) 0 8px,
+    transparent 8px 12px
+  );
+}
+.fiche .chaine-texte {
+  margin: 0 0 18px;
+}
+
+.score > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.score-valeur {
+  font: 700 40px/1 var(--titre);
+}
+.score-sur {
+  font-size: 16px;
+  opacity: 0.7;
+}
+.score p {
+  margin: 4px 0 10px;
+}
+.jauge {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--trait);
+  overflow: hidden;
+}
+.jauge span {
+  display: block;
+  height: 100%;
+  background: var(--encre);
+  border-radius: 4px;
+}
+
+.pastille {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(20, 32, 30, 0.35);
+  flex: none;
+}
+.pastille.petite {
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+}
+.tendances li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 6px 0;
+}
+.t-nom {
+  font-weight: 700;
+}
+.t-detail {
+  grid-column: 2 / 4;
+  opacity: 0.72;
+}
+.verdict {
+  font-size: 16px;
+  padding: 1px 10px;
+  border: 1.5px solid;
+  border-radius: 999px;
+}
+.verdict-a-confirmer {
+  border-style: dashed;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 3px 0;
+}
+.code {
+  flex-basis: 100%;
+  padding-left: 22px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.decisions li {
+  position: relative;
+  padding: 4px 0 4px 26px;
+}
+.decisions li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: 4px;
+}
+.mention {
+  padding-top: 16px;
+  border-top: 1px solid var(--trait);
+  opacity: 0.7;
+}
+
+.fiche .role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 16px;
+}
+.entonnoir {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.entonnoir > div {
+  flex: 1;
+}
+.entonnoir p {
+  margin: 4px 0 0;
+  opacity: 0.72;
+}
+.fleche {
+  font: 700 22px var(--titre);
+  opacity: 0.5;
+}
+.lignes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.lignes li:last-child {
+  border-bottom: 0;
+}
+.l-titre {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.l-valeur,
+.l-par {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.l-detail {
+  grid-column: 1 / 3;
+  opacity: 0.75;
+}
+.lien {
+  font: inherit;
+  color: var(--encre);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fiche section > .lien {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.criteres {
+  margin: 0;
+  padding-left: 22px;
+}
+.criteres li {
+  padding: 3px 0;
+}
+.repartition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.repartition span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.repartition strong {
+  font: 700 22px var(--titre);
+}
+.impact {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.impact dt {
+  font-weight: 700;
+}
+.impact dd {
+  margin: 2px 0 0;
+}
+.basculerait {
+  margin-top: 10px !important;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(20, 32, 30, 0.06);
+}
+.fiche .en-direct {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(20, 32, 30, 0.06);
+}
+.point-direct {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--durable);
+  animation: battement 1.2s ease-in-out infinite;
+}
+@keyframes battement {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* La décision reste visible en bas du panneau, même quand le dossier est long. */
+.decision {
+  position: sticky;
+  bottom: -24px;
+  margin: 0 -28px -24px;
+  padding: 16px 28px 24px !important;
+  background: var(--papier);
+  box-shadow: 0 -10px 20px rgba(251, 245, 236, 0.95);
+}
+.decision .principal {
+  width: 100%;
+  font: 600 22px var(--titre);
+  color: var(--papier);
+  background: var(--encre);
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.decision .principal:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Étiquettes posées dans la scène ---------- */
+.etiquette-poste,
+.nom-chimiste,
+.etiquette-metier,
+.bulle {
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.etiquette-poste {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  background: var(--papier);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(70, 45, 20, 0.2);
+}
+.etiquette-sur {
+  font-size: 16px;
+  opacity: 0.7;
+}
+.etiquette-poste strong {
+  font: 700 22px var(--titre);
+}
+.etiquette-action {
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nom-chimiste {
+  font: 600 16px var(--titre);
+  color: var(--papier);
+  background: var(--encre);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.etiquette-metier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  background: rgba(251, 245, 236, 0.85);
+  border-radius: 12px;
+  text-align: center;
+  white-space: normal;
+  width: 150px;
+}
+.etiquette-metier strong {
+  font: 600 16px var(--titre);
+}
+.etiquette-metier span {
+  font-size: 16px;
+  opacity: 0.72;
+  line-height: 1.25;
+}
+
+.etiquette-etage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  background: var(--papier);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(70, 45, 20, 0.16);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-100%, -50%);
+}
+.etiquette-etage.a-droite {
+  transform: translate(0, -50%);
+}
+.etiquette-etage.centre {
+  transform: translate(-50%, 0);
+}
+.etiquette-etage > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.etiquette-etage strong {
+  font: 600 16px var(--titre);
+}
+.etiquette-etage span span {
+  font-size: 16px;
+  opacity: 0.72;
+}
+
+/* La dernière décision d'un agent, posée au-dessus de sa tête, là où il la prend (vision.md, point 8 de D13). */
+.bulle {
+  font: 600 16px var(--titre);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--papier);
+  border: 1.5px solid var(--encre);
+  box-shadow: 0 6px 16px rgba(70, 45, 20, 0.18);
+  animation: bulle 2.4s ease-out forwards;
+}
+.bulle-durable {
+  color: var(--durable);
+  border-color: var(--durable);
+}
+.bulle-buzz {
+  color: #b85a12;
+  border-color: var(--buzz);
+}
+.bulle-a-confirmer {
+  border-style: dashed;
+}
+.bulle-ecarte {
+  color: var(--ecarte);
+  border-color: var(--ecarte);
+}
+@keyframes bulle {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Les raisons d'un verdict (fiche du produit, dossier du futur) ---------- */
+.notes {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.notes th,
+.notes td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  font-weight: 400;
+}
+.notes thead th {
+  font-weight: 700;
+  vertical-align: bottom;
+}
+.notes tbody th {
+  white-space: nowrap;
+}
+.notes td {
+  text-align: center;
+  width: 72px;
+}
+.note-1 {
+  color: var(--durable);
+  font-weight: 700;
+}
+.note--1 {
+  color: #b85a12;
+  font-weight: 700;
+}
+.note-0 {
+  opacity: 0.55;
+}
+.notes .total th,
+.notes .total td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.garde-fou {
+  margin-top: 10px !important;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--encre);
+}
+.legende {
+  margin-top: 10px !important;
+  opacity: 0.7;
+}
+.verifie {
+  color: var(--durable);
+}
+.fiche p.verifie {
+  margin-top: 6px;
+}
+.hors-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.composition li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 6px 0;
+}
+.composition .jauge {
+  grid-column: 1 / 3;
+  height: 6px;
+}
+.concurrence li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.concurrence li:last-child {
+  border-bottom: 0;
+}
+.concurrence .l-detail {
+  display: block;
+  opacity: 0.75;
+}
+
+/* Le mur des Juges : le nom et le verdict de chaque dossier, au-dessus du mur. */
+.dossier-mur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 104px;
+  padding: 5px 6px;
+  background: var(--papier);
+  border-radius: 12px;
+  border: 1.5px solid var(--trait);
+  box-shadow: 0 6px 16px rgba(70, 45, 20, 0.14);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -100%);
+}
+.dossier-mur strong {
+  font: 600 16px/1.15 var(--titre);
+}
+.dossier-mur .mot-verdict {
+  font: 600 16px/1.2 var(--titre);
+}
+.dossier-mur span.compte {
+  font-size: 16px;
+  opacity: 0.72;
+}
+.dossier-mur.vient {
+  animation: vient 0.9s ease-out;
+}
+@keyframes vient {
+  0% {
+    transform: translate(-50%, -100%) scale(1.12);
+    box-shadow: 0 0 0 4px rgba(20, 32, 30, 0.25);
+  }
+  100% {
+    transform: translate(-50%, -100%);
+  }
+}
+
+/* ---------- Suivre un signal ---------- */
+.recit {
+  position: absolute;
+  left: 378px;
+  bottom: 32px;
+  z-index: 2;
+  width: min(600px, calc(100vw - 410px));
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--papier);
+  box-shadow: 0 14px 40px rgba(70, 45, 20, 0.22);
+  pointer-events: auto;
+}
+.recit-texte {
+  margin: 4px 0 12px;
+  font: 600 22px/1.25 var(--titre);
+}
+.recit-actions {
+  display: flex;
+  gap: 10px;
+}
+.recit-principal,
+.recit-secondaire {
+  font: 600 16px var(--titre);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border: 1.5px solid var(--encre);
+}
+.recit-principal {
+  background: var(--encre);
+  color: var(--papier);
+}
+.recit-secondaire {
+  background: transparent;
+  color: var(--encre);
+}
+.dessin-forme {
+  flex: none;
+}
+
+/* L'invitation, dans le dossier d'une tendance acceptée du labo du futur. */
+.invitations li {
+  grid-template-columns: 1fr;
+}
+.secondaire {
+  justify-self: start;
+  margin-top: 6px;
+  font: 600 16px var(--titre);
+  color: var(--encre);
+  background: transparent;
+  border: 1.5px solid var(--encre);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.secondaire:hover {
+  transform: translateY(-2px);
+}
+.etat-invitation {
+  margin: 6px 0 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(20, 32, 30, 0.06);
+  font-weight: 700;
+}
+.etat-invitation.etat-pret {
+  background: rgba(15, 123, 108, 0.1);
+  color: var(--durable);
+}
+
+/* Le présentoir des emblèmes. */
+.etiquette-embleme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 130px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  font-size: 16px;
+  line-height: 1.15;
+}
+.etiquette-embleme strong {
+  font-family: var(--titre);
+}
+.etiquette-embleme span {
+  opacity: 0.72;
+}
+
+/* Le dossier d'une tendance en attente, sur le banc du labo du futur (v2). */
+.etiquette-dossier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--papier);
+  box-shadow: 0 6px 16px rgba(70, 45, 20, 0.16);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.etiquette-dossier strong {
+  font: 600 16px var(--titre);
+}
+.etiquette-dossier span {
+  font-size: 16px;
+  opacity: 0.72;
+}
+
+/* L'étiquette d'un produit sur son rayon (v2) : son nom, son score, à valider ou validé. */
+.etiquette-rayon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: 172px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  background: var(--papier);
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 16px rgba(70, 45, 20, 0.16);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(50%);
+}
+.etiquette-rayon.ouverte {
+  border-color: var(--encre);
+}
+.etiquette-rayon strong {
+  font: 600 16px/1.15 var(--titre);
+}
+.etiquette-rayon .ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: 16px;
+}
+.etiquette-rayon .score {
+  font: 700 16px var(--titre);
+}
+.etiquette-rayon .etat {
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--encre);
+}
+.etiquette-rayon .etat.valide {
+  border-style: solid;
+  background: var(--encre);
+  color: var(--papier);
+}
+
+/* ---------- Le volet de gauche (v2) : la navigation, puis ce que le système a trouvé ---------- */
+.volet {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: 330px;
+  box-sizing: border-box;
+  padding: 18px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--papier);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(70, 45, 20, 0.22);
+  pointer-events: auto;
+}
+.volet button {
+  font: 600 16px var(--titre);
+  color: var(--encre);
+  cursor: pointer;
+}
+.v-suivre {
+  align-self: stretch;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: var(--papier) !important;
+  border: 1.5px solid var(--encre);
+}
+.v-suivre.actif {
+  background: transparent;
+  color: var(--encre) !important;
+}
+.v-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v-nav > button,
+.v-deroulant-tete {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: rgba(20, 32, 30, 0.06);
+  transition: border-color 0.2s;
+}
+.v-nav > button:hover,
+.v-deroulant-tete:hover {
+  border-color: var(--encre);
+}
+.v-nav > button.actif,
+.v-deroulant-tete.actif {
+  background: var(--encre);
+  color: var(--papier);
+}
+.v-deroulant {
+  flex-basis: 100%;
+}
+.v-deroulant-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+.v-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s;
+}
+.v-chevron.ouvert {
+  transform: rotate(-135deg) translateY(-2px);
+}
+.v-deroulant ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v-deroulant li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+}
+.v-deroulant li button:hover {
+  background: rgba(20, 32, 30, 0.06);
+}
+.v-deroulant li button.actif {
+  background: rgba(20, 32, 30, 0.1);
+}
+.v-trouve {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--trait);
+}
+.v-trouve h2 {
+  margin: 0;
+  font: 600 22px var(--titre);
+}
+.v-segments {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(20, 32, 30, 0.07);
+}
+.v-segments button {
+  flex: 1;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  white-space: nowrap;
+}
+.v-segments button.actif {
+  background: var(--encre);
+  color: var(--papier);
+}
+.v-defile {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -8px;
+  padding: 0 8px;
+  scrollbar-width: thin;
+}
+.v-groupe h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 4px 4px;
+  font: 600 16px var(--titre);
+  background: var(--papier);
+}
+.v-unite {
+  font: 16px var(--texte);
+  opacity: 0.6;
+}
+.v-groupe ul {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.v-ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 4px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+.v-ligne:hover {
+  background: rgba(20, 32, 30, 0.06);
+}
+.v-ligne.actif {
+  background: rgba(20, 32, 30, 0.1);
+}
+.v-nom {
+  flex: 1;
+  font: 16px/1.25 var(--texte);
+}
+.v-nombre {
+  font: 700 16px var(--titre);
+  font-variant-numeric: tabular-nums;
+}
+.v-vide {
+  margin: 2px 4px 8px;
+  opacity: 0.6;
+}
+.pastille.tirets {
+  background: transparent;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+/* Enregistrement image par image (films du pitch) : les animations CSS suivraient l'horloge réelle, pas celle du film. */
+body.enregistrement .bulle,
+body.enregistrement .fiche,
+body.enregistrement .dossier-mur {
+  animation: none !important;
+}

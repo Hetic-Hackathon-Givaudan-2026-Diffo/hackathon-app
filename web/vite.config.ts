@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -15,5 +16,21 @@ export default defineConfig({
     // localhost, et le port n'est pas joignable hors du conteneur
     host: true,
     proxy: { '/api': apiTarget },
+  },
+  // Les trois versions du test utilisateur du 01/12, une page chacune, sur les mêmes données :
+  // / l'accueil, /v2-2d/ les tubes, /v2-3d/ l'usine nettoyée, /combinee/ l'usine en haut et la liste en bas.
+  build: {
+    rolldownOptions: {
+      input: {
+        accueil: resolve(import.meta.dirname, 'index.html'),
+        v2_2d: resolve(import.meta.dirname, 'v2-2d/index.html'),
+        v2_3d: resolve(import.meta.dirname, 'v2-3d/index.html'),
+        combinee: resolve(import.meta.dirname, 'combinee/index.html'),
+        presentoir: resolve(
+          import.meta.dirname,
+          'combinee/presentoir/index.html',
+        ),
+      },
+    },
   },
 });
