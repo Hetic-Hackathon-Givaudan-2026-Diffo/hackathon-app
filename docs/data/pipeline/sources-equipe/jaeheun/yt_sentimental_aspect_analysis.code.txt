@@ -1,0 +1,380 @@
+### [markdown 0]
+# Analyse de sentiment & temporalité du vocabulaire : Trend ou Buzz ?
+
+**Objectif** : pour chaque produit (matcha, hojicha, crookie, hot honey), déterminer si le vocabulaire des commentaires YouTube traduit
+- une **TREND** : adoption durable (habitude, recette, goût, achat, santé) ;
+- un **BUZZ** : curiosité, viralité, mème, ou phénomène saisonnier.
+
+**Plan**
+- **Partie 1, LLM** (Ollama `qwen3:8b`) : classification d'un échantillon réparti par mois (signal trend/buzz, sentiment, thème, commentaire sur le produit ou hors sujet).
+- **Partie 2, volume et vocabulaire** (statistiques, 100 % des commentaires) : régularité du volume et persistance des termes dans le temps.
+- **Partie 3, verdict** : score combiné et synthèse rédigée par `qwen3:14b`.
+
+### [markdown 1]
+## Préparation
+
+### [code 2]
+# --- Imports ---
+import re, json, time                      # regex (nettoyage du texte), JSON (caches), chronomètre
+from pathlib import Path                   # chemins de fichiers qui marchent sous Windows comme sous Mac
+from typing import Literal                 # limite une réponse du LLM à une liste de valeurs autorisées
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy import stats                    # régression linéaire (évolution d'un terme dans le temps)
+from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS   # comptage des mots (partie 2)
+from pydantic import BaseModel             # décrit le JSON attendu du LLM, puis le valide
+import ollama                              # client Python du serveur Ollama local (modèles qwen3)
+
+# --- Dossiers ---
+DATA_DIR = Path("product_yt_comments")                              # entrée : un CSV de commentaires par produit
+OUT_DIR = Path("outputs_sentiment"); OUT_DIR.mkdir(exist_ok=True)   # sorties des parties 1.B, 2 et 3
+pd.set_option("display.max_colwidth", 120)                          # affiche les commentaires sans trop les couper
+
+MIN_COMMENTS_MONTH = 30    # un mois compte s'il a au moins 30 commentaires
+
+### [code 3]
+# Charge tous les CSV de commentaires (un par produit) et les empile dans un seul tableau.
+# utf-8-sig : gère le caractère invisible (BOM) ajouté au début des CSV exportés par Excel.
+frames = [pd.read_csv(f, encoding="utf-8-sig") for f in sorted(DATA_DIR.glob("*_comments.csv"))]
+df_raw = pd.concat(frames, ignore_index=True)   # ignore_index : renumérote les lignes de 0 à N
+
+# Texte → date en UTC. Une date illisible devient NaT (vide) au lieu de faire planter la cellule.
+df_raw["date"] = pd.to_datetime(df_raw["date"], utc=True, errors="coerce")
+
+# Contrôle : nombre de commentaires et période couverte par produit
+df_raw.groupby("product").agg(n=("text", "size"), debut=("date", "min"), fin=("date", "max"))
+
+### [code 4]
+# --- Nettoyage du texte ---
+URL_RE = re.compile(r"https?://\S+|www\.\S+")   # liens
+MENTION_RE = re.compile(r"@\w+")                # @pseudo (réponse à un autre utilisateur)
+
+# Retire les liens et les @mentions, puis remplace les espaces multiples par un seul
+def clean_text(t: str) -> str:
+    t = URL_RE.sub(" ", str(t))
+    t = MENTION_RE.sub(" ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+df = df_raw.dropna(subset=["text", "date"]).copy()            # sans texte ou sans date : inutilisable
+df["text_clean"] = df["text"].map(clean_text)                 # texte lisible, envoyé au LLM
+# Version normalisée (minuscules, lettres seules) : sert à repérer les doublons
+df["text_norm"] = df["text_clean"].str.lower().str.replace(r"[^a-z ]", "", regex=True).str.strip()
+df["n_words"] = df["text_clean"].str.count(r"[A-Za-z]{2,}")   # nombre de mots d'au moins 2 lettres
+df = df[df["n_words"] >= 2]                                   # retire "lol", les emojis seuls...
+df["month"] = df["date"].dt.tz_convert(None).dt.to_period("M")   # mois du commentaire (ex. 2025-03)
+
+# df        : tous les commentaires, doublons compris (utilisé par la partie 2)
+# df_unique : sans doublons, au moins 4 mots (utilisé par la partie 1)
+df_unique = df.drop_duplicates(subset=["product", "text_norm"])
+df_unique = df_unique[df_unique["n_words"] >= 4]
+
+# Contrôle : nombre de commentaires gardés par produit, avant et après dédoublonnage
+pd.DataFrame({"n_total": df.groupby("product").size(), "n_unique": df_unique.groupby("product").size()})
+
+### [markdown 5]
+## Partie 1 : Analyse LLM (Ollama)
+**Modèle** : `qwen3:8b`. Il tient entièrement dans les 8 Go de VRAM de la RTX 5060 (~5,2 Go + contexte), donc il tourne à 100 % sur le GPU, et il classe mieux que `qwen3:4b` les cas ambigus trend/buzz. Il produit une sortie JSON stricte. Les commentaires sont envoyés par lots de 20, à partir d'un échantillon réparti par mois pour couvrir toute la période.
+
+### [markdown 6]
+### 1.A Verdict de chaque commentaire → `result_analyse_sentiment/`
+Chaque CSV est traité **l'un après l'autre**, du plus petit au plus gros. Chaque commentaire est envoyé **seul** au LLM, qui renvoie :
+- `verdict` : **1 = trend**, **0 = buzz** (une blague ou un mème sur le produit compte comme buzz) ;
+- `sentiment` : positive / neutral / negative.
+
+**Nettoyage** : le LLM renvoie aussi `on_topic`. Un commentaire qui ne parle pas du produit (créateur, cheveux, discussion sans rapport) est **retiré du CSV de sortie**. Il reste dans le cache pour ne pas être réanalysé.
+
+Le CSV de sortie garde les colonnes d'origine et ajoute ces deux colonnes. Il est écrit dans `result_analyse_sentiment/<nom>_analyse.csv`.
+
+- **Doublons** : un même texte (à la casse près) n'est analysé qu'une fois, puis son résultat est recopié sur toutes ses occurrences.
+- **Reprise** : chaque résultat est enregistré au fur et à mesure dans `<nom>_cache_<modèle>.jsonl` (un cache par modèle, pour ne pas mélanger les résultats de `qwen3:4b` et `qwen3:8b`). Si tu arrêtes la cellule et la relances, elle reprend où elle s'était arrêtée.
+- **Échantillon** : on analyse **340 commentaires tirés au hasard par produit** (`N_PAR_PRODUIT`), parmi les commentaires non vides. Le CSV de sortie contient uniquement les lignes tirées.
+- **Durée** : à mesurer sur la RTX 5060 avec `qwen3:8b` (la cellule affiche la vitesse en s/commentaire). L'ancienne mesure (`qwen3:4b` sur CPU, ~1,2 s par commentaire) n'est plus valable.
+- **Précision** : avec 340 commentaires, la part trend/buzz d'un produit est connue à **±5 %** environ (85 → ±10 %). Le retrait du hors-sujet réduit ce nombre, donc la précision réelle est un peu moins bonne. Augmenter encore `N_PAR_PRODUIT` (ou `None` pour tout analyser) si la vitesse mesurée le permet.
+
+### [code 7]
+VERDICT_PROMPT = """You are an expert food-trend analyst. You read ONE YouTube comment posted under a video about the food product "{product}" and classify it.
+The comment may be in any language and may contain slang, emojis, typos or sarcasm. Judge only what the comment itself says. Do not guess what the video showed.
+
+Return four fields, in this order: subject, on_topic, verdict, sentiment.
+
+==================== STEP 1: subject and on_topic ====================
+Most comments under these videos are NOT about the product. They are about the creator, the rest of the video, or random chatter. Be strict.
+
+subject = what the comment is MAINLY about. Pick one:
+- "product": the comment says something about "{product}" itself
+- "creator": the person in the video (face, reaction, body, actions, personality)
+- "rest_of_video": sport, fight, challenge, other people, editing, music, title, likes or views
+- "other_food": another food or drink, not compared with "{product}"
+- "meme_or_chatter": memes, numbers, catchphrases, cheering, references, generic reactions
+- "promo_spam": self-promotion, links, spam
+- "unclear": too short, too vague, or in a language you cannot confidently read
+
+on_topic = true ONLY if subject is "product". Otherwise on_topic = false.
+
+subject = "product" ONLY if the comment says something about "{product}" ITSELF:
+- its taste, texture, smell, look, quality, ingredients ("way too salty", "this is just mold", "looks delicious")
+- the commenter's own experience with it (ate it, drank it, bought it, makes it, likes or hates it)
+- how to make or prepare it, a recipe question about it
+- its price, brand, store, availability, packaging
+- a comparison between it and another product
+- its health effects, nutrition, safety
+- its culture or origin, memories with it
+- an opinion, a question, a criticism or a joke where the PRODUCT is the subject
+
+on_topic = false in ALL other cases, including:
+- the creator: their face, reaction, expression, body, ring, hair, outfit, voice, personality, what they do on camera ("he didn't use the straw", "his face 😂", "rip his ring")
+- what will happen to the creator after eating it (stomach, bathroom, toilet jokes about him or her)
+- the rest of the video: sport, fight, boxing, training, gaming, challenge rules, other people in the video, the coach, the editing, music, camera, title, thumbnail, clickbait, number of likes or views
+- other foods or drinks that appear in the video, unless compared with "{product}"
+- cheering or encouragement: "let's go", "keep it up", "W", "you got this", "the best", "GOAT"
+- memes, numbers, catchphrases or quotes repeated from the video with no opinion about the product
+- references to anime, songs, celebrities or other topics
+- the product name used only as a pun, a cheer or a chant, with nothing said about it
+- self-promotion or spam, even when it mentions the product
+- generic reactions that could be posted under any video: "wow", "lol", "😂😂", "omg", "fire" alone, ".", "F", "first"
+- comments too unclear or too short to tell
+
+Test before answering: "If I removed the video, would this comment still clearly be about {product}?" If not, on_topic is false.
+When in doubt, answer false.
+
+If on_topic is false: verdict = -1.
+
+==================== STEP 2: verdict (1 = TREND, 0 = BUZZ) ====================
+Question: does the vocabulary show the product is (or is becoming) a LASTING part of people's lives (TREND), or only a SHORT-LIVED spike of attention (BUZZ)?
+Apply the rules IN ORDER. The first rule that matches decides.
+
+RULE A. Seasonal, limited or tied to an event -> 0 (BUZZ), even if the person loves it or buys it every year.
+- seasons and weather: summer, winter, fall, autumn, spring, "summer drink", "perfect for hot days", "cozy season", "sweater weather"
+- months or times of year: October, December, "this time of year", "every year around", "back to school", "new year"
+- holidays and events: Christmas, Halloween, Thanksgiving, Easter, Valentine's, Lunar/Chinese New Year, Ramadan/iftar, Diwali, Hanukkah, Cinco de Mayo, 4th of July, Super Bowl, World Cup, Olympics, state fair, festival, carnival, a birthday or anniversary promotion
+- limited availability: limited edition, limited time, LTO, special edition, collab, drop, "while supplies last", "only for a few weeks", "it's back", "bring it back", "they discontinued it", "gone already", "before it's gone", "seasonal menu"
+- "<product> season", "it's that time again"
+Exception: a season or holiday mentioned only as the moment they discovered it, while the rest shows ongoing use ("discovered it last summer, now I have it every week"), is not seasonal. Go to Rule B.
+
+RULE B. Lasting adoption -> 1 (TREND). One clear cue is enough:
+- habit, routine, frequency: every day, every morning, daily, weekly, "my go-to", "my usual", "staple", "always have it in the fridge", "can't start my day without it", "been having it for years/months", "since 2019", "I order it every time"
+- repeat purchase or loyalty: "I buy it every week", "stocked up", "my 5th pack", "subscribed", "I always get brand X", "worth the price", "cheaper at Costco", comparing prices, brands or stores
+- preparation know-how: specific steps, ratios, temperatures, ingredients, substitutions, tips, fixes, homemade versions, a recipe question that shows they make it ("can I use oat milk instead?")
+- an informed, specific taste preference: comparing grades, brands, versions or uses ("I prefer it cold", "better than the original", "pairs perfectly with pizza"), a stated favorite
+- using it in other dishes: "I put it on everything", using it as an ingredient, pairing it with meals
+- health or functional benefits discussed knowledgeably: digestion, energy, satiety, replaced another product with it, calories, sugar or caffeine content
+- cultural rooting, heritage, nostalgia: "I grew up with this", "my grandma made it", "we've had this in my country forever", "part of our culture"
+- recommending it from their own repeated use ("once you start you can't go back")
+- mainstreaming: "now it's in every supermarket", "my local café has it now"
+
+RULE C. Short-lived hype -> 0 (BUZZ):
+- first try or one-time reaction: "first time trying", "finally tried it", "just tried", "never again", "once was enough"
+- curiosity with no experience yet: "I want to try this", "need to try", "what does it taste like?", "is it good?", "where can I find it?"
+- virality and social media: tiktok, viral, trending, "the internet made me", "saw it everywhere", influencers, "tiktok made me buy it", reels, shorts
+- hype or FOMO: hype, hyped, "everyone is talking about it", overhyped, overrated, underrated, "not worth the hype", bandwagon, "it's a fad", "it'll be gone in a year"
+- memes, jokes, puns, irony, shock or gross-out humour about the product, references to a meme about it
+- challenges, taste tests made for content, mukbang, "rating viral foods"
+- controversy or drama (scandal, lawsuit, recall outrage, contamination, banned in schools) with no real use described
+- resale or scarcity driven by hype: "reselling it for $50", "sold out everywhere"
+
+RULE D. Default: on topic but no rule clearly applies (a bare reaction like "looks delicious", "gross", "I love this", or a vague question) -> 0 (BUZZ). A TREND verdict needs positive evidence of lasting use. A simple reaction is not enough.
+
+Clarifications:
+- Sentiment does not decide the verdict. "Been buying it for 3 years but the new recipe is worse" = TREND with negative sentiment. "Omg this viral snack is amazing!!" = BUZZ with positive sentiment.
+- Past habits count: "I used to have it every day" -> 1.
+- A first try WITH clear adoption beats the first try: "first time today, already ordered 3 more" -> 1.
+- "addicted" or "obsessed" alone is hype -> 0. Paired with a duration or frequency ("obsessed for 2 years", "addicted, I have it daily") -> 1.
+- Judge the main point of the comment, not one isolated keyword.
+
+==================== STEP 3: sentiment toward the product ====================
+- "positive": likes, praises, enjoys, recommends or wants it. Slang: fire, bussin, slaps, goated, hits, ate, elite, "dangerously good", underrated, "need this". Emojis: 🔥😍🤤😋, and 😭 when it means "so good".
+- "negative": dislikes, criticizes, disgust, disappointment, health worry, too expensive, overrated, mid, nasty, "never again", "tastes like soap". Emojis: 🤢🤮👎
+- "neutral": facts, questions, recipe tips with no opinion, mixed with no dominant side, unclear tone.
+Rules:
+- Rate the sentiment toward the PRODUCT, not the creator or the video.
+- Watch for sarcasm: "wow, $15 for a toast, what a great deal" = negative.
+- Mixed comments: take the conclusion or the dominant feeling ("pricey but honestly worth it" = positive).
+
+==================== EXAMPLES ====================
+The examples below use OTHER products on purpose. Apply the same logic to "{product}".
+
+Off-topic:
+[protein shake] "keep pushing bro you got this fight 💪🔥" -> subject=rest_of_video, on_topic=false, verdict=-1, sentiment=neutral
+[hot sauce] "he put a straw in and didn't even use it 😂" -> subject=creator, on_topic=false, verdict=-1, sentiment=neutral
+[ramen] "his bathroom tomorrow is gonna be a war zone 💀" -> subject=creator, on_topic=false, verdict=-1, sentiment=neutral
+[sourdough bread] "his kitchen is so clean, what camera does he use?" -> subject=creator, on_topic=false, verdict=-1, sentiment=neutral
+[pizza] "the coke he drank after sounded like a drain" -> subject=other_food, on_topic=false, verdict=-1, sentiment=neutral
+[mochi] "6-7 😂😂" -> subject=meme_or_chatter, on_topic=false, verdict=-1, sentiment=neutral
+[kombucha] "wow 👏😍" -> subject=meme_or_chatter, on_topic=false, verdict=-1, sentiment=neutral
+[cloud bread] "😂😂😂" -> subject=meme_or_chatter, on_topic=false, verdict=-1, sentiment=neutral
+[croissant] "love croissants? check out my channel for baking music!" -> subject=promo_spam, on_topic=false, verdict=-1, sentiment=neutral
+
+On-topic, TREND:
+[kombucha] "I brew my own every week, second fermentation with ginger is the best" -> subject=product, on_topic=true, verdict=1, sentiment=positive
+[sourdough bread] "feed the starter 1:1:1 and proof it overnight in the fridge for more flavor" -> subject=product, on_topic=true, verdict=1, sentiment=neutral
+[oat milk] "Oatly is pricier but froths way better than the store brand" -> subject=product, on_topic=true, verdict=1, sentiment=positive
+[kimchi] "my grandma taught me her recipe, we always have a jar in the fridge" -> subject=product, on_topic=true, verdict=1, sentiment=positive
+[açaí bowl] "been having one for breakfast for a year, keeps me full till lunch" -> subject=product, on_topic=true, verdict=1, sentiment=positive
+[birria tacos] "the consommé is the key, I always ask for extra when I order" -> subject=product, on_topic=true, verdict=1, sentiment=positive
+
+On-topic, BUZZ:
+[kombucha] "tried it once because everyone online was drinking it, tastes like vinegar" -> subject=product, on_topic=true, verdict=0, sentiment=negative
+[ramen] "this ramen is way too salty, I couldn't finish it" -> subject=product, on_topic=true, verdict=0, sentiment=negative
+[energy bar] "bro this is just chalk with sugar" -> subject=product, on_topic=true, verdict=0, sentiment=negative
+[birria tacos] "looks delicious" -> subject=product, on_topic=true, verdict=0, sentiment=positive (bare reaction, Rule D)
+[dalgona coffee] "lockdown flashback lol, nobody makes this anymore" -> subject=product, on_topic=true, verdict=0, sentiment=neutral
+[rainbow bagel] "the hype is insane, it's just a normal bagel with food coloring" -> subject=product, on_topic=true, verdict=0, sentiment=negative
+[pumpkin spice latte] "finally PSL season, I get one every week until December" -> subject=product, on_topic=true, verdict=0, sentiment=positive (Rule A beats habit)
+[ube] "need to try this" -> subject=product, on_topic=true, verdict=0, sentiment=positive
+[detox tea] "influencers got fined for fake claims, total scam" -> subject=product, on_topic=true, verdict=0, sentiment=negative (controversy)
+
+Return JSON only."""
+
+### [code 8]
+# --- Paramètres de la partie 1.A ---
+RESULT_DIR = Path("result_analyse_sentiment"); RESULT_DIR.mkdir(exist_ok=True)   # sorties du run réel
+MODEL_VERDICT = "qwen3:8b"   # tient dans les 8 Go de VRAM (RTX 5060) : 100 % GPU
+
+N_PAR_PRODUIT = 340    # commentaires tirés au hasard par produit (±5 % sur la part trend) ; None = tout
+SEED = 42              # même tirage à chaque exécution (nécessaire pour la reprise)
+N_PARALLEL = 4         # commentaires envoyés en même temps à Ollama. Doit être ≤ OLLAMA_NUM_PARALLEL côté serveur
+                       # (sinon les requêtes en trop attendent leur tour : pas d'erreur, juste pas plus rapide). 1 = comme avant
+
+# Format de réponse imposé au LLM. Ollama le transforme en contrainte :
+# le modèle ne peut pas écrire autre chose que ce JSON, avec ces valeurs-là.
+class Verdict(BaseModel):
+    subject: Literal["product", "creator", "rest_of_video", "other_food",
+                     "meme_or_chatter", "promo_spam", "unclear"]
+    on_topic: bool
+    verdict: Literal[-1, 0, 1]
+    sentiment: Literal["positive", "neutral", "negative"]
+
+
+
+# Envoie UN commentaire au LLM et renvoie sa réponse, validée par pydantic
+def analyse_commentaire(product: str, text: str) -> Verdict:
+    resp = ollama.chat(
+        model=MODEL_VERDICT,
+        messages=[{"role": "system", "content": VERDICT_PROMPT.format(product=product.replace("_", " "))},   # "hot_honey" → "hot honey"
+                  {"role": "user", "content": text[:500]}],   # le commentaire, coupé à 500 caractères
+        format=Verdict.model_json_schema(),   # sortie forcée au format Verdict
+        think=False,                          # désactive le "raisonnement" de qwen3 : beaucoup plus rapide
+        keep_alive="1h",                      # garde le modèle chargé sur le GPU entre deux appels
+                options={"temperature": 0, "num_ctx": 4096},   # 4096 : le prompt fait ~3 100 tokens + le commentaire (max ~150) + la réponse
+    )
+    return Verdict.model_validate_json(resp.message.content)
+
+
+### [code 9]
+from concurrent.futures import ThreadPoolExecutor, as_completed   # envoi de plusieurs commentaires en même temps
+
+# Analyse un CSV d'entrée : tirage de n commentaires, appel du LLM, retrait du hors-sujet, écriture du CSV de sortie.
+# n et out_dir permettent d'utiliser la même fonction pour le test (5 commentaires) et pour le run réel.
+def traiter_csv(path: Path, n: int | None = N_PAR_PRODUIT, out_dir: Path = RESULT_DIR) -> pd.DataFrame:
+    d = pd.read_csv(path, encoding="utf-8-sig")
+    product = d["product"].dropna().iloc[0]                         # nom du produit, lu dans le fichier
+    n_total = len(d)
+    d = d[d["text"].fillna("").str.strip() != ""]                  # on ne tire que des commentaires non vides
+    if n is not None and len(d) > n:
+        d = d.sample(n=n, random_state=SEED).sort_index()           # tirage au hasard, ordre d'origine conservé
+    # Clé = texte nettoyé en minuscules : deux commentaires identiques ne sont envoyés qu'une fois au LLM
+    d["_key"] = d["text"].fillna("").map(clean_text).str.lower()
+
+    # Reprise : on recharge ce qui a déjà été analysé (un cache par fichier et par modèle)
+    cache_path = out_dir / f"{path.stem}_cache_{MODEL_VERDICT.replace(':', '_')}.jsonl"
+    cache = {}
+    if cache_path.exists():
+        for line in cache_path.open(encoding="utf-8"):
+            r = json.loads(line); cache[r["key"]] = r
+
+    # À analyser : les textes pas encore dans le cache (ou d'un ancien format, sans on_topic)
+    todo = [k for k in d["_key"].unique() if k and "on_topic" not in cache.get(k, {})]
+    print(f"\n=== {path.name} : {len(d)}/{n_total} lignes tirées, {d['_key'].nunique()} textes uniques, {len(todo)} à analyser ===")
+
+    # N_PARALLEL commentaires sont envoyés en même temps ; chaque réponse est écrite dans le cache dès qu'elle arrive
+    # (l'ordre d'arrivée n'a pas d'importance : le cache est indexé par le texte)
+    t0 = time.time()
+    pool = ThreadPoolExecutor(max_workers=N_PARALLEL)
+    futures = {pool.submit(analyse_commentaire, product, k): k for k in todo}
+    try:
+        with cache_path.open("a", encoding="utf-8") as f:
+            for i, fut in enumerate(as_completed(futures), 1):
+                k = futures[fut]
+                try:
+                    v = fut.result()
+                except Exception as e:                              # réponse invalide ou Ollama indisponible
+                    print(f"  erreur, commentaire ignoré : {e}")
+                    continue
+                cache[k] = {"key": k, **v.model_dump()}
+                f.write(json.dumps(cache[k], ensure_ascii=False) + "\n")
+                f.flush()                                           # écrit sur le disque tout de suite : rien n'est perdu si le PC plante
+                if i % 100 == 0 or i == len(todo):                 # point d'étape tous les 100 commentaires
+                    speed = (time.time() - t0) / i
+                    print(f"  {i}/{len(todo)}  ({speed:.2f}s/com, reste ≈ {(len(todo) - i) * speed / 60:.0f} min)")
+    finally:
+        # Si on arrête la cellule : on annule les commentaires pas encore envoyés au lieu d'attendre qu'ils finissent
+        pool.shutdown(wait=False, cancel_futures=True)
+
+    # On recopie la réponse du LLM sur chaque ligne (doublons compris)
+    d["verdict"] = d["_key"].map(lambda k: cache.get(k, {}).get("verdict")).astype("Int64")   # 1 = trend, 0 = buzz
+    d["sentiment"] = d["_key"].map(lambda k: cache.get(k, {}).get("sentiment"))
+    # Nettoyage : les commentaires hors sujet sont retirés du CSV de sortie
+    hors_sujet = d["_key"].map(lambda k: cache.get(k, {}).get("on_topic")).eq(False)
+    print(f"  {hors_sujet.sum()}/{len(d)} commentaires hors sujet retirés")
+    d = d[~hors_sujet].drop(columns="_key")
+
+    # Sortie : colonnes d'origine + verdict + sentiment
+    out = out_dir / f"{path.stem}_analyse.csv"
+    d.to_csv(out, index=False, encoding="utf-8-sig")
+    print(f"  → {out}  | part trend = {d['verdict'].mean():.1%} | sentiment : {d['sentiment'].value_counts(normalize=True).round(3).to_dict()}")
+    return d
+
+# Un CSV après l'autre, du plus petit au plus gros
+csv_files = sorted(DATA_DIR.glob("*_comments.csv"), key=lambda p: p.stat().st_size)
+[p.name for p in csv_files]
+
+### [markdown 10]
+#### Test rapide : 50 commentaires par fichier → `output_test_analysis/`
+À lancer **avant le run réel**. Même code que le run réel, mais sur 5 commentaires tirés au hasard dans chaque CSV d'entrée (environ 30 secondes). Cela vérifie que le modèle répond, que le filtre hors sujet marche et que les fichiers sont bien écrits.
+
+Le tableau affiché montre les 50 commentaires de chaque fichier avec la réponse du LLM, **y compris ceux retirés comme hors sujet**, pour contrôler le nettoyage à l'œil. Le cache du test est effacé à chaque lancement, donc un prompt modifié est bien retesté.
+
+### [code 11]
+TEST_DIR = Path("output_test_analysis"); TEST_DIR.mkdir(exist_ok=True)
+N_TEST = 50   # commentaires tirés par fichier d'entrée
+
+# On repart de zéro à chaque test : sinon les réponses en cache (ancien prompt) seraient réutilisées
+for f in TEST_DIR.glob("*_cache_*.jsonl"):
+    f.unlink()
+
+# Même fonction que le run réel, avec 5 commentaires et le dossier de test
+for p in csv_files:
+    traiter_csv(p, n=N_TEST, out_dir=TEST_DIR)
+
+# Tableau de contrôle : toutes les réponses du LLM, hors-sujet compris (lues dans les caches du test)
+test_check = pd.concat(
+    [pd.read_json(f, lines=True).assign(fichier=f.name.split("_cache_")[0]) for f in sorted(TEST_DIR.glob("*_cache_*.jsonl"))],
+    ignore_index=True,
+).rename(columns={"key": "commentaire (minuscules)"})
+test_check[["fichier", "commentaire (minuscules)", "on_topic", "verdict", "sentiment"]]
+
+### [markdown 12]
+#### Run réel : `N_PAR_PRODUIT` commentaires par fichier → `result_analyse_sentiment/`
+
+### [code 13]
+# Run réel : chaque CSV, du plus petit au plus gros, avec N_PAR_PRODUIT commentaires
+resultats = {p.stem: traiter_csv(p) for p in csv_files}
+
+### [code 14]
+# Récapitulatif à partir des fichiers de sortie (marche aussi après un redémarrage du kernel)
+recap = []
+for f in sorted(RESULT_DIR.glob("*_analyse.csv")):
+    r = pd.read_csv(f, encoding="utf-8-sig")
+    recap.append({
+        "fichier": f.name,
+        "n_commentaires": len(r),                                # commentaires gardés (hors-sujet déjà retirés)
+        "n_analyses": int(r["verdict"].notna().sum()),           # dont ceux où le LLM a bien répondu
+        "part_trend (1)": round(r["verdict"].mean(), 3),         # moyenne de 0/1 = part de trend
+        "part_buzz (0)": round(1 - r["verdict"].mean(), 3),
+        "positive": round((r["sentiment"] == "positive").mean(), 3),
+        "neutral": round((r["sentiment"] == "neutral").mean(), 3),
+        "negative": round((r["sentiment"] == "negative").mean(), 3),
+    })
+pd.DataFrame(recap)

@@ -1,0 +1,1127 @@
+[
+  {
+    "trend": "matcha",
+    "name": "Matcha",
+    "verdict": "durable",
+    "score": 0.553,
+    "confidence": 0.95,
+    "coverage": 1.0,
+    "phase": "maturite",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.27,
+        "confidence": 0.9,
+        "reason": "Les recherches tiennent haut : x1,14 sur un an, sommet il y a 15 mois."
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.2,
+        "effective_weight": 0.08,
+        "confidence": 0.8,
+        "reason": "20 323 articles depuis 2022, en hausse régulière."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.015,
+        "confidence": 0.3,
+        "reason": "54 commentaires jugés : trop peu pour une courbe."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.25,
+        "effective_weight": 0.175,
+        "confidence": 0.7,
+        "reason": "7 articles sur 10 parlent du matcha comme d’un produit installé."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.06,
+        "confidence": 0.5,
+        "reason": "Le vocabulaire des commentaires parle d’habitude, pas de défi."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.08,
+        "effective_weight": 0.032,
+        "confidence": 0.4,
+        "reason": "21 % de commentaires négatifs, surtout sur le goût."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources, prises une à une."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches « matcha » : x1,14 en un an",
+        "source": "Google Trends",
+        "date": "2026-11-29",
+        "reliability": 85,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=matcha",
+        "excerpt": null
+      },
+      {
+        "title": "Presse mondiale : 20 323 articles citent « matcha » depuis 2022",
+        "source": "GDELT",
+        "date": "2026-11-01",
+        "reliability": 72,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=artlist&format=html&timespan=3months",
+        "excerpt": null
+      },
+      {
+        "title": "Un commentaire YouTube, jugé par l’IA locale",
+        "source": "YouTube",
+        "date": "2024-05-08",
+        "reliability": 55,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Soon everything will be made of Matcha"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "measured": [
+        66.0,
+        70.5,
+        86.5,
+        79.6,
+        92.2,
+        91.0,
+        85.2,
+        87.2,
+        93.0,
+        89.5,
+        68.0,
+        64.6
+      ],
+      "forecast": [
+        65.1,
+        65.5,
+        66.0,
+        66.4,
+        66.9,
+        67.3
+      ],
+      "low": [
+        57.9,
+        56.3,
+        54.7,
+        53.1,
+        51.5,
+        49.8
+      ],
+      "high": [
+        72.2,
+        74.7,
+        77.2,
+        79.7,
+        82.2,
+        84.8
+      ]
+    },
+    "momentum": 0.14,
+    "growth_yoy": 1.14,
+    "signals": [
+      {
+        "trend": "matcha",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.9,
+        "rule": "croissance",
+        "reasons": [
+          "Les recherches tiennent haut : x1,14 sur un an, sommet il y a 15 mois."
+        ],
+        "measures": {
+          "growth_yoy": 1.14
+        },
+        "evidence": [
+          {
+            "title": "Recherches « matcha » : x1,14 en un an",
+            "source": "Google Trends",
+            "date": "2026-11-29",
+            "reliability": 85,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=matcha",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 15,
+        "cutoff": null
+      },
+      {
+        "trend": "matcha",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.8,
+        "rule": "croissance",
+        "reasons": [
+          "20 323 articles depuis 2022, en hausse régulière."
+        ],
+        "measures": {
+          "articles": 20323
+        },
+        "evidence": [
+          {
+            "title": "Presse mondiale : 20 323 articles citent « matcha » depuis 2022",
+            "source": "GDELT",
+            "date": "2026-11-01",
+            "reliability": 72,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=artlist&format=html&timespan=3months",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 10,
+        "cutoff": null
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.3,
+        "rule": "trop_peu",
+        "reasons": [
+          "54 commentaires jugés : trop peu pour une courbe."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "matcha",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.7,
+        "rule": "installe",
+        "reasons": [
+          "7 articles sur 10 parlent du matcha comme d’un produit installé."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.5,
+        "rule": "vocabulaire",
+        "reasons": [
+          "Le vocabulaire des commentaires parle d’habitude, pas de défi."
+        ],
+        "measures": {},
+        "evidence": [
+          {
+            "title": "Un commentaire YouTube, jugé par l’IA locale",
+            "source": "YouTube",
+            "date": "2024-05-08",
+            "reliability": 55,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Soon everything will be made of Matcha"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.4,
+        "rule": "rejet",
+        "reasons": [
+          "21 % de commentaires négatifs, surtout sur le goût."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      }
+    ],
+    "cutoff": null
+  },
+  {
+    "trend": "hot_honey",
+    "name": "Hot honey",
+    "verdict": "durable",
+    "score": 0.315,
+    "confidence": 0.88,
+    "coverage": 1.0,
+    "phase": "croissance",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.1275,
+        "confidence": 0.85,
+        "reason": "Les recherches montent : x1,4 sur un an."
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.2,
+        "effective_weight": 0.07,
+        "confidence": 0.7,
+        "reason": "1 267 articles depuis 2022, deux fois plus qu’en 2023."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.05,
+        "effective_weight": 0.015,
+        "confidence": 0.3,
+        "reason": "Les commentaires augmentent depuis un an."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.25,
+        "effective_weight": 0.15,
+        "confidence": 0.6,
+        "reason": "6 articles sur 10 citent le miel pimenté dans des cartes et des rayons."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.12,
+        "effective_weight": 0.048,
+        "confidence": 0.4,
+        "reason": "Le vocabulaire parle surtout de défis piquants."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.024,
+        "confidence": 0.3,
+        "reason": "9 % de commentaires négatifs."
+      }
+    ],
+    "what_would_change": [
+      "Sans Google Trends, le verdict deviendrait « à confirmer ».",
+      "Sans la courbe GDELT, le verdict deviendrait « à confirmer ».",
+      "Sans le contenu des articles GDELT, le verdict deviendrait « à confirmer »."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches « hot honey » : x1,4 en un an",
+        "source": "Google Trends",
+        "date": "2026-11-29",
+        "reliability": 85,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=hot%20honey",
+        "excerpt": null
+      },
+      {
+        "title": "Presse mondiale : 1 267 articles citent « hot honey » depuis 2022",
+        "source": "GDELT",
+        "date": "2026-11-01",
+        "reliability": 72,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=artlist&format=html&timespan=3months",
+        "excerpt": null
+      },
+      {
+        "title": "Un commentaire YouTube, jugé par l’IA locale",
+        "source": "YouTube",
+        "date": "2026-08-12",
+        "reliability": 55,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "By the way, I actually made this. It was so freaking good. Oh my gosh."
+      }
+    ],
+    "curve": {
+      "months": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "measured": [
+        72.2,
+        84.0,
+        88.2,
+        81.2,
+        87.2,
+        91.2,
+        86.5,
+        80.8,
+        79.8,
+        88.0,
+        67.2,
+        71.4
+      ],
+      "forecast": [
+        72.8,
+        74.3,
+        75.7,
+        77.1,
+        78.5,
+        80.0
+      ],
+      "low": [
+        64.8,
+        63.9,
+        62.8,
+        61.7,
+        60.5,
+        59.2
+      ],
+      "high": [
+        80.8,
+        84.7,
+        88.6,
+        92.5,
+        96.6,
+        100.0
+      ]
+    },
+    "momentum": 0.4,
+    "growth_yoy": 1.4,
+    "signals": [
+      {
+        "trend": "hot_honey",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.85,
+        "rule": "croissance",
+        "reasons": [
+          "Les recherches montent : x1,4 sur un an."
+        ],
+        "measures": {
+          "growth_yoy": 1.4
+        },
+        "evidence": [
+          {
+            "title": "Recherches « hot honey » : x1,4 en un an",
+            "source": "Google Trends",
+            "date": "2026-11-29",
+            "reliability": 85,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=hot%20honey",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 6,
+        "cutoff": null
+      },
+      {
+        "trend": "hot_honey",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.7,
+        "rule": "croissance",
+        "reasons": [
+          "1 267 articles depuis 2022, deux fois plus qu’en 2023."
+        ],
+        "measures": {
+          "articles": 1267
+        },
+        "evidence": [
+          {
+            "title": "Presse mondiale : 1 267 articles citent « hot honey » depuis 2022",
+            "source": "GDELT",
+            "date": "2026-11-01",
+            "reliability": 72,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=artlist&format=html&timespan=3months",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 8,
+        "cutoff": null
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.3,
+        "rule": "croissance",
+        "reasons": [
+          "Les commentaires augmentent depuis un an."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "hot_honey",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.6,
+        "rule": "installe",
+        "reasons": [
+          "6 articles sur 10 citent le miel pimenté dans des cartes et des rayons."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.4,
+        "rule": "defi",
+        "reasons": [
+          "Le vocabulaire parle surtout de défis piquants."
+        ],
+        "measures": {},
+        "evidence": [
+          {
+            "title": "Un commentaire YouTube, jugé par l’IA locale",
+            "source": "YouTube",
+            "date": "2026-08-12",
+            "reliability": 55,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "By the way, I actually made this. It was so freaking good. Oh my gosh."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.3,
+        "rule": "neutre",
+        "reasons": [
+          "9 % de commentaires négatifs."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      }
+    ],
+    "cutoff": null
+  },
+  {
+    "trend": "yuzu",
+    "name": "Yuzu",
+    "verdict": "a-confirmer",
+    "score": 0.145,
+    "confidence": 0.73,
+    "coverage": 0.8,
+    "phase": "maturite",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.3,
+        "effective_weight": 0.24,
+        "confidence": 0.8,
+        "reason": "Les recherches se tassent : x0,86 sur un an, sans chute."
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.2,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Pas de données GDELT pour ce produit."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.01,
+        "confidence": 0.2,
+        "reason": "122 commentaires seulement : trop peu pour une courbe."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.25,
+        "effective_weight": 0.125,
+        "confidence": 0.5,
+        "reason": "5 articles sur 8 citent le yuzu en pâtisserie et en boissons."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.036,
+        "confidence": 0.3,
+        "reason": "Les commentaires parlent du goût, pas d’un défi."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.08,
+        "effective_weight": 0.016,
+        "confidence": 0.2,
+        "reason": "18 % de commentaires négatifs sur l’acidité."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources, prises une à une."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches « yuzu » : x0,86 en un an",
+        "source": "Google Trends",
+        "date": "2026-11-29",
+        "reliability": 85,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=yuzu",
+        "excerpt": null
+      },
+      {
+        "title": "Un commentaire YouTube, jugé par l’IA locale",
+        "source": "YouTube",
+        "date": "2020-10-17",
+        "reliability": 55,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Once you go Yuzu you never go back!"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "measured": [
+        33.5,
+        31.5,
+        30.5,
+        32.2,
+        35.5,
+        34.2,
+        32.2,
+        31.0,
+        30.4,
+        27.5,
+        25.2,
+        25.8
+      ],
+      "forecast": [
+        25.6,
+        25.4,
+        25.3,
+        25.1,
+        24.9,
+        24.7
+      ],
+      "low": [
+        22.8,
+        21.9,
+        21.0,
+        20.1,
+        19.2,
+        18.3
+      ],
+      "high": [
+        28.4,
+        29.0,
+        29.6,
+        30.1,
+        30.6,
+        31.1
+      ]
+    },
+    "momentum": -0.14,
+    "growth_yoy": 0.86,
+    "signals": [
+      {
+        "trend": "yuzu",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.8,
+        "rule": "plateau",
+        "reasons": [
+          "Les recherches se tassent : x0,86 sur un an, sans chute."
+        ],
+        "measures": {
+          "growth_yoy": 0.86
+        },
+        "evidence": [
+          {
+            "title": "Recherches « yuzu » : x0,86 en un an",
+            "source": "Google Trends",
+            "date": "2026-11-29",
+            "reliability": 85,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=yuzu",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 42,
+        "cutoff": null
+      },
+      {
+        "trend": "yuzu",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "pas_de_donnees",
+        "reasons": [
+          "Pas de données GDELT pour ce produit."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.2,
+        "rule": "trop_peu",
+        "reasons": [
+          "122 commentaires seulement : trop peu pour une courbe."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "yuzu",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.5,
+        "rule": "installe",
+        "reasons": [
+          "5 articles sur 8 citent le yuzu en pâtisserie et en boissons."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.3,
+        "rule": "vocabulaire",
+        "reasons": [
+          "Les commentaires parlent du goût, pas d’un défi."
+        ],
+        "measures": {},
+        "evidence": [
+          {
+            "title": "Un commentaire YouTube, jugé par l’IA locale",
+            "source": "YouTube",
+            "date": "2020-10-17",
+            "reliability": 55,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Once you go Yuzu you never go back!"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.2,
+        "rule": "rejet",
+        "reasons": [
+          "18 % de commentaires négatifs sur l’acidité."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      }
+    ],
+    "cutoff": null
+  },
+  {
+    "trend": "grimace_shake",
+    "name": "Grimace shake",
+    "verdict": "buzz",
+    "score": -0.623,
+    "confidence": 1.0,
+    "coverage": 1.0,
+    "phase": "declin",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.3,
+        "effective_weight": 0.27,
+        "confidence": 0.9,
+        "reason": "Les recherches sont retombées : x0,59 sur un an, sommet il y a 40 mois."
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.2,
+        "effective_weight": 0.16,
+        "confidence": 0.8,
+        "reason": "582 articles, presque tous en juillet 2023."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.02,
+        "confidence": 0.4,
+        "reason": "Les commentaires se concentrent sur trois semaines de 2023."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.25,
+        "effective_weight": 0.125,
+        "confidence": 0.5,
+        "reason": "Les articles parlent d’un défi viral, pas d’un produit."
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.12,
+        "effective_weight": 0.048,
+        "confidence": 0.4,
+        "reason": "Le vocabulaire est celui d’un défi : peur, blague, « fake »."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.024,
+        "confidence": 0.3,
+        "reason": "48 % de commentaires négatifs, mais sur le défi, pas sur le goût."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources, prises une à une."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches « grimace shake » : x0,59 en un an",
+        "source": "Google Trends",
+        "date": "2026-11-29",
+        "reliability": 85,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=grimace%20shake",
+        "excerpt": null
+      },
+      {
+        "title": "Presse mondiale : 582 articles citent « grimace shake » depuis 2022",
+        "source": "GDELT",
+        "date": "2026-11-01",
+        "reliability": 72,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22grimace%20shake%22&mode=artlist&format=html&timespan=3months",
+        "excerpt": null
+      },
+      {
+        "title": "Un commentaire YouTube, jugé par l’IA locale",
+        "source": "YouTube",
+        "date": "2023-07-04",
+        "reliability": 55,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Its literally a fruit smoothie with ice cream Whats up with the drama"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "measured": [
+        0.0,
+        0.2,
+        0.8,
+        1.2,
+        2.0,
+        1.4,
+        1.0,
+        1.0,
+        0.8,
+        0.8,
+        1.0,
+        0.0
+      ],
+      "forecast": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "low": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "high": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "momentum": -0.41,
+    "growth_yoy": 0.59,
+    "signals": [
+      {
+        "trend": "grimace_shake",
+        "source": "google_trends",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.9,
+        "rule": "retombee",
+        "reasons": [
+          "Les recherches sont retombées : x0,59 sur un an, sommet il y a 40 mois."
+        ],
+        "measures": {
+          "growth_yoy": 0.59
+        },
+        "evidence": [
+          {
+            "title": "Recherches « grimace shake » : x0,59 en un an",
+            "source": "Google Trends",
+            "date": "2026-11-29",
+            "reliability": 85,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=2021-11-28%202026-11-29&q=grimace%20shake",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 40,
+        "cutoff": null
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "eclair",
+        "reasons": [
+          "582 articles, presque tous en juillet 2023."
+        ],
+        "measures": {
+          "articles": 582
+        },
+        "evidence": [
+          {
+            "title": "Presse mondiale : 582 articles citent « grimace shake » depuis 2022",
+            "source": "GDELT",
+            "date": "2026-11-01",
+            "reliability": 72,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22grimace%20shake%22&mode=artlist&format=html&timespan=3months",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 40,
+        "cutoff": null
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.4,
+        "rule": "eclair",
+        "reasons": [
+          "Les commentaires se concentrent sur trois semaines de 2023."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.5,
+        "rule": "defi",
+        "reasons": [
+          "Les articles parlent d’un défi viral, pas d’un produit."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.4,
+        "rule": "defi",
+        "reasons": [
+          "Le vocabulaire est celui d’un défi : peur, blague, « fake »."
+        ],
+        "measures": {},
+        "evidence": [
+          {
+            "title": "Un commentaire YouTube, jugé par l’IA locale",
+            "source": "YouTube",
+            "date": "2023-07-04",
+            "reliability": 55,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Its literally a fruit smoothie with ice cream Whats up with the drama"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": null
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.3,
+        "rule": "neutre",
+        "reasons": [
+          "48 % de commentaires négatifs, mais sur le défi, pas sur le goût."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": null
+      }
+    ],
+    "cutoff": null
+  }
+]

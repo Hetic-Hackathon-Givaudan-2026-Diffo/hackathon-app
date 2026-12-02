@@ -1,0 +1,5763 @@
+[
+  {
+    "trend": "matcha",
+    "name": "Matcha",
+    "verdict": "a-confirmer",
+    "score": 0.31,
+    "confidence": 0.5,
+    "coverage": 0.5,
+    "phase": "croissance",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.15,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 55 sur 100, contre 21 la première année : 2.6 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.2,
+        "effective_weight": 0.16,
+        "confidence": 0.8,
+        "reason": "La presse en parle presque tous les mois : des articles 12 mois sur 12, 260 par mois ces 6 derniers mois, et aucun vieux pic qui écrase le présent (le plus fort : 838 articles en février 2023)."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Pas assez de mois de commentaires pour comparer : 15 mois lus, il en faut 18."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.12,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Seulement 19 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Seulement 19 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "evidence": [
+      {
+        "title": "Matcha : 3 224 articles de presse sur les 12 derniers mois, plus forte part de la presse en février 2023 (838 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Recherches Google « matcha » : la dernière année est 2,6 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=matcha",
+        "excerpt": null
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        38.0,
+        39.8,
+        40.8,
+        40.0,
+        40.8,
+        43.0,
+        53.0,
+        56.2,
+        69.0,
+        75.2,
+        80.5,
+        79.2
+      ],
+      "forecast": [
+        81.8,
+        83.9,
+        83.2,
+        81.2,
+        81.5,
+        87.0
+      ],
+      "low": [
+        75.9,
+        75.6,
+        72.8,
+        68.9,
+        67.1,
+        69.0
+      ],
+      "high": [
+        87.1,
+        92.8,
+        95.1,
+        95.2,
+        98.1,
+        107.4
+      ]
+    },
+    "momentum": 0.856,
+    "growth_yoy": 1.81,
+    "signals": [
+      {
+        "trend": "matcha",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "moyenne de la dernière année 55 sur 100, contre 21 la première année : 2.6 fois plus haut",
+          "la dernière année tient à 100% de la meilleure année"
+        ],
+        "measures": {
+          "sommet": 79.8,
+          "sommet_mois": "2025-06",
+          "actuel": 0.973,
+          "evolution": 2.61,
+          "tenue": 1.0,
+          "garde": 0.973,
+          "saisonnier": false,
+          "regle": "croissance",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « matcha » : la dernière année est 2,6 fois plus haute que la première",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=matcha",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 0,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "matcha",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 0.8,
+        "rule": "installee",
+        "reasons": [
+          "La presse en parle presque tous les mois : des articles 12 mois sur 12, 260 par mois ces 6 derniers mois, et aucun vieux pic qui écrase le présent (le plus fort : 838 articles en février 2023)."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 12320,
+          "monthly_articles": {
+            "2022-01": 157,
+            "2022-02": 157,
+            "2022-03": 182,
+            "2022-04": 211,
+            "2022-05": 181,
+            "2022-06": 207,
+            "2022-07": 214,
+            "2022-08": 250,
+            "2022-09": 354,
+            "2022-10": 304,
+            "2022-11": 338,
+            "2022-12": 189,
+            "2023-01": 691,
+            "2023-02": 838,
+            "2023-03": 1015,
+            "2023-04": 856,
+            "2023-05": 215,
+            "2023-06": 145,
+            "2023-07": 143,
+            "2023-08": 205,
+            "2023-09": 164,
+            "2023-10": 218,
+            "2023-11": 229,
+            "2023-12": 159,
+            "2024-01": 196,
+            "2024-02": 201,
+            "2024-03": 265,
+            "2024-04": 301,
+            "2024-05": 285,
+            "2024-06": 226,
+            "2024-07": 204,
+            "2024-08": 268,
+            "2024-09": 247,
+            "2024-10": 280,
+            "2024-11": 315,
+            "2024-12": 215,
+            "2025-01": 216,
+            "2025-02": 246,
+            "2025-03": 274,
+            "2025-04": 389,
+            "2025-05": 441,
+            "2025-06": 129
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 172.426,
+            "2022-02": 184.719,
+            "2022-03": 191.183,
+            "2022-04": 241.62,
+            "2022-05": 205.544,
+            "2022-06": 242.363,
+            "2022-07": 260.44,
+            "2022-08": 306.431,
+            "2022-09": 446.326,
+            "2022-10": 385.935,
+            "2022-11": 450.178,
+            "2022-12": 253.619,
+            "2023-01": 892.907,
+            "2023-02": 1150.736,
+            "2023-03": 1085.134,
+            "2023-04": 719.326,
+            "2023-05": 165.051,
+            "2023-06": 118.977,
+            "2023-07": 120.661,
+            "2023-08": 171.093,
+            "2023-09": 139.643,
+            "2023-10": 179.98,
+            "2023-11": 195.735,
+            "2023-12": 143.029,
+            "2024-01": 170.912,
+            "2024-02": 178.945,
+            "2024-03": 223.04,
+            "2024-04": 259.559,
+            "2024-05": 244.395,
+            "2024-06": 207.489,
+            "2024-07": 180.585,
+            "2024-08": 247.668,
+            "2024-09": 225.26,
+            "2024-10": 244.004,
+            "2024-11": 286.997,
+            "2024-12": 203.399,
+            "2025-01": 198.926,
+            "2025-02": 246.195,
+            "2025-03": 252.907,
+            "2025-04": 370.88,
+            "2025-05": 414.332,
+            "2025-06": 275.602
+          },
+          "peak_month": "2023-02",
+          "peak_articles": 838,
+          "peak_month_raw": "2023-03",
+          "peak_articles_raw": 1015,
+          "rule_figures": {
+            "months": 42,
+            "now": 264.2548,
+            "before": 224.1499,
+            "typical": 241.9916,
+            "peak": 1150.736,
+            "now_count": 260.0,
+            "peak_count": 1015.0,
+            "active_share": 1.0,
+            "growth": 1.1781,
+            "spike": 4.7398,
+            "peak_vs_now": 4.342,
+            "first_year": 247.9912,
+            "last_12": 246.9314,
+            "last_12_count": 257.5,
+            "long_growth": 0.9957,
+            "code": 1,
+            "rule": "installee"
+          },
+          "raw_variant": {
+            "value": 1,
+            "rule": "installee",
+            "rule_figures": {
+              "months": 42,
+              "now": 260.0,
+              "before": 256.0,
+              "typical": 222.0,
+              "peak": 1015.0,
+              "now_count": 260.0,
+              "peak_count": 1015.0,
+              "active_share": 1.0,
+              "growth": 1.0156,
+              "spike": 4.5561,
+              "peak_vs_now": 3.8927,
+              "first_year": 209.0,
+              "last_12": 257.5,
+              "last_12_count": 257.5,
+              "long_growth": 1.231,
+              "code": 1,
+              "rule": "installee"
+            }
+          },
+          "growth": 1.178,
+          "spike": 4.74,
+          "long_growth": 0.996
+        },
+        "evidence": [
+          {
+            "title": "Matcha : 3 224 articles de presse sur les 12 derniers mois, plus forte part de la presse en février 2023 (838 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 28,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "historique_court",
+        "reasons": [
+          "Pas assez de mois de commentaires pour comparer : 15 mois lus, il en faut 18.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2024-04",
+          "last_month": "2025-06",
+          "months": 15,
+          "months_with_comments": 15,
+          "total_comments": 8171,
+          "monthly_comments": {
+            "2024-04": 2383,
+            "2024-05": 843,
+            "2024-06": 425,
+            "2024-07": 604,
+            "2024-08": 527,
+            "2024-09": 492,
+            "2024-10": 284,
+            "2024-11": 324,
+            "2024-12": 434,
+            "2025-01": 587,
+            "2025-02": 332,
+            "2025-03": 366,
+            "2025-04": 257,
+            "2025-05": 109,
+            "2025-06": 204
+          },
+          "peak_month": "2024-04",
+          "peak_comments": 2383,
+          "rule_figures": {
+            "months": 15,
+            "code": -1,
+            "rule": "historique_court"
+          }
+        },
+        "evidence": [
+          {
+            "title": "Matcha : 8 171 commentaires YouTube lus d'avril 2024 à juin 2025, mois le plus fort avril 2024 (2 383)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 14,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "matcha",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Seulement 19 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+        ],
+        "measures": {
+          "n": 19,
+          "min_comments": 30,
+          "visible_until": "2025-06",
+          "first_date": "2024-04-21",
+          "n_unusable": 0,
+          "file": "matcha_yt_comments_verdicts.csv"
+        },
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "matcha",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Seulement 19 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+        ],
+        "measures": {
+          "n": 19,
+          "min_comments": 30,
+          "visible_until": "2025-06",
+          "first_date": "2024-04-21",
+          "n_unusable": 0,
+          "file": "matcha_yt_comments_verdicts.csv"
+        },
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "hojicha",
+    "name": "Hojicha",
+    "verdict": "a-confirmer",
+    "score": 0.2167,
+    "confidence": 0.539,
+    "coverage": 0.55,
+    "phase": "croissance",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.15,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 45 sur 100, contre 15 la première année : 3.1 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.2,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Trop peu d'articles pour juger : au plus 4 articles dans un mois (il en faut 10 au moins une fois) et des articles 7 mois sur 12 seulement (il en faut 9)."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.0045,
+        "confidence": 0.09,
+        "reason": "Un pic de commentaires sans hausse durable : 179 en avril 2022, contre 0 par mois d'habitude (180 fois plus), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.0528,
+        "confidence": 0.44,
+        "reason": "6,7 % des commentaires décrivent une habitude, une recette ou un rachat (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.08,
+        "effective_weight": 0.0184,
+        "confidence": 0.23,
+        "reason": "6,7 % des commentaires sont négatifs (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au plus 15 %, léger signe de tendance durable."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « hojicha » : la dernière année est 3,1 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=hojicha",
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2022-04-23",
+        "reliability": 44,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "my fav way having hojicha is put some evaporated milk in it."
+      },
+      {
+        "title": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2022-04-21",
+        "reliability": 44,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Hojicha is my absolute favorite! Definitely my tea of choice"
+      },
+      {
+        "title": "Commentaire YouTube positif sur Hojicha",
+        "source": "YouTube",
+        "date": "2022-04-21",
+        "reliability": 23,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Love hojicha! That roasted rice flavor is perfect and nutty. Matcha tends to taste like fish oil to me so I stay away from it."
+      },
+      {
+        "title": "Hojicha : 199 commentaires YouTube lus d'avril 2022 à juin 2025, mois le plus fort avril 2022 (179)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 9,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        29.5,
+        38.2,
+        37.0,
+        38.8,
+        39.5,
+        38.6,
+        42.0,
+        44.2,
+        51.6,
+        56.8,
+        62.0,
+        63.4
+      ],
+      "forecast": [
+        65.7,
+        68.0,
+        70.5,
+        73.0,
+        75.9,
+        78.6
+      ],
+      "low": [
+        58.4,
+        57.9,
+        57.6,
+        58.3,
+        59.2,
+        59.9
+      ],
+      "high": [
+        75.0,
+        81.8,
+        88.0,
+        93.9,
+        99.9,
+        106.2
+      ]
+    },
+    "momentum": 0.848,
+    "growth_yoy": 1.8,
+    "signals": [
+      {
+        "trend": "hojicha",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "moyenne de la dernière année 45 sur 100, contre 15 la première année : 3.1 fois plus haut",
+          "la dernière année tient à 100% de la meilleure année"
+        ],
+        "measures": {
+          "sommet": 62.7,
+          "sommet_mois": "2025-06",
+          "actuel": 0.958,
+          "evolution": 3.05,
+          "tenue": 1.0,
+          "garde": 0.958,
+          "saisonnier": false,
+          "regle": "croissance",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « hojicha » : la dernière année est 3,1 fois plus haute que la première",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=hojicha",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 0,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hojicha",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Trop peu d'articles pour juger : au plus 4 articles dans un mois (il en faut 10 au moins une fois) et des articles 7 mois sur 12 seulement (il en faut 9)."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 33,
+          "monthly_articles": {
+            "2022-01": 0,
+            "2022-02": 0,
+            "2022-03": 0,
+            "2022-04": 2,
+            "2022-05": 0,
+            "2022-06": 0,
+            "2022-07": 1,
+            "2022-08": 0,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 1,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 0,
+            "2023-03": 0,
+            "2023-04": 3,
+            "2023-05": 0,
+            "2023-06": 2,
+            "2023-07": 0,
+            "2023-08": 0,
+            "2023-09": 3,
+            "2023-10": 0,
+            "2023-11": 0,
+            "2023-12": 1,
+            "2024-01": 0,
+            "2024-02": 3,
+            "2024-03": 0,
+            "2024-04": 3,
+            "2024-05": 1,
+            "2024-06": 0,
+            "2024-07": 0,
+            "2024-08": 0,
+            "2024-09": 1,
+            "2024-10": 2,
+            "2024-11": 1,
+            "2024-12": 0,
+            "2025-01": 2,
+            "2025-02": 4,
+            "2025-03": 0,
+            "2025-04": 0,
+            "2025-05": 2,
+            "2025-06": 1
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 0.0,
+            "2022-02": 0.0,
+            "2022-03": 0.0,
+            "2022-04": 2.29,
+            "2022-05": 0.0,
+            "2022-06": 0.0,
+            "2022-07": 1.217,
+            "2022-08": 0.0,
+            "2022-09": 0.0,
+            "2022-10": 0.0,
+            "2022-11": 1.332,
+            "2022-12": 0.0,
+            "2023-01": 0.0,
+            "2023-02": 0.0,
+            "2023-03": 0.0,
+            "2023-04": 2.521,
+            "2023-05": 0.0,
+            "2023-06": 1.641,
+            "2023-07": 0.0,
+            "2023-08": 0.0,
+            "2023-09": 2.554,
+            "2023-10": 0.0,
+            "2023-11": 0.0,
+            "2023-12": 0.9,
+            "2024-01": 0.0,
+            "2024-02": 2.671,
+            "2024-03": 0.0,
+            "2024-04": 2.587,
+            "2024-05": 0.858,
+            "2024-06": 0.0,
+            "2024-07": 0.0,
+            "2024-08": 0.0,
+            "2024-09": 0.912,
+            "2024-10": 1.743,
+            "2024-11": 0.911,
+            "2024-12": 0.0,
+            "2025-01": 1.842,
+            "2025-02": 4.003,
+            "2025-03": 0.0,
+            "2025-04": 0.0,
+            "2025-05": 1.879,
+            "2025-06": 2.136
+          },
+          "peak_month": "2025-02",
+          "peak_articles": 4,
+          "peak_month_raw": "2025-02",
+          "peak_articles_raw": 4,
+          "rule_figures": {
+            "months": 42,
+            "now": 1.8605,
+            "before": 0.4288,
+            "typical": 0.0,
+            "peak": 4.0032,
+            "now_count": 1.5,
+            "peak_count": 4.0,
+            "active_share": 0.5833,
+            "growth": 2.0021,
+            "spike": 5.0032,
+            "peak_vs_now": 1.7491,
+            "first_year": 0.0,
+            "last_12": 0.9115,
+            "last_12_count": 1.0,
+            "long_growth": 1.9115,
+            "code": -1,
+            "rule": "trop_peu"
+          },
+          "raw_variant": {
+            "value": 0,
+            "rule": "trop_peu",
+            "rule_figures": {
+              "months": 42,
+              "now": 1.5,
+              "before": 0.5,
+              "typical": 0.0,
+              "peak": 4.0,
+              "now_count": 1.5,
+              "peak_count": 4.0,
+              "active_share": 0.5833,
+              "growth": 1.6667,
+              "spike": 5.0,
+              "peak_vs_now": 2.0,
+              "first_year": 0.0,
+              "last_12": 1.0,
+              "last_12_count": 1.0,
+              "long_growth": 2.0,
+              "code": -1,
+              "rule": "trop_peu"
+            }
+          },
+          "growth": 2.002,
+          "spike": 5.003,
+          "long_growth": 1.912
+        },
+        "evidence": [
+          {
+            "title": "Hojicha : 13 articles de presse sur les 12 derniers mois, plus forte part de la presse en février 2025 (4 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=hojicha&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 4,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hojicha",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.09,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 179 en avril 2022, contre 0 par mois d'habitude (180 fois plus), et 0 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2022-04",
+          "last_month": "2025-06",
+          "months": 39,
+          "months_with_comments": 10,
+          "total_comments": 199,
+          "monthly_comments": {
+            "2022-04": 179,
+            "2022-05": 6,
+            "2022-06": 1,
+            "2022-07": 0,
+            "2022-08": 0,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 1,
+            "2023-03": 2,
+            "2023-04": 1,
+            "2023-05": 0,
+            "2023-06": 0,
+            "2023-07": 0,
+            "2023-08": 0,
+            "2023-09": 0,
+            "2023-10": 0,
+            "2023-11": 0,
+            "2023-12": 1,
+            "2024-01": 0,
+            "2024-02": 0,
+            "2024-03": 0,
+            "2024-04": 0,
+            "2024-05": 0,
+            "2024-06": 0,
+            "2024-07": 0,
+            "2024-08": 0,
+            "2024-09": 0,
+            "2024-10": 0,
+            "2024-11": 0,
+            "2024-12": 1,
+            "2025-01": 0,
+            "2025-02": 0,
+            "2025-03": 0,
+            "2025-04": 0,
+            "2025-05": 5,
+            "2025-06": 2
+          },
+          "peak_month": "2022-04",
+          "peak_comments": 179,
+          "rule_figures": {
+            "months": 39,
+            "now": 0.0,
+            "before": 0.0,
+            "typical": 0.0,
+            "peak": 179.0,
+            "growth": 1.0,
+            "spike": 180.0,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 1.0,
+          "spike": 180.0
+        },
+        "evidence": [
+          {
+            "title": "Hojicha : 199 commentaires YouTube lus d'avril 2022 à juin 2025, mois le plus fort avril 2022 (179)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 9,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 38,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hojicha",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hojicha",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.44,
+        "rule": "vocabulaire_durable",
+        "reasons": [
+          "6,7 % des commentaires décrivent une habitude, une recette ou un rachat (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable.",
+          "Il faudrait que 3 commentaires soient jugés autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 60,
+          "n_unusable": 0,
+          "first_date": "2022-04-19",
+          "last_date": "2025-06-13",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "hojicha_yt_comments_verdicts.csv",
+          "n_trend": 4,
+          "share_trend": 0.0667,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 3,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2022-04-23",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "my fav way having hojicha is put some evaporated milk in it."
+          },
+          {
+            "title": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2022-04-21",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Hojicha is my absolute favorite! Definitely my tea of choice"
+          },
+          {
+            "title": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2022-04-21",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Hojicha is my favorite hot tea. I get it in losses leaf. Have not tried it in powder."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hojicha",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.23,
+        "rule": "peu_negatif",
+        "reasons": [
+          "6,7 % des commentaires sont négatifs (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au plus 15 %, léger signe de tendance durable.",
+          "Il faudrait que 6 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 60,
+          "n_unusable": 0,
+          "first_date": "2022-04-19",
+          "last_date": "2025-06-13",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "hojicha_yt_comments_verdicts.csv",
+          "n_negative": 4,
+          "share_negative": 0.0667,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 6,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube positif sur Hojicha",
+            "source": "YouTube",
+            "date": "2022-04-21",
+            "reliability": 23,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Love hojicha! That roasted rice flavor is perfect and nutty. Matcha tends to taste like fish oil to me so I stay away from it."
+          },
+          {
+            "title": "Commentaire YouTube positif sur Hojicha",
+            "source": "YouTube",
+            "date": "2022-04-21",
+            "reliability": 23,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Hojicha is my absolute favorite! Definitely my tea of choice"
+          },
+          {
+            "title": "Commentaire YouTube positif sur Hojicha",
+            "source": "YouTube",
+            "date": "2022-04-21",
+            "reliability": 23,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Hojicha is my favorite hot tea. I get it in losses leaf. Have not tried it in powder."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "hot_honey",
+    "name": "Hot honey",
+    "verdict": "a-confirmer",
+    "score": 0.25,
+    "confidence": 0.5,
+    "coverage": 0.5,
+    "phase": "croissance",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.15,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 50 sur 100, contre 23 la première année : 2.1 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.2,
+        "effective_weight": 0.1,
+        "confidence": 1.0,
+        "reason": "La presse en parle de plus en plus : 33 articles par mois ces 6 derniers mois contre 21 les 12 mois d'avant (part de la presse multipliée par 1,7)."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Pas assez de mois de commentaires pour comparer : 1 mois lus, il en faut 18."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.12,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Seulement 2 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Seulement 2 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « hot honey » : la dernière année est 2,1 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=hot%20honey",
+        "excerpt": null
+      },
+      {
+        "title": "Hot honey : 445 articles de presse sur les 12 derniers mois, plus forte part de la presse en septembre 2024 (98 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        41.8,
+        42.8,
+        39.0,
+        40.5,
+        43.5,
+        50.0,
+        49.5,
+        49.2,
+        66.8,
+        66.0,
+        55.2,
+        56.2
+      ],
+      "forecast": [
+        56.4,
+        57.0,
+        53.3,
+        54.6,
+        61.1,
+        67.7
+      ],
+      "low": [
+        50.7,
+        47.4,
+        42.5,
+        41.8,
+        45.5,
+        48.4
+      ],
+      "high": [
+        63.7,
+        68.4,
+        67.2,
+        71.2,
+        82.9,
+        93.1
+      ]
+    },
+    "momentum": 0.475,
+    "growth_yoy": 1.39,
+    "signals": [
+      {
+        "trend": "hot_honey",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "moyenne de la dernière année 50 sur 100, contre 23 la première année : 2.1 fois plus haut",
+          "la dernière année tient à 100% de la meilleure année"
+        ],
+        "measures": {
+          "sommet": 62.7,
+          "sommet_mois": "2025-04",
+          "actuel": 0.944,
+          "evolution": 2.14,
+          "tenue": 1.0,
+          "garde": 0.944,
+          "saisonnier": false,
+          "regle": "croissance",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « hot honey » : la dernière année est 2,1 fois plus haute que la première",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=hot%20honey",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 2,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hot_honey",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "La presse en parle de plus en plus : 33 articles par mois ces 6 derniers mois contre 21 les 12 mois d'avant (part de la presse multipliée par 1,7)."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 760,
+          "monthly_articles": {
+            "2022-01": 6,
+            "2022-02": 12,
+            "2022-03": 1,
+            "2022-04": 4,
+            "2022-05": 2,
+            "2022-06": 5,
+            "2022-07": 4,
+            "2022-08": 7,
+            "2022-09": 1,
+            "2022-10": 0,
+            "2022-11": 4,
+            "2022-12": 2,
+            "2023-01": 11,
+            "2023-02": 7,
+            "2023-03": 13,
+            "2023-04": 10,
+            "2023-05": 13,
+            "2023-06": 10,
+            "2023-07": 22,
+            "2023-08": 7,
+            "2023-09": 21,
+            "2023-10": 14,
+            "2023-11": 16,
+            "2023-12": 7,
+            "2024-01": 16,
+            "2024-02": 28,
+            "2024-03": 17,
+            "2024-04": 22,
+            "2024-05": 19,
+            "2024-06": 14,
+            "2024-07": 42,
+            "2024-08": 24,
+            "2024-09": 98,
+            "2024-10": 5,
+            "2024-11": 54,
+            "2024-12": 12,
+            "2025-01": 42,
+            "2025-02": 70,
+            "2025-03": 43,
+            "2025-04": 20,
+            "2025-05": 24,
+            "2025-06": 11
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 6.59,
+            "2022-02": 14.119,
+            "2022-03": 1.05,
+            "2022-04": 4.58,
+            "2022-05": 2.271,
+            "2022-06": 5.854,
+            "2022-07": 4.868,
+            "2022-08": 8.58,
+            "2022-09": 1.261,
+            "2022-10": 0.0,
+            "2022-11": 5.328,
+            "2022-12": 2.684,
+            "2023-01": 14.214,
+            "2023-02": 9.612,
+            "2023-03": 13.898,
+            "2023-04": 8.403,
+            "2023-05": 9.98,
+            "2023-06": 8.205,
+            "2023-07": 18.563,
+            "2023-08": 5.842,
+            "2023-09": 17.881,
+            "2023-10": 11.558,
+            "2023-11": 13.676,
+            "2023-12": 6.297,
+            "2024-01": 13.952,
+            "2024-02": 24.928,
+            "2024-03": 14.308,
+            "2024-04": 18.971,
+            "2024-05": 16.293,
+            "2024-06": 12.853,
+            "2024-07": 37.179,
+            "2024-08": 22.179,
+            "2024-09": 89.375,
+            "2024-10": 4.357,
+            "2024-11": 49.199,
+            "2024-12": 11.352,
+            "2025-01": 38.68,
+            "2025-02": 70.056,
+            "2025-03": 39.69,
+            "2025-04": 19.068,
+            "2025-05": 22.549,
+            "2025-06": 23.501
+          },
+          "peak_month": "2024-09",
+          "peak_articles": 98,
+          "peak_month_raw": "2024-09",
+          "peak_articles_raw": 98,
+          "rule_figures": {
+            "months": 42,
+            "now": 31.0905,
+            "before": 17.632,
+            "typical": 13.2645,
+            "peak": 89.3745,
+            "now_count": 33.0,
+            "peak_count": 98.0,
+            "active_share": 1.0,
+            "growth": 1.7223,
+            "spike": 6.3356,
+            "peak_vs_now": 2.8162,
+            "first_year": 4.7243,
+            "last_12": 30.3401,
+            "last_12_count": 33.0,
+            "long_growth": 5.475,
+            "code": 1,
+            "rule": "croissance"
+          },
+          "raw_variant": {
+            "value": 1,
+            "rule": "croissance",
+            "rule_figures": {
+              "months": 42,
+              "now": 33.0,
+              "before": 20.5,
+              "typical": 12.5,
+              "peak": 98.0,
+              "now_count": 33.0,
+              "peak_count": 98.0,
+              "active_share": 1.0,
+              "growth": 1.5814,
+              "spike": 7.3333,
+              "peak_vs_now": 2.9118,
+              "first_year": 4.0,
+              "last_12": 33.0,
+              "last_12_count": 33.0,
+              "long_growth": 6.8,
+              "code": 1,
+              "rule": "croissance"
+            }
+          },
+          "growth": 1.722,
+          "spike": 6.336,
+          "long_growth": 5.475
+        },
+        "evidence": [
+          {
+            "title": "Hot honey : 445 articles de presse sur les 12 derniers mois, plus forte part de la presse en septembre 2024 (98 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 9,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "historique_court",
+        "reasons": [
+          "Pas assez de mois de commentaires pour comparer : 1 mois lus, il en faut 18.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2025-06",
+          "last_month": "2025-06",
+          "months": 1,
+          "months_with_comments": 1,
+          "total_comments": 1092,
+          "monthly_comments": {
+            "2025-06": 1092
+          },
+          "peak_month": "2025-06",
+          "peak_comments": 1092,
+          "rule_figures": {
+            "months": 1,
+            "code": -1,
+            "rule": "historique_court"
+          }
+        },
+        "evidence": [
+          {
+            "title": "Hot honey : 1 092 commentaires YouTube lus de juin 2025 à juin 2025, mois le plus fort juin 2025 (1 092)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 0,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hot_honey",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Seulement 2 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+        ],
+        "measures": {
+          "n": 2,
+          "min_comments": 30,
+          "visible_until": "2025-06",
+          "first_date": "2025-06-13",
+          "n_unusable": 0,
+          "file": "hot_honey_yt_comments_verdicts.csv"
+        },
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "hot_honey",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Seulement 2 commentaires YouTube jugés jusqu'à juin 2025 : il en faut au moins 30 pour conclure."
+        ],
+        "measures": {
+          "n": 2,
+          "min_comments": 30,
+          "visible_until": "2025-06",
+          "first_date": "2025-06-13",
+          "n_unusable": 0,
+          "file": "hot_honey_yt_comments_verdicts.csv"
+        },
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "smash_burger",
+    "name": "Smash burger",
+    "verdict": "durable",
+    "score": 0.2664,
+    "confidence": 0.6634,
+    "coverage": 0.75,
+    "phase": "croissance",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.15,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 56 sur 100, contre 15 la première année : 3.7 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.2,
+        "effective_weight": 0.1,
+        "confidence": 1.0,
+        "reason": "La presse en parle de plus en plus : 29 articles par mois ces 6 derniers mois contre 29 les 12 mois d'avant (part de la presse multipliée par 1,5)."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.04,
+        "confidence": 0.8,
+        "reason": "Un pic de commentaires sans hausse durable : 2 436 en décembre 2023, contre 49 par mois d'habitude (49 fois plus), et 98 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.0564,
+        "confidence": 0.47,
+        "reason": "10,4 % des commentaires décrivent une habitude, une recette ou un rachat (7 sur 67 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.0224,
+        "confidence": 0.28,
+        "reason": "25,4 % des commentaires sont négatifs (17 sur 67 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à à confirmer.",
+      "Sans Presse mondiale (nombre d'articles), le verdict passerait à à confirmer.",
+      "Sans Commentaires YouTube (vocabulaire), le verdict passerait à à confirmer."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « smash burger » : la dernière année est 3,7 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=smash%20burger",
+        "excerpt": null
+      },
+      {
+        "title": "Smash burger : 462 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2025 (107 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22smash%20burger%22&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2025-05-09",
+        "reliability": 47,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "The real Smashburger started over 50 years ago in eastern Kentucky at dairy cheer"
+      },
+      {
+        "title": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-12-21",
+        "reliability": 47,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Mmmm omelette smash burger, my personal favorite."
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Smash burger",
+        "source": "YouTube",
+        "date": "2021-01-30",
+        "reliability": 28,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "I tried their burger once, 4 years ago...NEVER AGAIN, HAVE I ATTEMPTED TO EAT ANOTHER ONE...NOT EVEN FREE!!!  IT WAS THAT BAD!!"
+      },
+      {
+        "title": "Smash burger : 14 027 commentaires YouTube lus de janvier 2013 à juin 2025, mois le plus fort décembre 2023 (2 436)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        55.0,
+        55.2,
+        49.0,
+        48.0,
+        44.2,
+        48.2,
+        55.0,
+        56.0,
+        59.4,
+        66.0,
+        66.2,
+        68.8
+      ],
+      "forecast": [
+        68.8,
+        64.8,
+        59.3,
+        58.6,
+        57.3,
+        60.0
+      ],
+      "low": [
+        63.2,
+        58.0,
+        51.7,
+        50.0,
+        47.6,
+        48.0
+      ],
+      "high": [
+        75.4,
+        73.1,
+        68.5,
+        69.0,
+        69.2,
+        73.6
+      ]
+    },
+    "momentum": 0.516,
+    "growth_yoy": 1.43,
+    "signals": [
+      {
+        "trend": "smash_burger",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "moyenne de la dernière année 56 sur 100, contre 15 la première année : 3.7 fois plus haut",
+          "la dernière année tient à 100% de la meilleure année"
+        ],
+        "measures": {
+          "sommet": 67.5,
+          "sommet_mois": "2025-06",
+          "actuel": 0.98,
+          "evolution": 3.69,
+          "tenue": 1.0,
+          "garde": 0.98,
+          "saisonnier": false,
+          "regle": "croissance",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « smash burger » : la dernière année est 3,7 fois plus haute que la première",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=smash%20burger",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 0,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "smash_burger",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "La presse en parle de plus en plus : 29 articles par mois ces 6 derniers mois contre 29 les 12 mois d'avant (part de la presse multipliée par 1,5)."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 1038,
+          "monthly_articles": {
+            "2022-01": 4,
+            "2022-02": 7,
+            "2022-03": 4,
+            "2022-04": 5,
+            "2022-05": 4,
+            "2022-06": 10,
+            "2022-07": 5,
+            "2022-08": 25,
+            "2022-09": 5,
+            "2022-10": 15,
+            "2022-11": 4,
+            "2022-12": 9,
+            "2023-01": 9,
+            "2023-02": 17,
+            "2023-03": 12,
+            "2023-04": 10,
+            "2023-05": 64,
+            "2023-06": 30,
+            "2023-07": 30,
+            "2023-08": 45,
+            "2023-09": 25,
+            "2023-10": 35,
+            "2023-11": 17,
+            "2023-12": 17,
+            "2024-01": 20,
+            "2024-02": 17,
+            "2024-03": 21,
+            "2024-04": 29,
+            "2024-05": 58,
+            "2024-06": 23,
+            "2024-07": 36,
+            "2024-08": 20,
+            "2024-09": 46,
+            "2024-10": 29,
+            "2024-11": 31,
+            "2024-12": 33,
+            "2025-01": 31,
+            "2025-02": 25,
+            "2025-03": 26,
+            "2025-04": 107,
+            "2025-05": 53,
+            "2025-06": 25
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 4.393,
+            "2022-02": 8.236,
+            "2022-03": 4.202,
+            "2022-04": 5.726,
+            "2022-05": 4.542,
+            "2022-06": 11.708,
+            "2022-07": 6.085,
+            "2022-08": 30.643,
+            "2022-09": 6.304,
+            "2022-10": 19.043,
+            "2022-11": 5.328,
+            "2022-12": 12.077,
+            "2023-01": 11.63,
+            "2023-02": 23.344,
+            "2023-03": 12.829,
+            "2023-04": 8.403,
+            "2023-05": 49.132,
+            "2023-06": 24.616,
+            "2023-07": 25.313,
+            "2023-08": 37.557,
+            "2023-09": 21.287,
+            "2023-10": 28.896,
+            "2023-11": 14.531,
+            "2023-12": 15.292,
+            "2024-01": 17.44,
+            "2024-02": 15.135,
+            "2024-03": 17.675,
+            "2024-04": 25.007,
+            "2024-05": 49.737,
+            "2024-06": 21.116,
+            "2024-07": 31.868,
+            "2024-08": 18.483,
+            "2024-09": 41.951,
+            "2024-10": 25.272,
+            "2024-11": 28.244,
+            "2024-12": 31.219,
+            "2025-01": 28.55,
+            "2025-02": 25.02,
+            "2025-03": 23.998,
+            "2025-04": 102.016,
+            "2025-05": 49.795,
+            "2025-06": 53.411
+          },
+          "peak_month": "2025-04",
+          "peak_articles": 107,
+          "peak_month_raw": "2025-04",
+          "peak_articles_raw": 107,
+          "rule_figures": {
+            "months": 42,
+            "now": 39.1723,
+            "before": 25.1396,
+            "typical": 21.2016,
+            "peak": 102.0158,
+            "now_count": 28.5,
+            "peak_count": 107.0,
+            "active_share": 1.0,
+            "growth": 1.5368,
+            "spike": 4.64,
+            "peak_vs_now": 2.5644,
+            "first_year": 6.1945,
+            "last_12": 29.8845,
+            "last_12_count": 31.0,
+            "long_growth": 4.2928,
+            "code": 1,
+            "rule": "croissance"
+          },
+          "raw_variant": {
+            "value": 1,
+            "rule": "croissance_longue",
+            "rule_figures": {
+              "months": 42,
+              "now": 28.5,
+              "before": 29.0,
+              "typical": 22.0,
+              "peak": 107.0,
+              "now_count": 28.5,
+              "peak_count": 107.0,
+              "active_share": 1.0,
+              "growth": 0.9833,
+              "spike": 4.6957,
+              "peak_vs_now": 3.661,
+              "first_year": 5.0,
+              "last_12": 31.0,
+              "last_12_count": 31.0,
+              "long_growth": 5.3333,
+              "code": 1,
+              "rule": "croissance_longue"
+            }
+          },
+          "growth": 1.537,
+          "spike": 4.64,
+          "long_growth": 4.293
+        },
+        "evidence": [
+          {
+            "title": "Smash burger : 462 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2025 (107 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22smash%20burger%22&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 2,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "smash_burger",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 2 436 en décembre 2023, contre 49 par mois d'habitude (49 fois plus), et 98 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2013-01",
+          "last_month": "2025-06",
+          "months": 150,
+          "months_with_comments": 120,
+          "total_comments": 14027,
+          "monthly_comments": {
+            "2013-01": 1,
+            "2013-02": 0,
+            "2013-03": 0,
+            "2013-04": 0,
+            "2013-05": 0,
+            "2013-06": 0,
+            "2013-07": 0,
+            "2013-08": 1,
+            "2013-09": 0,
+            "2013-10": 0,
+            "2013-11": 0,
+            "2013-12": 0,
+            "2014-01": 0,
+            "2014-02": 0,
+            "2014-03": 0,
+            "2014-04": 0,
+            "2014-05": 0,
+            "2014-06": 0,
+            "2014-07": 0,
+            "2014-08": 3,
+            "2014-09": 1,
+            "2014-10": 0,
+            "2014-11": 0,
+            "2014-12": 0,
+            "2015-01": 0,
+            "2015-02": 1,
+            "2015-03": 0,
+            "2015-04": 1,
+            "2015-05": 2,
+            "2015-06": 0,
+            "2015-07": 1,
+            "2015-08": 1,
+            "2015-09": 1,
+            "2015-10": 0,
+            "2015-11": 0,
+            "2015-12": 2,
+            "2016-01": 2,
+            "2016-02": 0,
+            "2016-03": 1,
+            "2016-04": 2,
+            "2016-05": 0,
+            "2016-06": 0,
+            "2016-07": 0,
+            "2016-08": 2,
+            "2016-09": 1,
+            "2016-10": 1,
+            "2016-11": 0,
+            "2016-12": 1,
+            "2017-01": 2,
+            "2017-02": 1,
+            "2017-03": 5,
+            "2017-04": 1,
+            "2017-05": 256,
+            "2017-06": 12,
+            "2017-07": 7,
+            "2017-08": 7,
+            "2017-09": 4,
+            "2017-10": 3,
+            "2017-11": 3,
+            "2017-12": 5,
+            "2018-01": 49,
+            "2018-02": 138,
+            "2018-03": 118,
+            "2018-04": 89,
+            "2018-05": 28,
+            "2018-06": 80,
+            "2018-07": 101,
+            "2018-08": 14,
+            "2018-09": 4,
+            "2018-10": 3,
+            "2018-11": 8,
+            "2018-12": 5,
+            "2019-01": 10,
+            "2019-02": 2,
+            "2019-03": 8,
+            "2019-04": 14,
+            "2019-05": 11,
+            "2019-06": 8,
+            "2019-07": 157,
+            "2019-08": 53,
+            "2019-09": 70,
+            "2019-10": 50,
+            "2019-11": 55,
+            "2019-12": 48,
+            "2020-01": 66,
+            "2020-02": 50,
+            "2020-03": 51,
+            "2020-04": 59,
+            "2020-05": 102,
+            "2020-06": 84,
+            "2020-07": 12,
+            "2020-08": 23,
+            "2020-09": 56,
+            "2020-10": 237,
+            "2020-11": 126,
+            "2020-12": 118,
+            "2021-01": 303,
+            "2021-02": 132,
+            "2021-03": 118,
+            "2021-04": 35,
+            "2021-05": 115,
+            "2021-06": 302,
+            "2021-07": 102,
+            "2021-08": 184,
+            "2021-09": 87,
+            "2021-10": 123,
+            "2021-11": 474,
+            "2021-12": 965,
+            "2022-01": 174,
+            "2022-02": 159,
+            "2022-03": 211,
+            "2022-04": 225,
+            "2022-05": 133,
+            "2022-06": 629,
+            "2022-07": 269,
+            "2022-08": 69,
+            "2022-09": 72,
+            "2022-10": 97,
+            "2022-11": 54,
+            "2022-12": 76,
+            "2023-01": 125,
+            "2023-02": 55,
+            "2023-03": 111,
+            "2023-04": 210,
+            "2023-05": 114,
+            "2023-06": 49,
+            "2023-07": 77,
+            "2023-08": 52,
+            "2023-09": 89,
+            "2023-10": 89,
+            "2023-11": 55,
+            "2023-12": 2436,
+            "2024-01": 359,
+            "2024-02": 262,
+            "2024-03": 261,
+            "2024-04": 278,
+            "2024-05": 244,
+            "2024-06": 181,
+            "2024-07": 144,
+            "2024-08": 140,
+            "2024-09": 125,
+            "2024-10": 104,
+            "2024-11": 154,
+            "2024-12": 132,
+            "2025-01": 88,
+            "2025-02": 54,
+            "2025-03": 132,
+            "2025-04": 170,
+            "2025-05": 83,
+            "2025-06": 108
+          },
+          "peak_month": "2023-12",
+          "peak_comments": 2436,
+          "rule_figures": {
+            "months": 150,
+            "now": 98.0,
+            "before": 167.5,
+            "typical": 48.5,
+            "peak": 2436.0,
+            "growth": 0.5875,
+            "spike": 49.2323,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 0.588,
+          "spike": 49.232
+        },
+        "evidence": [
+          {
+            "title": "Smash burger : 14 027 commentaires YouTube lus de janvier 2013 à juin 2025, mois le plus fort décembre 2023 (2 436)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 18,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "smash_burger",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "smash_burger",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.47,
+        "rule": "vocabulaire_durable",
+        "reasons": [
+          "10,4 % des commentaires décrivent une habitude, une recette ou un rachat (7 sur 67 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable.",
+          "Il faudrait que 5 commentaires soient jugés autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 67,
+          "n_unusable": 0,
+          "first_date": "2017-05-15",
+          "last_date": "2025-05-09",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "smash_burger_yt_comments_verdicts.csv",
+          "n_trend": 7,
+          "share_trend": 0.1045,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 5,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2025-05-09",
+            "reliability": 47,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "The real Smashburger started over 50 years ago in eastern Kentucky at dairy cheer"
+          },
+          {
+            "title": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2023-12-21",
+            "reliability": 47,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Mmmm omelette smash burger, my personal favorite."
+          },
+          {
+            "title": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2020-09-27",
+            "reliability": 47,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Technically, the founder of this type of birder is my mother. She hated doing any effort while making burgers so she always make her buger meet like that. And she did it since my childhood... I don’t think this person should called himself a founder..."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "smash_burger",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.28,
+        "rule": "negatif_moyen",
+        "reasons": [
+          "25,4 % des commentaires sont négatifs (17 sur 67 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas.",
+          "Il faudrait que 7 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 67,
+          "n_unusable": 0,
+          "first_date": "2017-05-15",
+          "last_date": "2025-05-09",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "smash_burger_yt_comments_verdicts.csv",
+          "n_negative": 17,
+          "share_negative": 0.2537,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 7,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Smash burger",
+            "source": "YouTube",
+            "date": "2021-01-30",
+            "reliability": 28,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "I tried their burger once, 4 years ago...NEVER AGAIN, HAVE I ATTEMPTED TO EAT ANOTHER ONE...NOT EVEN FREE!!!  IT WAS THAT BAD!!"
+          },
+          {
+            "title": "Commentaire YouTube positif sur Smash burger",
+            "source": "YouTube",
+            "date": "2023-12-21",
+            "reliability": 28,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Mmmm omelette smash burger, my personal favorite."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "yuzu",
+    "name": "Yuzu",
+    "verdict": "durable",
+    "score": 0.3744,
+    "confidence": 0.5,
+    "coverage": 0.5,
+    "phase": "declin",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "confidence": 1.0,
+        "reason": "les 3 derniers mois sont à 73% du sommet (2023-06)"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.2,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Pas de données GDELT pour ce produit."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Trop peu de commentaires pour juger : au plus 51 dans un mois (il en faut 100 au moins une fois)."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.0528,
+        "confidence": 0.44,
+        "reason": "6,7 % des commentaires décrivent une habitude, une recette ou un rachat (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.08,
+        "effective_weight": 0.0216,
+        "confidence": 0.27,
+        "reason": "5 % des commentaires sont négatifs (3 sur 60 commentaires lus jusqu'à juin 2025) : c'est au plus 15 %, léger signe de tendance durable."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à à confirmer.",
+      "Sans Commentaires YouTube (vocabulaire), le verdict passerait à à confirmer."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « yuzu » : les 3 derniers mois sont à 73 % du sommet de juin 2023",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=yuzu",
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "reliability": 44,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      },
+      {
+        "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "reliability": 44,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed  yuzu juice and honey make you happy."
+      },
+      {
+        "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-10-17",
+        "reliability": 44,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Once you go Yuzu you never go back!"
+      },
+      {
+        "title": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "reliability": 27,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed  yuzu juice and honey make you happy."
+      },
+      {
+        "title": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "reliability": 27,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        36.0,
+        35.8,
+        36.2,
+        36.2,
+        34.2,
+        38.0,
+        35.8,
+        34.5,
+        35.8,
+        36.2,
+        34.2,
+        40.0
+      ],
+      "forecast": [
+        39.2,
+        39.7,
+        40.4,
+        40.7,
+        41.3,
+        42.2
+      ],
+      "low": [
+        33.2,
+        28.5,
+        25.3,
+        23.3,
+        21.7,
+        20.5
+      ],
+      "high": [
+        48.1,
+        57.6,
+        65.1,
+        69.9,
+        77.7,
+        82.9
+      ]
+    },
+    "momentum": -0.136,
+    "growth_yoy": 0.91,
+    "signals": [
+      {
+        "trend": "yuzu",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "fort",
+        "reasons": [
+          "les 3 derniers mois sont à 73% du sommet (2023-06)",
+          "44 mois sur 44 au-dessus de 40% du sommet"
+        ],
+        "measures": {
+          "sommet": 49.9,
+          "sommet_mois": "2023-06",
+          "actuel": 0.731,
+          "evolution": 1.41,
+          "tenue": 0.907,
+          "garde": 0.731,
+          "saisonnier": false,
+          "regle": "fort",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « yuzu » : les 3 derniers mois sont à 73 % du sommet de juin 2023",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=yuzu",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 24,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "yuzu",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "pas_de_donnees",
+        "reasons": [
+          "Pas de données GDELT pour ce produit."
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Trop peu de commentaires pour juger : au plus 51 dans un mois (il en faut 100 au moins une fois).",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2018-01",
+          "last_month": "2025-06",
+          "months": 90,
+          "months_with_comments": 30,
+          "total_comments": 112,
+          "monthly_comments": {
+            "2018-01": 51,
+            "2018-02": 5,
+            "2018-03": 2,
+            "2018-04": 2,
+            "2018-05": 0,
+            "2018-06": 0,
+            "2018-07": 0,
+            "2018-08": 0,
+            "2018-09": 0,
+            "2018-10": 0,
+            "2018-11": 0,
+            "2018-12": 0,
+            "2019-01": 0,
+            "2019-02": 0,
+            "2019-03": 0,
+            "2019-04": 0,
+            "2019-05": 0,
+            "2019-06": 0,
+            "2019-07": 0,
+            "2019-08": 0,
+            "2019-09": 0,
+            "2019-10": 0,
+            "2019-11": 0,
+            "2019-12": 0,
+            "2020-01": 2,
+            "2020-02": 0,
+            "2020-03": 1,
+            "2020-04": 1,
+            "2020-05": 0,
+            "2020-06": 0,
+            "2020-07": 1,
+            "2020-08": 1,
+            "2020-09": 1,
+            "2020-10": 2,
+            "2020-11": 1,
+            "2020-12": 1,
+            "2021-01": 2,
+            "2021-02": 0,
+            "2021-03": 3,
+            "2021-04": 1,
+            "2021-05": 0,
+            "2021-06": 2,
+            "2021-07": 0,
+            "2021-08": 2,
+            "2021-09": 1,
+            "2021-10": 0,
+            "2021-11": 0,
+            "2021-12": 0,
+            "2022-01": 1,
+            "2022-02": 0,
+            "2022-03": 16,
+            "2022-04": 1,
+            "2022-05": 4,
+            "2022-06": 1,
+            "2022-07": 1,
+            "2022-08": 0,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 0,
+            "2023-03": 2,
+            "2023-04": 0,
+            "2023-05": 0,
+            "2023-06": 0,
+            "2023-07": 0,
+            "2023-08": 0,
+            "2023-09": 1,
+            "2023-10": 0,
+            "2023-11": 0,
+            "2023-12": 0,
+            "2024-01": 1,
+            "2024-02": 0,
+            "2024-03": 0,
+            "2024-04": 0,
+            "2024-05": 0,
+            "2024-06": 0,
+            "2024-07": 0,
+            "2024-08": 0,
+            "2024-09": 0,
+            "2024-10": 0,
+            "2024-11": 1,
+            "2024-12": 0,
+            "2025-01": 0,
+            "2025-02": 0,
+            "2025-03": 0,
+            "2025-04": 1,
+            "2025-05": 0,
+            "2025-06": 0
+          },
+          "peak_month": "2018-01",
+          "peak_comments": 51,
+          "rule_figures": {
+            "months": 90,
+            "now": 0.0,
+            "before": 0.0,
+            "typical": 0.0,
+            "peak": 51.0,
+            "growth": 1.0,
+            "spike": 52.0,
+            "code": -1,
+            "rule": "trop_peu"
+          },
+          "growth": 1.0,
+          "spike": 52.0
+        },
+        "evidence": [
+          {
+            "title": "Yuzu : 112 commentaires YouTube lus de janvier 2018 à juin 2025, mois le plus fort janvier 2018 (51)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 89,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "yuzu",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.44,
+        "rule": "vocabulaire_durable",
+        "reasons": [
+          "6,7 % des commentaires décrivent une habitude, une recette ou un rachat (4 sur 60 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable.",
+          "Il faudrait que 3 commentaires soient jugés autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 60,
+          "n_unusable": 0,
+          "first_date": "2018-01-20",
+          "last_date": "2025-04-26",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "yuzu_citrus_yt_comments_verdicts.csv",
+          "n_trend": 4,
+          "share_trend": 0.0667,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 3,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2020-03-01",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+          },
+          {
+            "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2021-01-11",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed  yuzu juice and honey make you happy."
+          },
+          {
+            "title": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2020-10-17",
+            "reliability": 44,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Once you go Yuzu you never go back!"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "yuzu",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.27,
+        "rule": "peu_negatif",
+        "reasons": [
+          "5 % des commentaires sont négatifs (3 sur 60 commentaires lus jusqu'à juin 2025) : c'est au plus 15 %, léger signe de tendance durable.",
+          "Il faudrait que 7 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 60,
+          "n_unusable": 0,
+          "first_date": "2018-01-20",
+          "last_date": "2025-04-26",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "yuzu_citrus_yt_comments_verdicts.csv",
+          "n_negative": 3,
+          "share_negative": 0.05,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 7,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube positif sur Yuzu",
+            "source": "YouTube",
+            "date": "2021-01-11",
+            "reliability": 27,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed  yuzu juice and honey make you happy."
+          },
+          {
+            "title": "Commentaire YouTube positif sur Yuzu",
+            "source": "YouTube",
+            "date": "2020-03-01",
+            "reliability": 27,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+          },
+          {
+            "title": "Commentaire YouTube positif sur Yuzu",
+            "source": "YouTube",
+            "date": "2021-08-09",
+            "reliability": 27,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "If you really wanted to bring out the flavors though you need someone who knows what they are doing. Fertilizing would help, but also maximizing the fruits produced. For example if you see multiple fruits on the same branch or deformed ones cut the off right away."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "prime_drink",
+    "name": "Prime",
+    "verdict": "buzz",
+    "score": -0.5232,
+    "confidence": 0.7274,
+    "coverage": 0.75,
+    "phase": "declin",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "confidence": 1.0,
+        "reason": "les 3 derniers mois sont à 10% du sommet (2023-03)"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.2,
+        "effective_weight": 0.2,
+        "confidence": 1.0,
+        "reason": "Un gros pic puis la retombée : 662 articles en janvier 2023, contre 24 par mois d'habitude (part de la presse 39 fois au-dessus de la normale), et 8,5 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.04,
+        "confidence": 0.8,
+        "reason": "Un pic de commentaires sans hausse durable : 3 549 en janvier 2022, contre 15 par mois d'habitude (222 fois plus), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 1,
+        "weight": 0.12,
+        "effective_weight": 0.0168,
+        "confidence": 0.14,
+        "reason": "3,8 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 53 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.0056,
+        "confidence": 0.07,
+        "reason": "32,1 % des commentaires sont négatifs (17 sur 53 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à à confirmer."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « prime drink » : les 3 derniers mois sont à 10 % du sommet de mars 2023",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=prime%20drink",
+        "excerpt": null
+      },
+      {
+        "title": "Prime : 228 articles de presse sur les 12 derniers mois, plus forte part de la presse en janvier 2023 (662 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22prime%20hydration%22%20OR%20%22prime%20energy%22%20OR%20%22prime%20drink%22%29&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Prime : 5 659 commentaires YouTube lus de janvier 2022 à juin 2025, mois le plus fort janvier 2022 (3 549)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Prime",
+        "source": "YouTube",
+        "date": "2024-10-20",
+        "reliability": 7,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Bro the lemon lime prime is fake cause the liquid is yellow when it should be white"
+      },
+      {
+        "title": "Commentaire YouTube positif sur Prime",
+        "source": "YouTube",
+        "date": "2023-02-15",
+        "reliability": 7,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Ah yes I love eating prime"
+      },
+      {
+        "title": "Commentaire YouTube sur Prime : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-10-25",
+        "reliability": 14,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "I drink one sip everyday and this guy"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        11.8,
+        10.5,
+        9.6,
+        9.8,
+        13.0,
+        7.4,
+        6.0,
+        6.0,
+        6.4,
+        6.5,
+        6.5,
+        6.0
+      ],
+      "forecast": [
+        5.6,
+        5.3,
+        5.0,
+        4.9,
+        4.7,
+        4.6
+      ],
+      "low": [
+        4.0,
+        2.7,
+        2.0,
+        1.5,
+        1.2,
+        0.9
+      ],
+      "high": [
+        9.0,
+        12.9,
+        17.1,
+        20.1,
+        23.0,
+        25.0
+      ]
+    },
+    "momentum": -1.0,
+    "growth_yoy": 0.43,
+    "signals": [
+      {
+        "trend": "prime_drink",
+        "source": "google_trends",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "faible",
+        "reasons": [
+          "les 3 derniers mois sont à 10% du sommet (2023-03)",
+          "11 mois sur 44 au-dessus de 40% du sommet"
+        ],
+        "measures": {
+          "sommet": 61.4,
+          "sommet_mois": "2023-03",
+          "actuel": 0.103,
+          "evolution": 0.77,
+          "tenue": 0.218,
+          "garde": 0.103,
+          "saisonnier": false,
+          "regle": "faible",
+          "verdict_valentin": "buzz",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « prime drink » : les 3 derniers mois sont à 10 % du sommet de mars 2023",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=prime%20drink",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 27,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "prime_drink",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "retombee",
+        "reasons": [
+          "Un gros pic puis la retombée : 662 articles en janvier 2023, contre 24 par mois d'habitude (part de la presse 39 fois au-dessus de la normale), et 8,5 par mois ces 6 derniers mois."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 3464,
+          "monthly_articles": {
+            "2022-01": 24,
+            "2022-02": 12,
+            "2022-03": 6,
+            "2022-04": 1,
+            "2022-05": 2,
+            "2022-06": 13,
+            "2022-07": 3,
+            "2022-08": 0,
+            "2022-09": 4,
+            "2022-10": 85,
+            "2022-11": 53,
+            "2022-12": 280,
+            "2023-01": 662,
+            "2023-02": 179,
+            "2023-03": 310,
+            "2023-04": 181,
+            "2023-05": 188,
+            "2023-06": 195,
+            "2023-07": 619,
+            "2023-08": 115,
+            "2023-09": 16,
+            "2023-10": 7,
+            "2023-11": 82,
+            "2023-12": 43,
+            "2024-01": 12,
+            "2024-02": 25,
+            "2024-03": 59,
+            "2024-04": 23,
+            "2024-05": 30,
+            "2024-06": 7,
+            "2024-07": 31,
+            "2024-08": 31,
+            "2024-09": 7,
+            "2024-10": 57,
+            "2024-11": 42,
+            "2024-12": 12,
+            "2025-01": 9,
+            "2025-02": 8,
+            "2025-03": 5,
+            "2025-04": 11,
+            "2025-05": 6,
+            "2025-06": 9
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 26.358,
+            "2022-02": 14.119,
+            "2022-03": 6.303,
+            "2022-04": 1.145,
+            "2022-05": 2.271,
+            "2022-06": 15.221,
+            "2022-07": 3.651,
+            "2022-08": 0.0,
+            "2022-09": 5.043,
+            "2022-10": 107.909,
+            "2022-11": 70.59,
+            "2022-12": 375.732,
+            "2023-01": 855.434,
+            "2023-02": 245.802,
+            "2023-03": 331.42,
+            "2023-04": 152.1,
+            "2023-05": 144.324,
+            "2023-06": 160.004,
+            "2023-07": 522.3,
+            "2023-08": 95.979,
+            "2023-09": 13.624,
+            "2023-10": 5.779,
+            "2023-11": 70.088,
+            "2023-12": 38.681,
+            "2024-01": 10.464,
+            "2024-02": 22.257,
+            "2024-03": 49.658,
+            "2024-04": 19.833,
+            "2024-05": 25.726,
+            "2024-06": 6.427,
+            "2024-07": 27.442,
+            "2024-08": 28.648,
+            "2024-09": 6.384,
+            "2024-10": 49.672,
+            "2024-11": 38.266,
+            "2024-12": 11.352,
+            "2025-01": 8.289,
+            "2025-02": 8.006,
+            "2025-03": 4.615,
+            "2025-04": 10.488,
+            "2025-05": 5.637,
+            "2025-06": 19.228
+          },
+          "peak_month": "2023-01",
+          "peak_articles": 662,
+          "peak_month_raw": "2023-01",
+          "peak_articles_raw": 662,
+          "rule_figures": {
+            "months": 42,
+            "now": 8.1475,
+            "before": 23.9913,
+            "typical": 21.0451,
+            "peak": 855.4338,
+            "now_count": 8.5,
+            "peak_count": 662.0,
+            "active_share": 1.0,
+            "growth": 0.366,
+            "spike": 38.8491,
+            "peak_vs_now": 93.6251,
+            "first_year": 10.2107,
+            "last_12": 10.9201,
+            "last_12_count": 10.0,
+            "long_growth": 1.0633,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "raw_variant": {
+            "value": -1,
+            "rule": "retombee",
+            "rule_figures": {
+              "months": 42,
+              "now": 8.5,
+              "before": 27.5,
+              "typical": 23.5,
+              "peak": 662.0,
+              "now_count": 8.5,
+              "peak_count": 662.0,
+              "active_share": 1.0,
+              "growth": 0.3333,
+              "spike": 27.0612,
+              "peak_vs_now": 69.7895,
+              "first_year": 9.0,
+              "last_12": 10.0,
+              "last_12_count": 10.0,
+              "long_growth": 1.1,
+              "code": 0,
+              "rule": "retombee"
+            }
+          },
+          "growth": 0.366,
+          "spike": 38.849,
+          "long_growth": 1.063
+        },
+        "evidence": [
+          {
+            "title": "Prime : 228 articles de presse sur les 12 derniers mois, plus forte part de la presse en janvier 2023 (662 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22prime%20hydration%22%20OR%20%22prime%20energy%22%20OR%20%22prime%20drink%22%29&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 29,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "prime_drink",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 3 549 en janvier 2022, contre 15 par mois d'habitude (222 fois plus), et 0 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "months_with_comments": 37,
+          "total_comments": 5659,
+          "monthly_comments": {
+            "2022-01": 3549,
+            "2022-02": 473,
+            "2022-03": 134,
+            "2022-04": 28,
+            "2022-05": 34,
+            "2022-06": 17,
+            "2022-07": 22,
+            "2022-08": 34,
+            "2022-09": 21,
+            "2022-10": 50,
+            "2022-11": 58,
+            "2022-12": 58,
+            "2023-01": 68,
+            "2023-02": 164,
+            "2023-03": 506,
+            "2023-04": 68,
+            "2023-05": 54,
+            "2023-06": 34,
+            "2023-07": 57,
+            "2023-08": 10,
+            "2023-09": 2,
+            "2023-10": 5,
+            "2023-11": 2,
+            "2023-12": 1,
+            "2024-01": 2,
+            "2024-02": 146,
+            "2024-03": 19,
+            "2024-04": 13,
+            "2024-05": 7,
+            "2024-06": 3,
+            "2024-07": 5,
+            "2024-08": 2,
+            "2024-09": 3,
+            "2024-10": 3,
+            "2024-11": 4,
+            "2024-12": 2,
+            "2025-01": 0,
+            "2025-02": 0,
+            "2025-03": 1,
+            "2025-04": 0,
+            "2025-05": 0,
+            "2025-06": 0
+          },
+          "peak_month": "2022-01",
+          "peak_comments": 3549,
+          "rule_figures": {
+            "months": 42,
+            "now": 0.0,
+            "before": 3.5,
+            "typical": 15.0,
+            "peak": 3549.0,
+            "growth": 0.2222,
+            "spike": 221.875,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 0.222,
+          "spike": 221.875
+        },
+        "evidence": [
+          {
+            "title": "Prime : 5 659 commentaires YouTube lus de janvier 2022 à juin 2025, mois le plus fort janvier 2022 (3 549)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 41,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "prime_drink",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "prime_drink",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 1,
+        "confidence": 0.14,
+        "rule": "vocabulaire_durable",
+        "reasons": [
+          "3,8 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 53 commentaires lus jusqu'à juin 2025) : c'est au moins 3 %, signe de tendance durable.",
+          "Signal fragile : il suffirait qu'un seul commentaire soit jugé autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 53,
+          "n_unusable": 0,
+          "first_date": "2022-01-18",
+          "last_date": "2024-10-20",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "prime_drink_yt_comments_verdicts.csv",
+          "n_trend": 2,
+          "share_trend": 0.0377,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 1,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Prime : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2023-10-25",
+            "reliability": 14,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "I drink one sip everyday and this guy"
+          },
+          {
+            "title": "Commentaire YouTube sur Prime : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2022-10-07",
+            "reliability": 14,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Your just casually drinking prime pretty much all breakfast lunch  and snack while we’re struggling to get prime 😩 😢"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "prime_drink",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.07,
+        "rule": "negatif_moyen",
+        "reasons": [
+          "32,1 % des commentaires sont négatifs (17 sur 53 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas.",
+          "Signal fragile : il suffirait que 2 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 53,
+          "n_unusable": 0,
+          "first_date": "2022-01-18",
+          "last_date": "2024-10-20",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "prime_drink_yt_comments_verdicts.csv",
+          "n_negative": 17,
+          "share_negative": 0.3208,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 2,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Prime",
+            "source": "YouTube",
+            "date": "2024-10-20",
+            "reliability": 7,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Bro the lemon lime prime is fake cause the liquid is yellow when it should be white"
+          },
+          {
+            "title": "Commentaire YouTube positif sur Prime",
+            "source": "YouTube",
+            "date": "2023-02-15",
+            "reliability": 7,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Ah yes I love eating prime"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "grimace_shake",
+    "name": "Grimace shake",
+    "verdict": "buzz",
+    "score": -0.4948,
+    "confidence": 0.75,
+    "coverage": 0.75,
+    "phase": "declin",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 3 sur 100, contre 0 la première année, mais la meilleure année était à 6 sur 100"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.2,
+        "effective_weight": 0.1,
+        "confidence": 1.0,
+        "reason": "Un gros pic puis la retombée : 186 articles en août 2024, contre 0 par mois d'habitude (part de la presse 173 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.04,
+        "confidence": 0.8,
+        "reason": "Un pic de commentaires sans hausse durable : 68 271 en juillet 2023, contre 1 033 par mois d'habitude (66 fois plus), et 762 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.12,
+        "effective_weight": 0.0204,
+        "confidence": 0.17,
+        "reason": "1,3 % des commentaires décrivent une habitude, une recette ou un rachat (1 sur 77 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.08,
+        "effective_weight": 0.0344,
+        "confidence": 0.43,
+        "reason": "49,4 % des commentaires sont négatifs (38 sur 77 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à à confirmer."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « grimace shake » : la dernière année ne garde que 40 % de la meilleure année",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=grimace%20shake",
+        "excerpt": null
+      },
+      {
+        "title": "Grimace shake : 273 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2024 (186 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22grimace%20shake%22&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Grimace shake : 103 987 commentaires YouTube lus de juin 2023 à juin 2025, mois le plus fort juillet 2023 (68 271)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Grimace shake",
+        "source": "YouTube",
+        "date": "2023-10-20",
+        "reliability": 43,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "is there poison in grimace shake"
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Grimace shake",
+        "source": "YouTube",
+        "date": "2023-07-07",
+        "reliability": 43,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "WHYYY WHYY!!!!  WHY AMERIKA HATE GRIMACE!!!!"
+      },
+      {
+        "title": "Commentaire YouTube sur Grimace shake : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-06-08",
+        "reliability": 17,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Bruv i drinked over 30 shakes still im trying to encounter that grimace😅"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        2.8,
+        6.8,
+        3.6,
+        4.5,
+        1.8,
+        2.2,
+        1.2,
+        1.0,
+        1.0,
+        1.0,
+        2.2,
+        1.8
+      ],
+      "forecast": [
+        1.1,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "low": [
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "high": [
+        2.5,
+        6.5,
+        10.2,
+        13.3,
+        16.7,
+        21.2
+      ]
+    },
+    "momentum": -0.943,
+    "growth_yoy": 0.52,
+    "signals": [
+      {
+        "trend": "grimace_shake",
+        "source": "google_trends",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "retombee",
+        "reasons": [
+          "moyenne de la dernière année 3 sur 100, contre 0 la première année, mais la meilleure année était à 6 sur 100",
+          "la dernière année n'en garde que 40% : la montée est retombée",
+          "sommet en 2023-07, il y a 23 mois"
+        ],
+        "measures": {
+          "sommet": 29.8,
+          "sommet_mois": "2023-07",
+          "actuel": 0.057,
+          "evolution": null,
+          "tenue": 0.403,
+          "garde": 0.057,
+          "saisonnier": false,
+          "regle": "retombee",
+          "verdict_valentin": "buzz",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « grimace shake » : la dernière année ne garde que 40 % de la meilleure année",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=grimace%20shake",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 23,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "retombee",
+        "reasons": [
+          "Un gros pic puis la retombée : 186 articles en août 2024, contre 0 par mois d'habitude (part de la presse 173 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 567,
+          "monthly_articles": {
+            "2022-01": 0,
+            "2022-02": 0,
+            "2022-03": 0,
+            "2022-04": 0,
+            "2022-05": 0,
+            "2022-06": 0,
+            "2022-07": 0,
+            "2022-08": 0,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 0,
+            "2023-03": 0,
+            "2023-04": 0,
+            "2023-05": 0,
+            "2023-06": 126,
+            "2023-07": 146,
+            "2023-08": 2,
+            "2023-09": 1,
+            "2023-10": 0,
+            "2023-11": 0,
+            "2023-12": 9,
+            "2024-01": 0,
+            "2024-02": 0,
+            "2024-03": 0,
+            "2024-04": 0,
+            "2024-05": 6,
+            "2024-06": 4,
+            "2024-07": 0,
+            "2024-08": 186,
+            "2024-09": 4,
+            "2024-10": 8,
+            "2024-11": 56,
+            "2024-12": 15,
+            "2025-01": 0,
+            "2025-02": 0,
+            "2025-03": 0,
+            "2025-04": 0,
+            "2025-05": 2,
+            "2025-06": 2
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 0.0,
+            "2022-02": 0.0,
+            "2022-03": 0.0,
+            "2022-04": 0.0,
+            "2022-05": 0.0,
+            "2022-06": 0.0,
+            "2022-07": 0.0,
+            "2022-08": 0.0,
+            "2022-09": 0.0,
+            "2022-10": 0.0,
+            "2022-11": 0.0,
+            "2022-12": 0.0,
+            "2023-01": 0.0,
+            "2023-02": 0.0,
+            "2023-03": 0.0,
+            "2023-04": 0.0,
+            "2023-05": 0.0,
+            "2023-06": 103.387,
+            "2023-07": 123.192,
+            "2023-08": 1.669,
+            "2023-09": 0.851,
+            "2023-10": 0.0,
+            "2023-11": 0.0,
+            "2023-12": 8.096,
+            "2024-01": 0.0,
+            "2024-02": 0.0,
+            "2024-03": 0.0,
+            "2024-04": 0.0,
+            "2024-05": 5.145,
+            "2024-06": 3.672,
+            "2024-07": 0.0,
+            "2024-08": 171.889,
+            "2024-09": 3.648,
+            "2024-10": 6.972,
+            "2024-11": 51.022,
+            "2024-12": 14.191,
+            "2025-01": 0.0,
+            "2025-02": 0.0,
+            "2025-03": 0.0,
+            "2025-04": 0.0,
+            "2025-05": 1.879,
+            "2025-06": 4.273
+          },
+          "peak_month": "2024-08",
+          "peak_articles": 186,
+          "peak_month_raw": "2024-08",
+          "peak_articles_raw": 186,
+          "rule_figures": {
+            "months": 42,
+            "now": 0.0,
+            "before": 3.6602,
+            "typical": 0.0,
+            "peak": 171.8887,
+            "now_count": 0.0,
+            "peak_count": 186.0,
+            "active_share": 0.5833,
+            "growth": 0.2146,
+            "spike": 172.8887,
+            "peak_vs_now": 172.8887,
+            "first_year": 0.0,
+            "last_12": 2.7635,
+            "last_12_count": 2.0,
+            "long_growth": 3.7635,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "raw_variant": {
+            "value": -1,
+            "rule": "retombee",
+            "rule_figures": {
+              "months": 42,
+              "now": 0.0,
+              "before": 4.0,
+              "typical": 0.0,
+              "peak": 186.0,
+              "now_count": 0.0,
+              "peak_count": 186.0,
+              "active_share": 0.5833,
+              "growth": 0.2,
+              "spike": 187.0,
+              "peak_vs_now": 187.0,
+              "first_year": 0.0,
+              "last_12": 2.0,
+              "last_12_count": 2.0,
+              "long_growth": 3.0,
+              "code": 0,
+              "rule": "retombee"
+            }
+          },
+          "growth": 0.215,
+          "spike": 172.889,
+          "long_growth": 3.763
+        },
+        "evidence": [
+          {
+            "title": "Grimace shake : 273 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2024 (186 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22grimace%20shake%22&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 10,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 68 271 en juillet 2023, contre 1 033 par mois d'habitude (66 fois plus), et 762 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2023-06",
+          "last_month": "2025-06",
+          "months": 25,
+          "months_with_comments": 25,
+          "total_comments": 103987,
+          "monthly_comments": {
+            "2023-06": 2963,
+            "2023-07": 68271,
+            "2023-08": 8544,
+            "2023-09": 3076,
+            "2023-10": 1314,
+            "2023-11": 1033,
+            "2023-12": 828,
+            "2024-01": 2305,
+            "2024-02": 1099,
+            "2024-03": 974,
+            "2024-04": 1125,
+            "2024-05": 1180,
+            "2024-06": 1112,
+            "2024-07": 2250,
+            "2024-08": 1028,
+            "2024-09": 864,
+            "2024-10": 664,
+            "2024-11": 300,
+            "2024-12": 516,
+            "2025-01": 871,
+            "2025-02": 693,
+            "2025-03": 831,
+            "2025-04": 542,
+            "2025-05": 1133,
+            "2025-06": 471
+          },
+          "peak_month": "2023-07",
+          "peak_comments": 68271,
+          "rule_figures": {
+            "months": 25,
+            "now": 762.0,
+            "before": 1063.5,
+            "typical": 1033.0,
+            "peak": 68271.0,
+            "growth": 0.7168,
+            "spike": 66.0271,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 0.717,
+          "spike": 66.027
+        },
+        "evidence": [
+          {
+            "title": "Grimace shake : 103 987 commentaires YouTube lus de juin 2023 à juin 2025, mois le plus fort juillet 2023 (68 271)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 23,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.17,
+        "rule": "vocabulaire_buzz",
+        "reasons": [
+          "1,3 % des commentaires décrivent une habitude, une recette ou un rachat (1 sur 77 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz.",
+          "Signal fragile : il suffirait qu'un seul commentaire soit jugé autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 77,
+          "n_unusable": 0,
+          "first_date": "2023-07-01",
+          "last_date": "2025-05-28",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "grimace_shake_yt_comments_verdicts.csv",
+          "n_trend": 1,
+          "share_trend": 0.013,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 1,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Grimace shake : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-06-08",
+            "reliability": 17,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Bruv i drinked over 30 shakes still im trying to encounter that grimace😅"
+          },
+          {
+            "title": "Commentaire YouTube sur Grimace shake : une réaction de passage",
+            "source": "YouTube",
+            "date": "2023-07-02",
+            "reliability": 17,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "The grimace shake is fake bro"
+          },
+          {
+            "title": "Commentaire YouTube sur Grimace shake : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-07-07",
+            "reliability": 17,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Team fake and wants you to never try it"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "grimace_shake",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.43,
+        "rule": "tres_negatif",
+        "reasons": [
+          "49,4 % des commentaires sont négatifs (38 sur 77 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »).",
+          "Il faudrait que 12 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 77,
+          "n_unusable": 0,
+          "first_date": "2023-07-01",
+          "last_date": "2025-05-28",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "grimace_shake_yt_comments_verdicts.csv",
+          "n_negative": 38,
+          "share_negative": 0.4935,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 12,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Grimace shake",
+            "source": "YouTube",
+            "date": "2023-10-20",
+            "reliability": 43,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "is there poison in grimace shake"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Grimace shake",
+            "source": "YouTube",
+            "date": "2023-07-07",
+            "reliability": 43,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "WHYYY WHYY!!!!  WHY AMERIKA HATE GRIMACE!!!!"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Grimace shake",
+            "source": "YouTube",
+            "date": "2023-07-06",
+            "reliability": 43,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Stop wasting grimes shake for this stupid train"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "crookie",
+    "name": "Crookie",
+    "verdict": "a-confirmer",
+    "score": 0.0044,
+    "confidence": 0.3778,
+    "coverage": 0.75,
+    "phase": "maturite",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 1,
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "confidence": 1.0,
+        "reason": "moyenne de la dernière année 14 sur 100, contre 0 la première année : 90.5 fois plus haut"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.2,
+        "effective_weight": 0.2,
+        "confidence": 1.0,
+        "reason": "Un gros pic puis la retombée : 98 articles en avril 2024, contre 3 par mois d'habitude (part de la presse 23 fois au-dessus de la normale), et 0,5 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.04,
+        "confidence": 0.8,
+        "reason": "Un pic de commentaires sans hausse durable : 8 790 en mars 2024, contre 718 par mois d'habitude (12 fois plus), et 449 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.12,
+        "effective_weight": 0.0444,
+        "confidence": 0.37,
+        "reason": "0 % des commentaires décrivent une habitude, une recette ou un rachat (0 sur 92 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.08,
+        "effective_weight": 0.0112,
+        "confidence": 0.14,
+        "reason": "38 % des commentaires sont négatifs (35 sur 92 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à buzz."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « crookie » : la dernière année est 90,5 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=crookie",
+        "excerpt": null
+      },
+      {
+        "title": "Crookie : 34 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2024 (98 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=crookie&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube sur Crookie : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-09-20",
+        "reliability": 37,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "That looks so good❤❤❤ I wanna eat it so badly"
+      },
+      {
+        "title": "Commentaire YouTube sur Crookie : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-10-06",
+        "reliability": 37,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Det looks good but it is not good"
+      },
+      {
+        "title": "Crookie : 31 636 commentaires YouTube lus de mai 2023 à juin 2025, mois le plus fort mars 2024 (8 790)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Crookie",
+        "source": "YouTube",
+        "date": "2024-07-19",
+        "reliability": 14,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Ewww brother ewww"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        19.0,
+        17.0,
+        13.2,
+        14.0,
+        12.5,
+        9.4,
+        9.5,
+        10.0,
+        10.4,
+        8.8,
+        32.8,
+        8.2
+      ],
+      "forecast": [
+        8.6,
+        8.6,
+        9.0,
+        9.7,
+        10.3,
+        11.2
+      ],
+      "low": [
+        5.6,
+        4.1,
+        3.2,
+        2.8,
+        2.4,
+        2.2
+      ],
+      "high": [
+        16.3,
+        24.0,
+        32.3,
+        41.0,
+        52.5,
+        66.7
+      ]
+    },
+    "momentum": -0.044,
+    "growth_yoy": 0.97,
+    "signals": [
+      {
+        "trend": "crookie",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 1,
+        "confidence": 1.0,
+        "rule": "croissance",
+        "reasons": [
+          "moyenne de la dernière année 14 sur 100, contre 0 la première année : 90.5 fois plus haut",
+          "la dernière année tient à 100% de la meilleure année"
+        ],
+        "measures": {
+          "sommet": 40.6,
+          "sommet_mois": "2024-04",
+          "actuel": 0.446,
+          "evolution": 90.51,
+          "tenue": 1.0,
+          "garde": 0.446,
+          "saisonnier": false,
+          "regle": "croissance",
+          "verdict_valentin": "durable",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « crookie » : la dernière année est 90,5 fois plus haute que la première",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=crookie",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 14,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "crookie",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "retombee",
+        "reasons": [
+          "Un gros pic puis la retombée : 98 articles en avril 2024, contre 3 par mois d'habitude (part de la presse 23 fois au-dessus de la normale), et 0,5 par mois ces 6 derniers mois."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 329,
+          "monthly_articles": {
+            "2022-01": 16,
+            "2022-02": 3,
+            "2022-03": 5,
+            "2022-04": 3,
+            "2022-05": 4,
+            "2022-06": 3,
+            "2022-07": 3,
+            "2022-08": 5,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 21,
+            "2023-01": 10,
+            "2023-02": 0,
+            "2023-03": 0,
+            "2023-04": 0,
+            "2023-05": 0,
+            "2023-06": 2,
+            "2023-07": 0,
+            "2023-08": 1,
+            "2023-09": 0,
+            "2023-10": 0,
+            "2023-11": 1,
+            "2023-12": 10,
+            "2024-01": 11,
+            "2024-02": 13,
+            "2024-03": 74,
+            "2024-04": 98,
+            "2024-05": 3,
+            "2024-06": 9,
+            "2024-07": 6,
+            "2024-08": 4,
+            "2024-09": 2,
+            "2024-10": 2,
+            "2024-11": 4,
+            "2024-12": 10,
+            "2025-01": 3,
+            "2025-02": 0,
+            "2025-03": 1,
+            "2025-04": 0,
+            "2025-05": 2,
+            "2025-06": 0
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 17.572,
+            "2022-02": 3.53,
+            "2022-03": 5.252,
+            "2022-04": 3.435,
+            "2022-05": 4.542,
+            "2022-06": 3.513,
+            "2022-07": 3.651,
+            "2022-08": 6.129,
+            "2022-09": 0.0,
+            "2022-10": 0.0,
+            "2022-11": 0.0,
+            "2022-12": 28.18,
+            "2023-01": 12.922,
+            "2023-02": 0.0,
+            "2023-03": 0.0,
+            "2023-04": 0.0,
+            "2023-05": 0.0,
+            "2023-06": 1.641,
+            "2023-07": 0.0,
+            "2023-08": 0.835,
+            "2023-09": 0.0,
+            "2023-10": 0.0,
+            "2023-11": 0.855,
+            "2023-12": 8.996,
+            "2024-01": 9.592,
+            "2024-02": 11.574,
+            "2024-03": 62.283,
+            "2024-04": 84.507,
+            "2024-05": 2.573,
+            "2024-06": 8.263,
+            "2024-07": 5.311,
+            "2024-08": 3.697,
+            "2024-09": 1.824,
+            "2024-10": 1.743,
+            "2024-11": 3.644,
+            "2024-12": 9.46,
+            "2025-01": 2.763,
+            "2025-02": 0.0,
+            "2025-03": 0.923,
+            "2025-04": 0.0,
+            "2025-05": 1.879,
+            "2025-06": 0.0
+          },
+          "peak_month": "2024-04",
+          "peak_articles": 98,
+          "peak_month_raw": "2024-04",
+          "peak_articles_raw": 98,
+          "rule_figures": {
+            "months": 42,
+            "now": 0.4615,
+            "before": 6.7871,
+            "typical": 2.6677,
+            "peak": 84.5075,
+            "now_count": 0.5,
+            "peak_count": 98.0,
+            "active_share": 0.75,
+            "growth": 0.1877,
+            "spike": 23.3135,
+            "peak_vs_now": 58.5063,
+            "first_year": 3.5903,
+            "last_12": 1.8515,
+            "last_12_count": 2.0,
+            "long_growth": 0.6212,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "raw_variant": {
+            "value": -1,
+            "rule": "retombee",
+            "rule_figures": {
+              "months": 42,
+              "now": 0.5,
+              "before": 7.5,
+              "typical": 3.0,
+              "peak": 98.0,
+              "now_count": 0.5,
+              "peak_count": 98.0,
+              "active_share": 0.75,
+              "growth": 0.1765,
+              "spike": 24.75,
+              "peak_vs_now": 66.0,
+              "first_year": 3.0,
+              "last_12": 2.0,
+              "last_12_count": 2.0,
+              "long_growth": 0.75,
+              "code": 0,
+              "rule": "retombee"
+            }
+          },
+          "growth": 0.188,
+          "spike": 23.313,
+          "long_growth": 0.621
+        },
+        "evidence": [
+          {
+            "title": "Crookie : 34 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2024 (98 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=crookie&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 14,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "crookie",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 8 790 en mars 2024, contre 718 par mois d'habitude (12 fois plus), et 449 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2023-05",
+          "last_month": "2025-06",
+          "months": 26,
+          "months_with_comments": 26,
+          "total_comments": 31636,
+          "monthly_comments": {
+            "2023-05": 81,
+            "2023-06": 2168,
+            "2023-07": 1047,
+            "2023-08": 1236,
+            "2023-09": 802,
+            "2023-10": 640,
+            "2023-11": 584,
+            "2023-12": 163,
+            "2024-01": 119,
+            "2024-02": 854,
+            "2024-03": 8790,
+            "2024-04": 1865,
+            "2024-05": 758,
+            "2024-06": 1805,
+            "2024-07": 3618,
+            "2024-08": 1548,
+            "2024-09": 1074,
+            "2024-10": 719,
+            "2024-11": 578,
+            "2024-12": 503,
+            "2025-01": 335,
+            "2025-02": 717,
+            "2025-03": 563,
+            "2025-04": 601,
+            "2025-05": 267,
+            "2025-06": 201
+          },
+          "peak_month": "2024-03",
+          "peak_comments": 8790,
+          "rule_figures": {
+            "months": 26,
+            "now": 449.0,
+            "before": 964.0,
+            "typical": 718.0,
+            "peak": 8790.0,
+            "growth": 0.4663,
+            "spike": 12.2267,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 0.466,
+          "spike": 12.227
+        },
+        "evidence": [
+          {
+            "title": "Crookie : 31 636 commentaires YouTube lus de mai 2023 à juin 2025, mois le plus fort mars 2024 (8 790)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 15,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "crookie",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "crookie",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.37,
+        "rule": "vocabulaire_buzz",
+        "reasons": [
+          "0 % des commentaires décrivent une habitude, une recette ou un rachat (0 sur 92 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz.",
+          "Signal fragile : il suffirait que 2 commentaires soient jugés autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 92,
+          "n_unusable": 1,
+          "first_date": "2023-06-15",
+          "last_date": "2025-03-04",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "crookie_yt_comments_verdicts.csv",
+          "n_trend": 0,
+          "share_trend": 0.0,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 2,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Crookie : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-09-20",
+            "reliability": 37,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "That looks so good❤❤❤ I wanna eat it so badly"
+          },
+          {
+            "title": "Commentaire YouTube sur Crookie : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-10-06",
+            "reliability": 37,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Det looks good but it is not good"
+          },
+          {
+            "title": "Commentaire YouTube sur Crookie : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-07-24",
+            "reliability": 37,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Looks so good 😊"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "crookie",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.14,
+        "rule": "tres_negatif",
+        "reasons": [
+          "38 % des commentaires sont négatifs (35 sur 92 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »).",
+          "Il faudrait que 3 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 92,
+          "n_unusable": 1,
+          "first_date": "2023-06-15",
+          "last_date": "2025-03-04",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "crookie_yt_comments_verdicts.csv",
+          "n_negative": 35,
+          "share_negative": 0.3804,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 3,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Crookie",
+            "source": "YouTube",
+            "date": "2024-07-19",
+            "reliability": 14,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Ewww brother ewww"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Crookie",
+            "source": "YouTube",
+            "date": "2024-10-06",
+            "reliability": 14,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Det looks good but it is not good"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Crookie",
+            "source": "YouTube",
+            "date": "2024-09-10",
+            "reliability": 14,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Terrified for the number of calories"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "lunchly",
+    "name": "Lunchly",
+    "verdict": "a-confirmer",
+    "score": -0.1018,
+    "confidence": 0.4,
+    "coverage": 0.4,
+    "phase": "emergence",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.3,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "courbe écartée : 10 mois au-dessus de 0, il en faut au moins 12 : volume trop faible"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.2,
+        "effective_weight": 0.057,
+        "confidence": 0.57,
+        "reason": "Un gros pic puis la retombée : 37 articles en octobre 2024, contre 0 par mois d'habitude (part de la presse 33 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.05,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Pas assez de mois de commentaires pour comparer : 10 mois lus, il en faut 18."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.12,
+        "effective_weight": 0.0264,
+        "confidence": 0.22,
+        "reason": "Un peu plus de 1,5 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 133 commentaires lus jusqu'à juin 2025) : entre 1,5 % et 3 %, on ne conclut pas."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.08,
+        "effective_weight": 0.0448,
+        "confidence": 0.56,
+        "reason": "49,6 % des commentaires sont négatifs (66 sur 133 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »)."
+      }
+    ],
+    "what_would_change": [
+      "Le verdict tient sans chacune des sources : en retirer une seule, quelle qu'elle soit, ne le change pas."
+    ],
+    "evidence": [
+      {
+        "title": "Lunchly : 68 articles de presse sur les 12 derniers mois, plus forte part de la presse en octobre 2024 (37 articles)",
+        "source": "GDELT",
+        "date": "2025-06-30",
+        "reliability": 57,
+        "status": "Retenu",
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=lunchly&mode=timelinevolraw&timespan=5y&format=html",
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Lunchly",
+        "source": "YouTube",
+        "date": "2024-10-09",
+        "reliability": 56,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Bro the \"If you look at these side by side you can tell which one has better ingredients\" got me bruh 😭 The lunchly looked so plastic and fake and the lunchables actually looked good 😭"
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Lunchly",
+        "source": "YouTube",
+        "date": "2024-11-06",
+        "reliability": 56,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Lunchly is good I just tried it the nachos but lunchables is very good so stop lying about that and also the salsa tastes horrible"
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Lunchly",
+        "source": "YouTube",
+        "date": "2024-10-17",
+        "reliability": 56,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Lunchables and lunchly are bad but lunch makers are the goat"
+      },
+      {
+        "title": "Commentaire YouTube sur Lunchly : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2024-10-18",
+        "reliability": 22,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "Lunch ales all the way I still eat them for a quick lunch"
+      },
+      {
+        "title": "Commentaire YouTube sur Lunchly : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2024-09-19",
+        "reliability": 22,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "i been not looking around for this new brand, lunchables is apart of my childhood!1!"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        0.0,
+        0.0,
+        27.8,
+        81.8,
+        31.5,
+        13.6,
+        7.8,
+        4.8,
+        4.0,
+        3.2,
+        2.8,
+        2.4
+      ],
+      "forecast": [
+        2.0,
+        1.9,
+        1.5,
+        1.5,
+        1.4,
+        1.3
+      ],
+      "low": [
+        1.4,
+        0.9,
+        0.7,
+        0.5,
+        0.3,
+        0.2
+      ],
+      "high": [
+        2.2,
+        3.0,
+        4.0,
+        6.1,
+        48.3,
+        75.6
+      ]
+    },
+    "momentum": 1.0,
+    "growth_yoy": 15.73,
+    "signals": [
+      {
+        "trend": "lunchly",
+        "source": "google_trends",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "rejetee",
+        "reasons": [
+          "courbe écartée : 10 mois au-dessus de 0, il en faut au moins 12 : volume trop faible"
+        ],
+        "measures": {
+          "regle": "rejetee",
+          "motifs": [
+            "10 mois au-dessus de 0, il en faut au moins 12 : volume trop faible"
+          ],
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « lunchly » : courbe écartée, 10 mois au-dessus de 0, il en faut au moins 12 : volume trop faible",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=lunchly",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "lunchly",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.57,
+        "rule": "retombee",
+        "reasons": [
+          "Un gros pic puis la retombée : 37 articles en octobre 2024, contre 0 par mois d'habitude (part de la presse 33 fois au-dessus de la normale), et 0 par mois ces 6 derniers mois."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 68,
+          "monthly_articles": {
+            "2022-01": 0,
+            "2022-02": 0,
+            "2022-03": 0,
+            "2022-04": 0,
+            "2022-05": 0,
+            "2022-06": 0,
+            "2022-07": 0,
+            "2022-08": 0,
+            "2022-09": 0,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 0,
+            "2023-03": 0,
+            "2023-04": 0,
+            "2023-05": 0,
+            "2023-06": 0,
+            "2023-07": 0,
+            "2023-08": 0,
+            "2023-09": 0,
+            "2023-10": 0,
+            "2023-11": 0,
+            "2023-12": 0,
+            "2024-01": 0,
+            "2024-02": 0,
+            "2024-03": 0,
+            "2024-04": 0,
+            "2024-05": 0,
+            "2024-06": 0,
+            "2024-07": 0,
+            "2024-08": 0,
+            "2024-09": 22,
+            "2024-10": 37,
+            "2024-11": 5,
+            "2024-12": 0,
+            "2025-01": 0,
+            "2025-02": 4,
+            "2025-03": 0,
+            "2025-04": 0,
+            "2025-05": 0,
+            "2025-06": 0
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 0.0,
+            "2022-02": 0.0,
+            "2022-03": 0.0,
+            "2022-04": 0.0,
+            "2022-05": 0.0,
+            "2022-06": 0.0,
+            "2022-07": 0.0,
+            "2022-08": 0.0,
+            "2022-09": 0.0,
+            "2022-10": 0.0,
+            "2022-11": 0.0,
+            "2022-12": 0.0,
+            "2023-01": 0.0,
+            "2023-02": 0.0,
+            "2023-03": 0.0,
+            "2023-04": 0.0,
+            "2023-05": 0.0,
+            "2023-06": 0.0,
+            "2023-07": 0.0,
+            "2023-08": 0.0,
+            "2023-09": 0.0,
+            "2023-10": 0.0,
+            "2023-11": 0.0,
+            "2023-12": 0.0,
+            "2024-01": 0.0,
+            "2024-02": 0.0,
+            "2024-03": 0.0,
+            "2024-04": 0.0,
+            "2024-05": 0.0,
+            "2024-06": 0.0,
+            "2024-07": 0.0,
+            "2024-08": 0.0,
+            "2024-09": 20.064,
+            "2024-10": 32.243,
+            "2024-11": 4.556,
+            "2024-12": 0.0,
+            "2025-01": 0.0,
+            "2025-02": 4.003,
+            "2025-03": 0.0,
+            "2025-04": 0.0,
+            "2025-05": 0.0,
+            "2025-06": 0.0
+          },
+          "peak_month": "2024-10",
+          "peak_articles": 37,
+          "peak_month_raw": "2024-10",
+          "peak_articles_raw": 37,
+          "rule_figures": {
+            "months": 42,
+            "now": 0.0,
+            "before": 0.0,
+            "typical": 0.0,
+            "peak": 32.2434,
+            "now_count": 0.0,
+            "peak_count": 37.0,
+            "active_share": 0.3333,
+            "growth": 1.0,
+            "spike": 33.2434,
+            "peak_vs_now": 33.2434,
+            "first_year": 0.0,
+            "last_12": 0.0,
+            "last_12_count": 0.0,
+            "long_growth": 1.0,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "raw_variant": {
+            "value": -1,
+            "rule": "retombee",
+            "rule_figures": {
+              "months": 42,
+              "now": 0.0,
+              "before": 0.0,
+              "typical": 0.0,
+              "peak": 37.0,
+              "now_count": 0.0,
+              "peak_count": 37.0,
+              "active_share": 0.3333,
+              "growth": 1.0,
+              "spike": 38.0,
+              "peak_vs_now": 38.0,
+              "first_year": 0.0,
+              "last_12": 0.0,
+              "last_12_count": 0.0,
+              "long_growth": 1.0,
+              "code": 0,
+              "rule": "retombee"
+            }
+          },
+          "growth": 1.0,
+          "spike": 33.243,
+          "long_growth": 1.0
+        },
+        "evidence": [
+          {
+            "title": "Lunchly : 68 articles de presse sur les 12 derniers mois, plus forte part de la presse en octobre 2024 (37 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 57,
+            "status": "Retenu",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=lunchly&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 8,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "lunchly",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "historique_court",
+        "reasons": [
+          "Pas assez de mois de commentaires pour comparer : 10 mois lus, il en faut 18.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2024-09",
+          "last_month": "2025-06",
+          "months": 10,
+          "months_with_comments": 10,
+          "total_comments": 28576,
+          "monthly_comments": {
+            "2024-09": 2792,
+            "2024-10": 16304,
+            "2024-11": 7305,
+            "2024-12": 1433,
+            "2025-01": 400,
+            "2025-02": 108,
+            "2025-03": 66,
+            "2025-04": 52,
+            "2025-05": 54,
+            "2025-06": 62
+          },
+          "peak_month": "2024-10",
+          "peak_comments": 16304,
+          "rule_figures": {
+            "months": 10,
+            "code": -1,
+            "rule": "historique_court"
+          }
+        },
+        "evidence": [
+          {
+            "title": "Lunchly : 28 576 commentaires YouTube lus de septembre 2024 à juin 2025, mois le plus fort octobre 2024 (16 304)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 8,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "lunchly",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "lunchly",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.22,
+        "rule": "vocabulaire_entre_deux",
+        "reasons": [
+          "Un peu plus de 1,5 % des commentaires décrivent une habitude, une recette ou un rachat (2 sur 133 commentaires lus jusqu'à juin 2025) : entre 1,5 % et 3 %, on ne conclut pas.",
+          "Signal fragile : il suffirait qu'un seul commentaire soit jugé autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 133,
+          "n_unusable": 0,
+          "first_date": "2024-09-19",
+          "last_date": "2025-05-24",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "lunchly_yt_comments_verdicts.csv",
+          "n_trend": 2,
+          "share_trend": 0.015,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 1,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Lunchly : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2024-10-18",
+            "reliability": 22,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Lunch ales all the way I still eat them for a quick lunch"
+          },
+          {
+            "title": "Commentaire YouTube sur Lunchly : une habitude ou une recette",
+            "source": "YouTube",
+            "date": "2024-09-19",
+            "reliability": 22,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "i been not looking around for this new brand, lunchables is apart of my childhood!1!"
+          },
+          {
+            "title": "Commentaire YouTube sur Lunchly : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-11-06",
+            "reliability": 22,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Lunchly is good I just tried it the nachos but lunchables is very good so stop lying about that and also the salsa tastes horrible"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "lunchly",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.56,
+        "rule": "tres_negatif",
+        "reasons": [
+          "49,6 % des commentaires sont négatifs (66 sur 133 commentaires lus jusqu'à juin 2025) : c'est au moins 35 %, signe de buzz (dégoût, déception, « pas à la hauteur »).",
+          "Il faudrait que 20 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 133,
+          "n_unusable": 0,
+          "first_date": "2024-09-19",
+          "last_date": "2025-05-24",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "lunchly_yt_comments_verdicts.csv",
+          "n_negative": 66,
+          "share_negative": 0.4962,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 20,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Lunchly",
+            "source": "YouTube",
+            "date": "2024-10-09",
+            "reliability": 56,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Bro the \"If you look at these side by side you can tell which one has better ingredients\" got me bruh 😭 The lunchly looked so plastic and fake and the lunchables actually looked good 😭"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Lunchly",
+            "source": "YouTube",
+            "date": "2024-11-06",
+            "reliability": 56,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Lunchly is good I just tried it the nachos but lunchables is very good so stop lying about that and also the salsa tastes horrible"
+          },
+          {
+            "title": "Commentaire YouTube négatif sur Lunchly",
+            "source": "YouTube",
+            "date": "2024-10-17",
+            "reliability": 56,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Lunchables and lunchly are bad but lunch makers are the goat"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  },
+  {
+    "trend": "chamoy_pickle",
+    "name": "Chamoy pickle",
+    "verdict": "buzz",
+    "score": -0.358,
+    "confidence": 0.55,
+    "coverage": 0.55,
+    "phase": "declin",
+    "why": [
+      {
+        "source": "google_trends",
+        "label": "Recherches Google (courbe)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "confidence": 1.0,
+        "reason": "les 3 derniers mois sont à 18% du sommet (2024-01)"
+      },
+      {
+        "source": "gdelt_curve",
+        "label": "Presse mondiale (nombre d'articles)",
+        "family": "attention",
+        "value": 0,
+        "weight": 0.2,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "Trop peu d'articles pour juger : au plus 4 articles dans un mois (il en faut 10 au moins une fois) et des articles 3 mois sur 12 seulement (il en faut 9)."
+      },
+      {
+        "source": "youtube_curve",
+        "label": "Commentaires YouTube (nombre)",
+        "family": "attention",
+        "value": -1,
+        "weight": 0.05,
+        "effective_weight": 0.04,
+        "confidence": 0.8,
+        "reason": "Un pic de commentaires sans hausse durable : 7 043 en juillet 2023, contre 139 par mois d'habitude (50 fois plus), et 160 par mois ces 6 derniers mois."
+      },
+      {
+        "source": "gdelt_content",
+        "label": "Presse mondiale (ce que disent les articles)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.25,
+        "effective_weight": 0.0,
+        "confidence": 0.0,
+        "reason": "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+      },
+      {
+        "source": "youtube_vocabulary",
+        "label": "Commentaires YouTube (vocabulaire)",
+        "family": "content",
+        "value": -1,
+        "weight": 0.12,
+        "effective_weight": 0.018,
+        "confidence": 0.15,
+        "reason": "0 % des commentaires décrivent une habitude, une recette ou un rachat (0 sur 64 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz."
+      },
+      {
+        "source": "youtube_negative",
+        "label": "Commentaires YouTube (ressenti négatif)",
+        "family": "content",
+        "value": 0,
+        "weight": 0.08,
+        "effective_weight": 0.0216,
+        "confidence": 0.27,
+        "reason": "25 % des commentaires sont négatifs (16 sur 64 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas."
+      }
+    ],
+    "what_would_change": [
+      "Sans Recherches Google (courbe), le verdict passerait à à confirmer."
+    ],
+    "evidence": [
+      {
+        "title": "Recherches Google « chamoy pickle » : les 3 derniers mois sont à 18 % du sommet de janvier 2024",
+        "source": "Google Trends",
+        "date": "2025-06-30",
+        "reliability": 100,
+        "status": "Retenu",
+        "url": "https://trends.google.com/trends/explore?date=today%205-y&q=chamoy%20pickle",
+        "excerpt": null
+      },
+      {
+        "title": "Chamoy pickle : 24 313 commentaires YouTube lus d'août 2021 à juin 2025, mois le plus fort juillet 2023 (7 043)",
+        "source": "YouTube",
+        "date": "2025-06-30",
+        "reliability": 80,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": null
+      },
+      {
+        "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2024-03-21",
+        "reliability": 15,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "By the way guys it just taste like a normal pickle I’ve tried it before with my family :/"
+      },
+      {
+        "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2022-05-20",
+        "reliability": 15,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Hey spice man. I love CHAMOY. Wonder if they have the in Northern California???? Want to try that."
+      },
+      {
+        "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+        "source": "YouTube",
+        "date": "2021-09-13",
+        "reliability": 15,
+        "status": "Retenu",
+        "url": null,
+        "excerpt": "Try a cool aid pickle"
+      },
+      {
+        "title": "Commentaire YouTube négatif sur Chamoy pickle",
+        "source": "YouTube",
+        "date": "2021-12-21",
+        "reliability": 27,
+        "status": "À confirmer",
+        "url": null,
+        "excerpt": "I’m am so triggered by the fact he drunk that pickle juice that is so disgusting and disturbing but it is still okay 😤😭"
+      }
+    ],
+    "curve": {
+      "months": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "measured": [
+        8.8,
+        7.0,
+        6.0,
+        6.2,
+        6.5,
+        8.4,
+        7.0,
+        6.8,
+        7.0,
+        6.5,
+        4.5,
+        5.0
+      ],
+      "forecast": [
+        5.0,
+        4.9,
+        4.9,
+        4.8,
+        4.9,
+        4.9
+      ],
+      "low": [
+        3.1,
+        2.1,
+        1.5,
+        1.2,
+        0.9,
+        0.6
+      ],
+      "high": [
+        7.8,
+        11.3,
+        16.6,
+        22.1,
+        28.0,
+        33.9
+      ]
+    },
+    "momentum": -1.0,
+    "growth_yoy": 0.36,
+    "signals": [
+      {
+        "trend": "chamoy_pickle",
+        "source": "google_trends",
+        "family": "attention",
+        "value": -1,
+        "confidence": 1.0,
+        "rule": "faible",
+        "reasons": [
+          "les 3 derniers mois sont à 18% du sommet (2024-01)",
+          "22 mois sur 44 au-dessus de 40% du sommet"
+        ],
+        "measures": {
+          "sommet": 29.7,
+          "sommet_mois": "2024-01",
+          "actuel": 0.181,
+          "evolution": 0.7,
+          "tenue": 0.332,
+          "garde": 0.181,
+          "saisonnier": false,
+          "regle": "faible",
+          "verdict_valentin": "buzz",
+          "mois": 44
+        },
+        "evidence": [
+          {
+            "title": "Recherches Google « chamoy pickle » : les 3 derniers mois sont à 18 % du sommet de janvier 2024",
+            "source": "Google Trends",
+            "date": "2025-06-30",
+            "reliability": 100,
+            "status": "Retenu",
+            "url": "https://trends.google.com/trends/explore?date=today%205-y&q=chamoy%20pickle",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 17,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "chamoy_pickle",
+        "source": "gdelt_curve",
+        "family": "attention",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "trop_peu",
+        "reasons": [
+          "Trop peu d'articles pour juger : au plus 4 articles dans un mois (il en faut 10 au moins une fois) et des articles 3 mois sur 12 seulement (il en faut 9)."
+        ],
+        "measures": {
+          "variant": "share",
+          "first_month": "2022-01",
+          "last_month": "2025-06",
+          "months": 42,
+          "total_articles": 12,
+          "monthly_articles": {
+            "2022-01": 0,
+            "2022-02": 0,
+            "2022-03": 0,
+            "2022-04": 0,
+            "2022-05": 0,
+            "2022-06": 0,
+            "2022-07": 0,
+            "2022-08": 0,
+            "2022-09": 1,
+            "2022-10": 0,
+            "2022-11": 0,
+            "2022-12": 0,
+            "2023-01": 0,
+            "2023-02": 0,
+            "2023-03": 0,
+            "2023-04": 0,
+            "2023-05": 0,
+            "2023-06": 1,
+            "2023-07": 0,
+            "2023-08": 0,
+            "2023-09": 1,
+            "2023-10": 0,
+            "2023-11": 1,
+            "2023-12": 0,
+            "2024-01": 0,
+            "2024-02": 1,
+            "2024-03": 0,
+            "2024-04": 4,
+            "2024-05": 0,
+            "2024-06": 0,
+            "2024-07": 0,
+            "2024-08": 0,
+            "2024-09": 1,
+            "2024-10": 0,
+            "2024-11": 0,
+            "2024-12": 0,
+            "2025-01": 0,
+            "2025-02": 0,
+            "2025-03": 1,
+            "2025-04": 1,
+            "2025-05": 0,
+            "2025-06": 0
+          },
+          "monthly_share_per_10m": {
+            "2022-01": 0.0,
+            "2022-02": 0.0,
+            "2022-03": 0.0,
+            "2022-04": 0.0,
+            "2022-05": 0.0,
+            "2022-06": 0.0,
+            "2022-07": 0.0,
+            "2022-08": 0.0,
+            "2022-09": 1.261,
+            "2022-10": 0.0,
+            "2022-11": 0.0,
+            "2022-12": 0.0,
+            "2023-01": 0.0,
+            "2023-02": 0.0,
+            "2023-03": 0.0,
+            "2023-04": 0.0,
+            "2023-05": 0.0,
+            "2023-06": 0.821,
+            "2023-07": 0.0,
+            "2023-08": 0.0,
+            "2023-09": 0.851,
+            "2023-10": 0.0,
+            "2023-11": 0.855,
+            "2023-12": 0.0,
+            "2024-01": 0.0,
+            "2024-02": 0.89,
+            "2024-03": 0.0,
+            "2024-04": 3.449,
+            "2024-05": 0.0,
+            "2024-06": 0.0,
+            "2024-07": 0.0,
+            "2024-08": 0.0,
+            "2024-09": 0.912,
+            "2024-10": 0.0,
+            "2024-11": 0.0,
+            "2024-12": 0.0,
+            "2025-01": 0.0,
+            "2025-02": 0.0,
+            "2025-03": 0.923,
+            "2025-04": 0.953,
+            "2025-05": 0.0,
+            "2025-06": 0.0
+          },
+          "peak_month": "2024-04",
+          "peak_articles": 4,
+          "peak_month_raw": "2024-04",
+          "peak_articles_raw": 4,
+          "rule_figures": {
+            "months": 42,
+            "now": 0.0,
+            "before": 0.0,
+            "typical": 0.0,
+            "peak": 3.4493,
+            "now_count": 0.0,
+            "peak_count": 4.0,
+            "active_share": 0.25,
+            "growth": 1.0,
+            "spike": 4.4493,
+            "peak_vs_now": 4.4493,
+            "first_year": 0.0,
+            "last_12": 0.0,
+            "last_12_count": 0.0,
+            "long_growth": 1.0,
+            "code": -1,
+            "rule": "trop_peu"
+          },
+          "raw_variant": {
+            "value": 0,
+            "rule": "trop_peu",
+            "rule_figures": {
+              "months": 42,
+              "now": 0.0,
+              "before": 0.0,
+              "typical": 0.0,
+              "peak": 4.0,
+              "now_count": 0.0,
+              "peak_count": 4.0,
+              "active_share": 0.25,
+              "growth": 1.0,
+              "spike": 5.0,
+              "peak_vs_now": 5.0,
+              "first_year": 0.0,
+              "last_12": 0.0,
+              "last_12_count": 0.0,
+              "long_growth": 1.0,
+              "code": -1,
+              "rule": "trop_peu"
+            }
+          },
+          "growth": 1.0,
+          "spike": 4.449,
+          "long_growth": 1.0
+        },
+        "evidence": [
+          {
+            "title": "Chamoy pickle : 3 articles de presse sur les 12 derniers mois, plus forte part de la presse en avril 2024 (4 articles)",
+            "source": "GDELT",
+            "date": "2025-06-30",
+            "reliability": 0,
+            "status": "À confirmer",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22chamoy%20pickle%22&mode=timelinevolraw&timespan=5y&format=html",
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 14,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "chamoy_pickle",
+        "source": "youtube_curve",
+        "family": "attention",
+        "value": -1,
+        "confidence": 0.8,
+        "rule": "retombee",
+        "reasons": [
+          "Un pic de commentaires sans hausse durable : 7 043 en juillet 2023, contre 139 par mois d'habitude (50 fois plus), et 160 par mois ces 6 derniers mois.",
+          "Prudence : ces commentaires viennent de 3 à 5 vidéos choisies à la main, une seule vidéo virale peut faire un pic."
+        ],
+        "measures": {
+          "first_month": "2021-08",
+          "last_month": "2025-06",
+          "months": 47,
+          "months_with_comments": 47,
+          "total_comments": 24313,
+          "monthly_comments": {
+            "2021-08": 249,
+            "2021-09": 501,
+            "2021-10": 231,
+            "2021-11": 90,
+            "2021-12": 213,
+            "2022-01": 126,
+            "2022-02": 24,
+            "2022-03": 17,
+            "2022-04": 139,
+            "2022-05": 139,
+            "2022-06": 133,
+            "2022-07": 128,
+            "2022-08": 132,
+            "2022-09": 123,
+            "2022-10": 118,
+            "2022-11": 101,
+            "2022-12": 40,
+            "2023-01": 8,
+            "2023-02": 9,
+            "2023-03": 2518,
+            "2023-04": 4260,
+            "2023-05": 321,
+            "2023-06": 76,
+            "2023-07": 7043,
+            "2023-08": 2516,
+            "2023-09": 1268,
+            "2023-10": 602,
+            "2023-11": 289,
+            "2023-12": 254,
+            "2024-01": 184,
+            "2024-02": 114,
+            "2024-03": 170,
+            "2024-04": 134,
+            "2024-05": 107,
+            "2024-06": 84,
+            "2024-07": 184,
+            "2024-08": 274,
+            "2024-09": 125,
+            "2024-10": 59,
+            "2024-11": 88,
+            "2024-12": 138,
+            "2025-01": 145,
+            "2025-02": 148,
+            "2025-03": 163,
+            "2025-04": 179,
+            "2025-05": 193,
+            "2025-06": 156
+          },
+          "peak_month": "2023-07",
+          "peak_comments": 7043,
+          "rule_figures": {
+            "months": 47,
+            "now": 159.5,
+            "before": 129.5,
+            "typical": 139.0,
+            "peak": 7043.0,
+            "growth": 1.2299,
+            "spike": 50.3143,
+            "code": 0,
+            "rule": "retombee"
+          },
+          "growth": 1.23,
+          "spike": 50.314
+        },
+        "evidence": [
+          {
+            "title": "Chamoy pickle : 24 313 commentaires YouTube lus d'août 2021 à juin 2025, mois le plus fort juillet 2023 (7 043)",
+            "source": "YouTube",
+            "date": "2025-06-30",
+            "reliability": 80,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": null
+          }
+        ],
+        "months_since_peak": 23,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "chamoy_pickle",
+        "source": "gdelt_content",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.0,
+        "rule": "non_rejouable",
+        "reasons": [
+          "les articles ne sont lisibles que sur les 3 derniers mois : pas de rejeu"
+        ],
+        "measures": {},
+        "evidence": [],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "chamoy_pickle",
+        "source": "youtube_vocabulary",
+        "family": "content",
+        "value": -1,
+        "confidence": 0.15,
+        "rule": "vocabulaire_buzz",
+        "reasons": [
+          "0 % des commentaires décrivent une habitude, une recette ou un rachat (0 sur 64 commentaires lus jusqu'à juin 2025) : c'est au plus 1,5 %, presque tous découvrent le produit, se demandent ce qu'il vaut ou réagissent en passant, signe de buzz.",
+          "Signal fragile : il suffirait qu'un seul commentaire soit jugé autrement pour que la valeur change.",
+          "Chaque commentaire a été jugé par l'IA locale qwen3:8b selon la méthode de Jae-heun : une simple réaction (« j'adore », « ça a l'air bon ») compte comme buzz, d'où des parts basses pour tous les produits."
+        ],
+        "measures": {
+          "n": 64,
+          "n_unusable": 0,
+          "first_date": "2021-08-31",
+          "last_date": "2025-03-31",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "chamoy_pickle_yt_comments_verdicts.csv",
+          "n_trend": 0,
+          "share_trend": 0.0,
+          "threshold_durable": 0.03,
+          "threshold_buzz": 0.015,
+          "margin_comments": 1,
+          "confidence_cap": 0.7
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+            "source": "YouTube",
+            "date": "2024-03-21",
+            "reliability": 15,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "By the way guys it just taste like a normal pickle I’ve tried it before with my family :/"
+          },
+          {
+            "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+            "source": "YouTube",
+            "date": "2022-05-20",
+            "reliability": 15,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Hey spice man. I love CHAMOY. Wonder if they have the in Northern California???? Want to try that."
+          },
+          {
+            "title": "Commentaire YouTube sur Chamoy pickle : une réaction de passage",
+            "source": "YouTube",
+            "date": "2021-09-13",
+            "reliability": 15,
+            "status": "Retenu",
+            "url": null,
+            "excerpt": "Try a cool aid pickle"
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      },
+      {
+        "trend": "chamoy_pickle",
+        "source": "youtube_negative",
+        "family": "content",
+        "value": 0,
+        "confidence": 0.27,
+        "rule": "negatif_moyen",
+        "reasons": [
+          "25 % des commentaires sont négatifs (16 sur 64 commentaires lus jusqu'à juin 2025) : entre 15 % et 35 %, on ne conclut pas.",
+          "Il faudrait que 7 commentaires soient jugés autrement pour que la valeur change.",
+          "Dans la méthode de Jae-heun, le ressenti ne décide pas si un commentaire montre une habitude ou un buzz : ce signal est donc séparé du vocabulaire et ne pèse que 0,08 dans le verdict."
+        ],
+        "measures": {
+          "n": 64,
+          "n_unusable": 0,
+          "first_date": "2021-08-31",
+          "last_date": "2025-03-31",
+          "visible_until": "2025-06",
+          "min_comments": 30,
+          "file": "chamoy_pickle_yt_comments_verdicts.csv",
+          "n_negative": 16,
+          "share_negative": 0.25,
+          "threshold_buzz": 0.35,
+          "threshold_durable": 0.15,
+          "margin_comments": 7,
+          "confidence_cap": 0.6
+        },
+        "evidence": [
+          {
+            "title": "Commentaire YouTube négatif sur Chamoy pickle",
+            "source": "YouTube",
+            "date": "2021-12-21",
+            "reliability": 27,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "I’m am so triggered by the fact he drunk that pickle juice that is so disgusting and disturbing but it is still okay 😤😭"
+          },
+          {
+            "title": "Commentaire YouTube positif sur Chamoy pickle",
+            "source": "YouTube",
+            "date": "2022-05-20",
+            "reliability": 27,
+            "status": "À confirmer",
+            "url": null,
+            "excerpt": "Hey spice man. I love CHAMOY. Wonder if they have the in Northern California???? Want to try that."
+          }
+        ],
+        "months_since_peak": null,
+        "cutoff": "2025-06"
+      }
+    ],
+    "cutoff": "2025-06"
+  }
+]

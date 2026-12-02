@@ -1,0 +1,75 @@
+{
+  "trend": "hojicha",
+  "ideas": [
+    {
+      "trend": "hojicha",
+      "name": "Lait à la hojicha",
+      "lab": "labo-laitiers",
+      "sub_category": "Boissons lactées",
+      "flavors": [
+        {
+          "name": "Hojicha torréfié",
+          "code": null,
+          "in_catalogue": false,
+          "color": "#D6E4F0"
+        },
+        {
+          "name": "Vanille de Madagascar",
+          "code": "AR-SUC-1004",
+          "in_catalogue": true,
+          "color": "#F1E5C6"
+        }
+      ],
+      "ingredients": [
+        "Lait entier",
+        "Poudre de hojicha",
+        "Beurre",
+        "Vanille de Madagascar"
+      ],
+      "differentiation": "Les laits à la vanille restent classiques : ce lait apporte une touche de torréfaction et de douceur unique.",
+      "actions": [
+        "Vérifier la disponibilité des fournisseurs de poudre de hojicha",
+        "Briefer les clients laitiers sur la poudre de hojicha",
+        "Tester la stabilité de la couleur et du goût en conservation"
+      ],
+      "lead_time": "6 à 12 mois",
+      "written_by_ai": true,
+      "fallback": false
+    },
+    {
+      "trend": "hojicha",
+      "name": "Tisane de hojicha aux noisettes",
+      "lab": "labo-boissons",
+      "sub_category": "Thés et infusions de plantes",
+      "flavors": [
+        {
+          "name": "Hojicha torréfié",
+          "code": null,
+          "in_catalogue": false,
+          "color": "#D6E4F0"
+        },
+        {
+          "name": "Noisette torréfiée",
+          "code": "AR-COQ-1118",
+          "in_catalogue": true,
+          "color": "#E1C9AE"
+        }
+      ],
+      "ingredients": [
+        "Feuilles de thé hojicha",
+        "Noisettes torréfiées",
+        "Lait concentré sucré",
+        "Sirop d'érable"
+      ],
+      "differentiation": "Les thés secs restent classiques : cette tisane apporte une touche de douceur et de chaleur.",
+      "actions": [
+        "Vérifier la disponibilité des feuilles de thé hojicha",
+        "Présenter le brief à des marques de thés artisanaux",
+        "Tester la stabilité de la couleur et du goût en infusion"
+      ],
+      "lead_time": "6 à 12 mois",
+      "written_by_ai": true,
+      "fallback": false
+    }
+  ]
+}

@@ -1,0 +1,1247 @@
+[
+  {
+    "id": "tisane-hojicha-noisettes",
+    "nom": "Tisane de hojicha aux noisettes",
+    "labo": "labo-boissons",
+    "sousCategorie": "Thés et infusions de plantes",
+    "emplacement": "devant",
+    "tendances": [
+      "hojicha"
+    ],
+    "aromes": [
+      {
+        "code": "AR-NOUV-5592",
+        "nom": "Hojicha torréfié",
+        "couleur": "#D6E4F0",
+        "catalogue": false
+      },
+      {
+        "code": "AR-COQ-1118",
+        "nom": "Noisette torréfiée",
+        "couleur": "#E1C9AE",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Feuilles de thé hojicha",
+      "Noisettes torréfiées",
+      "Lait concentré sucré",
+      "Sirop d'érable"
+    ],
+    "differenciation": "Les thés secs restent classiques : cette tisane apporte une touche de douceur et de chaleur.",
+    "concurrence": [],
+    "criteres": [
+      82,
+      86,
+      98,
+      55
+    ],
+    "elan": 0.44,
+    "delai": "6 à 12 mois",
+    "preuves": [
+      {
+        "titre": "JENKI launches autumn menu with three new matcha and hojicha drinks across its London bars",
+        "source": "GDELT",
+        "date": "2026-10-19",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://www.theupcoming.co.uk/2026/10/19/jenki-launches-autumn-menu-with-three-new-matcha-and-hojicha-drinks-across-its-london-bars/",
+        "extrait": "Hojicha in particular has become more common on menus in recent years, appearing alongside matcha as an alternative for drinkers who want a roasted, lower-intensity tea flavour."
+      },
+      {
+        "titre": "Recherches Google « hojicha » : la dernière année est 5,4 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=hojicha"
+      },
+      {
+        "titre": "Hojicha : 93 articles de presse sur les 12 derniers mois, plus forte part de la presse en mai 2026 (19 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=hojicha&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2022-04-23",
+        "fiabilite": 62,
+        "statut": "Retenu",
+        "extrait": "my fav way having hojicha is put some evaporated milk in it."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Hojicha",
+        "source": "YouTube",
+        "date": "2022-04-21",
+        "fiabilite": 53,
+        "statut": "Retenu",
+        "extrait": "Love hojicha! That roasted rice flavor is perfect and nutty. Matcha tends to taste like fish oil to me so I stay away from it."
+      },
+      {
+        "titre": "Hojicha : 682 commentaires YouTube lus d'avril 2022 à novembre 2026, mois le plus fort novembre 2026 (342)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 55,
+        "statut": "À confirmer"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des feuilles de thé hojicha",
+      "Présenter le brief à des marques de thés artisanaux",
+      "Tester la stabilité de la couleur et du goût en infusion"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        69.5,
+        72.0,
+        67.2,
+        82.8,
+        85.5,
+        88.4,
+        79.5,
+        80.8,
+        87.2,
+        92.5,
+        90.2,
+        93.0
+      ],
+      "prevu": [
+        95.9,
+        98.6,
+        101.9,
+        104.9,
+        107.9,
+        111.5
+      ],
+      "bas": [
+        84.5,
+        83.5,
+        83.1,
+        84.1,
+        85.0,
+        85.5
+      ],
+      "haut": [
+        110.4,
+        119.3,
+        127.9,
+        136.1,
+        144.2,
+        151.7
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 36 % sur un an, avec un élan de +0,44, et la tendance est en phase de croissance (bonus de 10) : 82 sur 100.",
+      "5 sources sur les 6 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 86 sur 100.",
+      "La confiance du verdict est de 98 % (accord entre les sources multiplié par la part des sources qui ont des données, 100 %) : 98 sur 100.",
+      "1 arôme sur 2 déjà au catalogue, dont 0 déjà utilisé par le labo Boissons ; 1 arôme à développer : 55 sur 100."
+    ]
+  },
+  {
+    "id": "the-vert-peche-yuzu",
+    "nom": "Thé vert à la pêche et yuzu",
+    "labo": "labo-boissons",
+    "sousCategorie": "Thés et infusions de plantes",
+    "emplacement": "fond-gauche",
+    "tendances": [
+      "yuzu"
+    ],
+    "aromes": [
+      {
+        "code": "AR-AGR-0087",
+        "nom": "Zeste de yuzu",
+        "couleur": "#F3E3A0",
+        "catalogue": true
+      },
+      {
+        "code": "AR-AGR-0152",
+        "nom": "Citron de Sicile",
+        "couleur": "#F6EBAF",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Feuille de thé vert",
+      "Purée de pêche",
+      "Zeste de yuzu",
+      "Citron de Sicile"
+    ],
+    "differenciation": "Les thés verts restent classiques : ce thé apporte une touche de fraîcheur et de douceur inédite.",
+    "concurrence": [],
+    "criteres": [
+      25,
+      100,
+      50,
+      100
+    ],
+    "elan": -0.22,
+    "delai": "3 à 6 mois",
+    "preuves": [
+      {
+        "titre": "Recherches Google « yuzu » : les 3 derniers mois sont à 53 % du sommet de juin 2023",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=yuzu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-10-17",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Once you go Yuzu you never go back!"
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des purées de pêche chez les fournisseurs",
+      "Proposer le brief au labo Boissons pour un client de thé",
+      "Tester la stabilité du goût et de la couleur en infusion"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        33.5,
+        31.5,
+        30.5,
+        32.2,
+        35.5,
+        34.2,
+        32.2,
+        31.0,
+        30.4,
+        27.5,
+        25.2,
+        26.0
+      ],
+      "prevu": [
+        26.0,
+        26.0,
+        26.2,
+        26.2,
+        26.3,
+        26.1
+      ],
+      "bas": [
+        21.5,
+        19.2,
+        17.3,
+        16.0,
+        14.8,
+        14.1
+      ],
+      "haut": [
+        32.7,
+        37.6,
+        41.6,
+        43.9,
+        45.9,
+        48.6
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en baisse de 14 % sur un an, avec un élan de -0,22, et la tendance est en phase de déclin (malus de 15) : 25 sur 100.",
+      "3 sources sur les 3 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 100 sur 100.",
+      "La confiance du verdict est de 50 % (accord entre les sources multiplié par la part des sources qui ont des données, 50 %) : 50 sur 100.",
+      "2 arômes sur 2 déjà au catalogue, dont 2 déjà utilisés par le labo Boissons : 100 sur 100."
+    ]
+  },
+  {
+    "id": "yaourt-nature-matcha",
+    "nom": "Yaourt nature au matcha",
+    "labo": "labo-laitiers",
+    "sousCategorie": "Yaourts",
+    "emplacement": "devant",
+    "tendances": [
+      "matcha"
+    ],
+    "aromes": [
+      {
+        "code": "AR-THE-0802",
+        "nom": "Thé vert matcha",
+        "couleur": "#D5E0B8",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Yaourt nature",
+      "Poudre de matcha",
+      "Lait concentré sucré",
+      "Beurre noisette"
+    ],
+    "differenciation": "Les yaourts nature restent classiques : ce produit apporte une touche de vert et de douceur inédite.",
+    "concurrence": [],
+    "criteres": [
+      59,
+      86,
+      100,
+      100
+    ],
+    "elan": 0.19,
+    "delai": "3 à 6 mois",
+    "preuves": [
+      {
+        "titre": "Matcha : 4 985 articles de presse sur les 12 derniers mois, plus forte part de la presse en février 2023 (838 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=matcha&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Seized matcha leaves tea lovers hoping for auction",
+        "source": "GDELT",
+        "date": "2026-10-21",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://www.bangkokpost.com/thailand/general/3341078/seized-matcha-leaves-tea-lovers-hoping-for-auction",
+        "extrait": "The current global matcha shortage reflects a severe supply-and-demand mismatch driven by a wellness boom amplified by social media, extreme weather harming harvests, and an ageing Japanese farming workforce, market analysts say."
+      },
+      {
+        "titre": "Recherches Google « matcha » : la dernière année est 3,8 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=matcha"
+      },
+      {
+        "titre": "Matcha : 39 657 commentaires YouTube lus d'avril 2024 à novembre 2026, mois le plus fort juillet 2026 (5 925)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Matcha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2024-05-08",
+        "fiabilite": 14,
+        "statut": "Retenu",
+        "extrait": "Soon everything will be made of Matcha"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Matcha",
+        "source": "YouTube",
+        "date": "2026-05-25",
+        "fiabilite": 18,
+        "statut": "À confirmer",
+        "extrait": "Macho's disgusting it's literally dirt blended up with grass"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des yaourts nature en format pot",
+      "Proposer le brief au labo Produits laitiers et fromages pour un client laitier",
+      "Tester la stabilité de la couleur verte en conservation"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        66.0,
+        70.5,
+        86.5,
+        79.6,
+        92.2,
+        91.0,
+        85.2,
+        87.2,
+        93.0,
+        89.5,
+        68.0,
+        64.8
+      ],
+      "prevu": [
+        65.1,
+        71.9,
+        78.6,
+        86.0,
+        88.7,
+        88.4
+      ],
+      "bas": [
+        56.4,
+        59.0,
+        61.6,
+        64.8,
+        65.1,
+        63.2
+      ],
+      "haut": [
+        74.1,
+        86.9,
+        99.3,
+        112.6,
+        121.2,
+        125.1
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 14 % sur un an, avec un élan de +0,19, et la tendance est en phase de maturité (sans bonus) : 59 sur 100.",
+      "5 sources sur les 6 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 86 sur 100.",
+      "La confiance du verdict est de 100 % (accord entre les sources multiplié par la part des sources qui ont des données, 100 %) : 100 sur 100.",
+      "1 arôme sur 1 déjà au catalogue, dont 1 déjà utilisé par le labo Produits laitiers et fromages : 100 sur 100."
+    ]
+  },
+  {
+    "id": "lait-hojicha",
+    "nom": "Lait à la hojicha",
+    "labo": "labo-laitiers",
+    "sousCategorie": "Boissons lactées",
+    "emplacement": "fond-gauche",
+    "tendances": [
+      "hojicha"
+    ],
+    "aromes": [
+      {
+        "code": "AR-NOUV-5592",
+        "nom": "Hojicha torréfié",
+        "couleur": "#D6E4F0",
+        "catalogue": false
+      },
+      {
+        "code": "AR-SUC-1004",
+        "nom": "Vanille de Madagascar",
+        "couleur": "#F1E5C6",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Lait entier",
+      "Poudre de hojicha",
+      "Beurre",
+      "Vanille de Madagascar"
+    ],
+    "differenciation": "Les laits à la vanille restent classiques : ce lait apporte une touche de torréfaction et de douceur unique.",
+    "concurrence": [],
+    "criteres": [
+      82,
+      86,
+      98,
+      65
+    ],
+    "elan": 0.44,
+    "delai": "6 à 12 mois",
+    "preuves": [
+      {
+        "titre": "JENKI launches autumn menu with three new matcha and hojicha drinks across its London bars",
+        "source": "GDELT",
+        "date": "2026-10-19",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://www.theupcoming.co.uk/2026/10/19/jenki-launches-autumn-menu-with-three-new-matcha-and-hojicha-drinks-across-its-london-bars/",
+        "extrait": "Hojicha in particular has become more common on menus in recent years, appearing alongside matcha as an alternative for drinkers who want a roasted, lower-intensity tea flavour."
+      },
+      {
+        "titre": "Recherches Google « hojicha » : la dernière année est 5,4 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=hojicha"
+      },
+      {
+        "titre": "Hojicha : 93 articles de presse sur les 12 derniers mois, plus forte part de la presse en mai 2026 (19 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=hojicha&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hojicha : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2022-04-23",
+        "fiabilite": 62,
+        "statut": "Retenu",
+        "extrait": "my fav way having hojicha is put some evaporated milk in it."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Hojicha",
+        "source": "YouTube",
+        "date": "2022-04-21",
+        "fiabilite": 53,
+        "statut": "Retenu",
+        "extrait": "Love hojicha! That roasted rice flavor is perfect and nutty. Matcha tends to taste like fish oil to me so I stay away from it."
+      },
+      {
+        "titre": "Hojicha : 682 commentaires YouTube lus d'avril 2022 à novembre 2026, mois le plus fort novembre 2026 (342)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 55,
+        "statut": "À confirmer"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des fournisseurs de poudre de hojicha",
+      "Briefer les clients laitiers sur la poudre de hojicha",
+      "Tester la stabilité de la couleur et du goût en conservation"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        69.5,
+        72.0,
+        67.2,
+        82.8,
+        85.5,
+        88.4,
+        79.5,
+        80.8,
+        87.2,
+        92.5,
+        90.2,
+        93.0
+      ],
+      "prevu": [
+        95.9,
+        98.6,
+        101.9,
+        104.9,
+        107.9,
+        111.5
+      ],
+      "bas": [
+        84.5,
+        83.5,
+        83.1,
+        84.1,
+        85.0,
+        85.5
+      ],
+      "haut": [
+        110.4,
+        119.3,
+        127.9,
+        136.1,
+        144.2,
+        151.7
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 36 % sur un an, avec un élan de +0,44, et la tendance est en phase de croissance (bonus de 10) : 82 sur 100.",
+      "5 sources sur les 6 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 86 sur 100.",
+      "La confiance du verdict est de 98 % (accord entre les sources multiplié par la part des sources qui ont des données, 100 %) : 98 sur 100.",
+      "1 arôme sur 2 déjà au catalogue, dont 1 déjà utilisé par le labo Produits laitiers et fromages ; 1 arôme à développer : 65 sur 100."
+    ]
+  },
+  {
+    "id": "yaourt-petales-yuzu",
+    "nom": "Yaourt aux pétales de yuzu",
+    "labo": "labo-laitiers",
+    "sousCategorie": "Yaourts",
+    "emplacement": "fond-droite",
+    "tendances": [
+      "yuzu"
+    ],
+    "aromes": [
+      {
+        "code": "AR-AGR-0087",
+        "nom": "Zeste de yuzu",
+        "couleur": "#F3E3A0",
+        "catalogue": true
+      },
+      {
+        "code": "AR-FLE-0423",
+        "nom": "Rose de Damas",
+        "couleur": "#F1C6D3",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Lait entier",
+      "Pétales de yuzu",
+      "Crème fraîche",
+      "Sirop de rose"
+    ],
+    "differenciation": "Les yaourts classiques restent doux et crémeux : ce yaourt apporte une touche florale et citronnée.",
+    "concurrence": [],
+    "criteres": [
+      25,
+      100,
+      50,
+      90
+    ],
+    "elan": -0.22,
+    "delai": "3 à 6 mois",
+    "preuves": [
+      {
+        "titre": "Recherches Google « yuzu » : les 3 derniers mois sont à 53 % du sommet de juin 2023",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=yuzu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube sur Yuzu : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2020-10-17",
+        "fiabilite": 48,
+        "statut": "Retenu",
+        "extrait": "Once you go Yuzu you never go back!"
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2021-01-11",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "Yuzu is not for eating as fruits. Japanese dish need the aroma of yuzu peel. But yuzu juice is also good taste. And mixed yuzu juice and honey make you happy."
+      },
+      {
+        "titre": "Commentaire YouTube positif sur Yuzu",
+        "source": "YouTube",
+        "date": "2020-03-01",
+        "fiabilite": 33,
+        "statut": "Retenu",
+        "extrait": "I want to grow one, I agree it’s the best tasting kind of sour citrus. The thought of making homemade sorbet/gelato with this juice and some rind...sigh"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des pétales de yuzu en fournisseur",
+      "Présenter le brief à des marques de yaourts premium",
+      "Tester la stabilité de la couleur et du goût en conservation"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        33.5,
+        31.5,
+        30.5,
+        32.2,
+        35.5,
+        34.2,
+        32.2,
+        31.0,
+        30.4,
+        27.5,
+        25.2,
+        26.0
+      ],
+      "prevu": [
+        26.0,
+        26.0,
+        26.2,
+        26.2,
+        26.3,
+        26.1
+      ],
+      "bas": [
+        21.5,
+        19.2,
+        17.3,
+        16.0,
+        14.8,
+        14.1
+      ],
+      "haut": [
+        32.7,
+        37.6,
+        41.6,
+        43.9,
+        45.9,
+        48.6
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en baisse de 14 % sur un an, avec un élan de -0,22, et la tendance est en phase de déclin (malus de 15) : 25 sur 100.",
+      "3 sources sur les 3 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 100 sur 100.",
+      "La confiance du verdict est de 50 % (accord entre les sources multiplié par la part des sources qui ont des données, 50 %) : 50 sur 100.",
+      "2 arômes sur 2 déjà au catalogue, dont 1 déjà utilisé par le labo Produits laitiers et fromages : 90 sur 100."
+    ]
+  },
+  {
+    "id": "burger-smash-boeuf-grille",
+    "nom": "Burger Smash au bœuf grillé",
+    "labo": "labo-sale",
+    "sousCategorie": "Plats préparés",
+    "emplacement": "devant",
+    "tendances": [
+      "smash-burger"
+    ],
+    "aromes": [
+      {
+        "code": "AR-VIA-1348",
+        "nom": "Bœuf grillé",
+        "couleur": "#D6B5A8",
+        "catalogue": true
+      },
+      {
+        "code": "AR-UMA-1222",
+        "nom": "Oignon caramélisé",
+        "couleur": "#ECD3B0",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Viande de bœuf hachée",
+      "Oignon caramélisé",
+      "Beurre salé",
+      "Pain de campagne"
+    ],
+    "differenciation": "Les burgers restent classiques : ce produit apporte une texture croustillante et une saveur de bœuf grillé intense.",
+    "concurrence": [],
+    "criteres": [
+      60,
+      83,
+      75,
+      100
+    ],
+    "elan": 0.21,
+    "delai": "3 à 6 mois",
+    "preuves": [
+      {
+        "titre": "Smash burger : 396 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2025 (102 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22smash%20burger%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Recherches Google « smash burger » : la dernière année est 4,6 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=smash%20burger"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2025-05-09",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "The real Smashburger started over 50 years ago in eastern Kentucky at dairy cheer"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-12-21",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "Mmmm omelette smash burger, my personal favorite."
+      },
+      {
+        "titre": "Smash burger : 37 769 commentaires YouTube lus de janvier 2013 à novembre 2026, mois le plus fort juin 2026 (11 088)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Smash burger",
+        "source": "YouTube",
+        "date": "2021-01-30",
+        "fiabilite": 38,
+        "statut": "À confirmer",
+        "extrait": "I tried their burger once, 4 years ago...NEVER AGAIN, HAVE I ATTEMPTED TO EAT ANOTHER ONE...NOT EVEN FREE!!! IT WAS THAT BAD!!"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité du pain de campagne chez les fournisseurs",
+      "Présenter le brief au laboratoire de bœuf grillé",
+      "Tester la tenue de la texture croustillante en cuisson"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        66.0,
+        72.0,
+        68.2,
+        73.6,
+        74.5,
+        84.0,
+        80.5,
+        76.2,
+        72.0,
+        70.0,
+        67.8,
+        70.0
+      ],
+      "prevu": [
+        70.9,
+        78.3,
+        80.8,
+        84.7,
+        89.6,
+        93.9
+      ],
+      "bas": [
+        64.9,
+        69.6,
+        70.1,
+        71.9,
+        74.6,
+        76.0
+      ],
+      "haut": [
+        78.6,
+        89.0,
+        94.2,
+        101.2,
+        109.6,
+        116.5
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 16 % sur un an, avec un élan de +0,21, et la tendance est en phase de maturité (sans bonus) : 60 sur 100.",
+      "4 sources sur les 5 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 83 sur 100.",
+      "La confiance du verdict est de 75 % (accord entre les sources multiplié par la part des sources qui ont des données, 75 %) : 75 sur 100.",
+      "2 arômes sur 2 déjà au catalogue, dont 2 déjà utilisés par le labo Salé et culinaire : 100 sur 100."
+    ]
+  },
+  {
+    "id": "snack-boeuf-smash-bio",
+    "nom": "Snack bœuf smash bio",
+    "labo": "labo-snacks",
+    "sousCategorie": "Snacks « meilleurs pour la santé »",
+    "emplacement": "devant",
+    "tendances": [
+      "smash-burger"
+    ],
+    "aromes": [
+      {
+        "code": "AR-VIA-1348",
+        "nom": "Bœuf grillé",
+        "couleur": "#D6B5A8",
+        "catalogue": true
+      },
+      {
+        "code": "AR-EPI-0687",
+        "nom": "Paprika fumé",
+        "couleur": "#E8B9A8",
+        "catalogue": true
+      },
+      {
+        "code": "AR-COQ-1131",
+        "nom": "Cacahuète grillée",
+        "couleur": "#E5CBA6",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Purée de bœuf",
+      "Cacahuète grillée",
+      "Paprika fumé",
+      "Huile de tournesol"
+    ],
+    "differenciation": "Les snacks végétariens restent neutres : ce snack apporte une texture et un goût de bœuf.",
+    "concurrence": [],
+    "criteres": [
+      60,
+      83,
+      75,
+      100
+    ],
+    "elan": 0.21,
+    "delai": "3 à 6 mois",
+    "preuves": [
+      {
+        "titre": "Smash burger : 396 articles de presse sur les 12 derniers mois, plus forte part de la presse en août 2025 (102 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22smash%20burger%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Recherches Google « smash burger » : la dernière année est 4,6 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=smash%20burger"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2025-05-09",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "The real Smashburger started over 50 years ago in eastern Kentucky at dairy cheer"
+      },
+      {
+        "titre": "Commentaire YouTube sur Smash burger : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2023-12-21",
+        "fiabilite": 55,
+        "statut": "Retenu",
+        "extrait": "Mmmm omelette smash burger, my personal favorite."
+      },
+      {
+        "titre": "Smash burger : 37 769 commentaires YouTube lus de janvier 2013 à novembre 2026, mois le plus fort juin 2026 (11 088)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Smash burger",
+        "source": "YouTube",
+        "date": "2021-01-30",
+        "fiabilite": 38,
+        "statut": "À confirmer",
+        "extrait": "I tried their burger once, 4 years ago...NEVER AGAIN, HAVE I ATTEMPTED TO EAT ANOTHER ONE...NOT EVEN FREE!!! IT WAS THAT BAD!!"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité de la purée de bœuf bio",
+      "Briefer les marques de snacks santé",
+      "Tester la stabilité du bœuf en purée"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        66.0,
+        72.0,
+        68.2,
+        73.6,
+        74.5,
+        84.0,
+        80.5,
+        76.2,
+        72.0,
+        70.0,
+        67.8,
+        70.0
+      ],
+      "prevu": [
+        70.9,
+        78.3,
+        80.8,
+        84.7,
+        89.6,
+        93.9
+      ],
+      "bas": [
+        64.9,
+        69.6,
+        70.1,
+        71.9,
+        74.6,
+        76.0
+      ],
+      "haut": [
+        78.6,
+        89.0,
+        94.2,
+        101.2,
+        109.6,
+        116.5
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 16 % sur un an, avec un élan de +0,21, et la tendance est en phase de maturité (sans bonus) : 60 sur 100.",
+      "4 sources sur les 5 qui ont des données vont dans le sens d'une tendance durable, dans les deux familles (courbes et contenus) : 83 sur 100.",
+      "La confiance du verdict est de 75 % (accord entre les sources multiplié par la part des sources qui ont des données, 75 %) : 75 sur 100.",
+      "3 arômes sur 3 déjà au catalogue, dont 3 déjà utilisés par le labo Snacks : 100 sur 100."
+    ]
+  },
+  {
+    "id": "snack-patate-douce-miel-pimente",
+    "nom": "Snack de patate douce au miel pimenté",
+    "labo": "labo-snacks",
+    "sousCategorie": "Snacks « meilleurs pour la santé »",
+    "emplacement": "fond-gauche",
+    "tendances": [
+      "hot-honey"
+    ],
+    "aromes": [
+      {
+        "code": "AR-SUC-1023",
+        "nom": "Miel de fleurs",
+        "couleur": "#F3DCA2",
+        "catalogue": true
+      },
+      {
+        "code": "AR-EPI-0603",
+        "nom": "Piment de Cayenne",
+        "couleur": "#EDB3AA",
+        "catalogue": true
+      }
+    ],
+    "ingredients": [
+      "Patate douce rôtie",
+      "Miel de fleurs",
+      "Piment de Cayenne",
+      "Huile de tournesol"
+    ],
+    "differenciation": "Les snacks salés restent classiques : ce snack allie douceur et chaleur pour un goût plus raffiné.",
+    "concurrence": [],
+    "criteres": [
+      84,
+      51,
+      45,
+      100
+    ],
+    "elan": 0.47,
+    "delai": "6 à 12 mois",
+    "preuves": [
+      {
+        "titre": "Recherches Google « hot honey » : la dernière année est 3,4 fois plus haute que la première",
+        "source": "Google Trends",
+        "date": "2026-11-30",
+        "fiabilite": 100,
+        "statut": "Retenu",
+        "lien": "https://trends.google.com/trends/explore?date=today%205-y&q=hot%20honey"
+      },
+      {
+        "titre": "Hot honey : 409 articles de presse sur les 12 derniers mois, plus forte part de la presse en mars 2026 (108 articles)",
+        "source": "GDELT",
+        "date": "2026-11-30",
+        "fiabilite": 90,
+        "statut": "Retenu",
+        "lien": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22hot%20honey%22&mode=timelinevolraw&timespan=5y&format=html"
+      },
+      {
+        "titre": "Hot honey : 30 098 commentaires YouTube lus de juin 2025 à novembre 2026, mois le plus fort août 2026 (6 461)",
+        "source": "YouTube",
+        "date": "2026-11-30",
+        "fiabilite": 80,
+        "statut": "Retenu"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hot honey : une habitude ou une recette",
+        "source": "YouTube",
+        "date": "2026-08-12",
+        "fiabilite": 19,
+        "statut": "À confirmer",
+        "extrait": "And bro just makes this on a daily basis"
+      },
+      {
+        "titre": "Commentaire YouTube sur Hot honey : une réaction de passage",
+        "source": "YouTube",
+        "date": "2026-11-27",
+        "fiabilite": 19,
+        "statut": "À confirmer",
+        "extrait": "that look good I want some"
+      },
+      {
+        "titre": "Commentaire YouTube négatif sur Hot honey",
+        "source": "YouTube",
+        "date": "2026-10-03",
+        "fiabilite": 20,
+        "statut": "À confirmer",
+        "extrait": "Guys listen warning no hates but de cruch is fake"
+      }
+    ],
+    "actions": [
+      "Vérifier la disponibilité des patates douces en provenance bio",
+      "Proposer le brief au laboratoire de snacks santé",
+      "Tester la stabilité du miel pimenté à la cuisson"
+    ],
+    "courbe": {
+      "mois": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "mesure": [
+        72.2,
+        84.0,
+        88.2,
+        81.2,
+        87.2,
+        91.2,
+        86.5,
+        80.8,
+        79.8,
+        88.0,
+        67.2,
+        73.0
+      ],
+      "prevu": [
+        84.9,
+        90.5,
+        95.5,
+        94.6,
+        95.5,
+        89.9
+      ],
+      "bas": [
+        74.6,
+        74.8,
+        75.3,
+        71.6,
+        70.8,
+        65.3
+      ],
+      "haut": [
+        97.5,
+        109.9,
+        122.2,
+        124.3,
+        129.5,
+        125.1
+      ]
+    },
+    "redigeParIA": true,
+    "notesCriteres": [
+      "L'intérêt est en hausse de 39 % sur un an, avec un élan de +0,47, et la tendance est en phase de croissance (bonus de 10) : 84 sur 100.",
+      "3 sources sur les 5 qui ont des données vont dans le sens d'une tendance durable, seulement du côté des courbes : 51 sur 100.",
+      "La confiance du verdict est de 75 % (accord entre les sources multiplié par la part des sources qui ont des données, 75 %), réduite de 40 % car la tendance reste à confirmer : 45 sur 100.",
+      "2 arômes sur 2 déjà au catalogue, dont 2 déjà utilisés par le labo Snacks : 100 sur 100."
+    ]
+  }
+]

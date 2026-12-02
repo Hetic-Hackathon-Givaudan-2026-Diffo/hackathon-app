@@ -54,6 +54,14 @@ Réponse attendue :
 
 Tests, depuis `ia/` avec l'environnement activé : `pytest`.
 
+## Le pipeline (calcul hors ligne)
+
+`pipeline/` contient aussi le pipeline Data G18 : des sources réelles (Google Trends, GDELT, YouTube) aux verdicts,
+puis aux produits notés et aux JSON de l'écran (`web/src/donnees/pipeline/`). Il ne passe pas par ce service : il
+calcule à l'avance, depuis `ia/`, par exemple `python -m pipeline.run --sans-reseau --vers-ecran`. Ses dépendances
+sont dans `requirements-dev.txt`, pas dans l'image Docker. Tout est expliqué dans
+[`docs/data/pipeline/`](../docs/data/pipeline/README.md).
+
 ## Règles
 
 - Les routes et les formats sont fixés avec la Tech avant le code.
