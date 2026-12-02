@@ -12,7 +12,7 @@ API Express et front Vite en TypeScript, avec une usine en 3D (React Three Fiber
 
 - `openapi.yaml` d'abord, le code ensuite. Aucune route hors contrat.
 - Routes de l'API : `api/src/`. Proxy `/api` : `web/vite.config.ts`.
-- `web/src/` : `combinee/` (version principale), `commun/` (pièces partagées), `donnees/` (données fictives du front, à remplacer par l'API), `batiment/`, `chaine/`, `labo/` et `personnages/` (l'usine 3D).
+- `web/src/` : `combinee/` (version principale), `commun/` (pièces partagées), `donnees/` (`pipeline/` : résultats du pipeline Data, exportés en JSON ; `fictives.ts` : catalogue d'arômes simulé), `batiment/`, `chaine/`, `labo/` et `personnages/` (l'usine 3D).
 - Code en anglais, textes de l'interface en français. Exception : le front de l'interface combinée garde ses noms en français (ADR 0005). Tout nouveau fichier est en anglais.
 - `patches/` contient un correctif de drei appliqué à l'installation : ne pas le supprimer, et le revérifier si drei change de version.
 - `db/init/` n'est joué qu'au premier démarrage : supprimer `db/data/` pour le rejouer.
@@ -23,7 +23,7 @@ API Express et front Vite en TypeScript, avec une usine en 3D (React Three Fiber
 
 ## Qualité
 
-- Les données du front sont fictives, et chaque écran le dit. Les tendances passées utilisent des agrégats publics réels, sans donnée personnelle, avec leurs sources citées à l'écran.
+- Les tendances viennent de données réelles (Google Trends, GDELT, YouTube), traitées à l'avance par le pipeline de la Data (ia/pipeline/). Le catalogue d'arômes est simulé. Chaque écran le dit.
 - Un verdict (durable, à confirmer ou buzz) est affiché en texte, avec au moins une raison.
 - Tout texte produit par l'IA porte la mention « Rédigé par une IA ».
 - Polices : Atkinson Hyperlegible Next et Familjen Grotesk, installées par npm. Aucune autre.
