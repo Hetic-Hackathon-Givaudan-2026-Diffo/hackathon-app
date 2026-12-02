@@ -18,7 +18,7 @@ export default defineConfig({
     proxy: { '/api': apiTarget },
   },
   // Les trois versions du test utilisateur du 01/12, une page chacune, sur les mêmes données :
-  // / l'accueil, /v2-2d/ les tubes, /v2-3d/ l'usine nettoyée, /combinee/ l'usine en haut et la liste en bas.
+  // / la version combinée (aussi servie en /combinee/ pour les anciens liens), /v2-2d/ les tubes, /v2-3d/ l'usine nettoyée, /combinee/ l'usine en haut et la liste en bas.
   build: {
     rolldownOptions: {
       input: {
