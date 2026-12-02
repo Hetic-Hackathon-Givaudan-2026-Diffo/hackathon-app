@@ -9,7 +9,7 @@ Réponse au spike #13 : quelles sources du brief peut-on réellement utiliser, e
 - la **presse en ligne**, par GDELT : 108 mois (2017-01 à 2025-12), 3 tendances, extrait le 2026-11-15 ;
 - les **recherches en ligne**, par Google Trends : 108 mois, les mêmes 3 tendances et un terme d'ancrage, exporté à la main le 2026-11-16.
 
-Le seuil du spike (au moins 12 mois pour au moins une tendance, sur chacun des deux canaux) est largement dépassé. Pas besoin de plan B pour ces deux canaux. Les extraits, leur format et leur construction sont décrits dans [`echantillon.md`](echantillon.md), livré par #14.
+Le seuil du spike (au moins 12 mois pour au moins une tendance, sur chacun des deux canaux) est largement dépassé. Pas besoin de plan B pour ces deux canaux. Le premier extrait (#14, 3 tendances) a été retiré le 02/12 : les données réelles utilisées sont désormais celles du pipeline (GDELT, Google Trends et YouTube, 10 tendances), décrites dans [`pipeline/pipeline-1.md`](pipeline/pipeline-1.md), section 4.
 
 ## Les canaux du brief
 
@@ -60,7 +60,7 @@ Pas de plan B nécessaire pour les deux canaux testés. Si l'un d'eux devenait i
 
 ## Ce que ça ouvre
 
-- **#14** : l'échantillon de 3 tendances sur ces deux canaux.
-- **#40** : l'import des CSV Google Trends peut reprendre le lecteur de `ia/pipeline/echantillon.py`, qui gère déjà « <1 » et les libellés de zone en français.
+- **#14** : l'échantillon de 3 tendances sur ces deux canaux (retiré depuis, remplacé par les données du pipeline).
+- **#40** : le pipeline lit déjà des exports Google Trends, convertis au format `semaine;valeur;partiel` (`data/google_trends/`, voir [`pipeline/pipeline-1.md`](pipeline/pipeline-1.md), section 4).
 - **#41** : GDELT est confirmé pour la Sentinelle ; Wikipédia est à retirer de son périmètre, comme l'équipe l'a décidé.
 - **Open Food Facts** : seul canal de consommation gratuit, à tester pour le critère d'adoption en rayon (V5).
