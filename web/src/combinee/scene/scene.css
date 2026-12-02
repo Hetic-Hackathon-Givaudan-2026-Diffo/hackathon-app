@@ -59,14 +59,6 @@ canvas {
   line-height: 1;
   letter-spacing: -0.02em;
 }
-/* Ce qui est réel et ce qui est simulé (AGENTS.md, ADR 0007) : une ligne discrète sous le titre. */
-.mention-donnees {
-  margin: 4px 0 0;
-  max-width: 280px;
-  font-size: 12px;
-  line-height: 1.35;
-  color: rgba(29, 27, 32, 0.68);
-}
 .play {
   display: inline-flex;
   align-items: center;
@@ -932,6 +924,15 @@ canvas {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+/* Ce qui est réel et ce qui est simulé (AGENTS.md, ADR 0007) : une ligne discrète en tête des coulisses. */
+.coulisses-mention {
+  margin: 6px 10px 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eeeae4;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--encre2);
 }
 .coulisses-titre {
   margin: 6px 10px 6px;

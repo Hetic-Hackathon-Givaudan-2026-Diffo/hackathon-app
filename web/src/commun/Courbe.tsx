@@ -1,3 +1,4 @@
+import { useRef, useState, type KeyboardEvent } from 'react';
 import type { Produit } from '../donnees/fictives';
 import { courbe, moisDe } from '../donnees/opportunites';
 
@@ -15,6 +16,17 @@ function moisCourt(aaaamm: string, k = 0) {
     .replace('.', '');
 }
 
+// Survol (#87) : « 2026-11 » décalé de k mois, en chiffres (« 11/2026 ») pour l'étiquette et en toutes lettres
+// (« novembre 2026 ») pour les lecteurs d'écran. La date passe d'elle-même à l'année suivante (12/2026 puis 01/2027).
+function moisDuSurvol(aaaamm: string, k = 0) {
+  const [a, m] = aaaamm.split('-').map(Number);
+  const d = new Date(a, m - 1 + k, 1);
+  return {
+    chiffres: `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`,
+    lettres: d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
+  };
+}
+
 export function Courbe({
   p,
   largeur = 300,
@@ -24,6 +36,9 @@ export function Courbe({
   largeur?: number;
   hauteur?: number;
 }) {
+  // Le mois survolé (0 à 11 mesurés, 12 à 17 prévus), ou null quand rien n'est survolé.
+  const [survol, setSurvol] = useState<number | null>(null);
+  const toile = useRef<SVGSVGElement>(null);
   if (p.courbe === null)
     return (
       <p className="courbe-absente">
@@ -76,12 +91,66 @@ export function Courbe({
   for (let k = 5; k >= 0; k--) bande += `L${f(X(12 + k))} ${f(Y(s.bas[k]))}`;
   bande += 'Z';
   const delta = Math.round(s.prevu[5] - s.mesure[11]);
+
+  // Le survol : le mois le plus proche du curseur ou du doigt, la valeur arrondie et, pour un mois prévu, la marge.
+  const borne = (i: number) => Math.max(0, Math.min(N - 1, i));
+  const moisSous = (clientX: number) => {
+    const r = toile.current?.getBoundingClientRect();
+    if (!r || !r.width) return null;
+    const x = ((clientX - r.left) * largeur) / r.width;
+    return borne(Math.round(((x - G) * (N - 1)) / pw));
+  };
+  const valeur = (i: number) => (i < 12 ? s.mesure[i] : s.prevu[i - 12]);
+  // L'étiquette visible : « 11/2026 : 62 », « 05/2027 (prévu) : 70, entre 64 et 76 ».
+  // L'annonce aux lecteurs d'écran : « novembre 2026 : 62 », « mai 2027, prévu : 70, entre 64 et 76 ».
+  const texteSurvol = (i: number, enLettres: boolean) => {
+    const mois = reelle
+      ? i < 12
+        ? moisDuSurvol(reelle.mois[i])
+        : moisDuSurvol(reelle.mois[11], i - 11)
+      : null;
+    const nom = mois
+      ? enLettres
+        ? mois.lettres
+        : mois.chiffres
+      : etiquette(i);
+    const v = Math.round(valeur(i));
+    if (i < 12) return `${nom} : ${v}`;
+    const k = i - 12;
+    const marge = `entre ${Math.round(s.bas[k])} et ${Math.round(s.haut[k])}`;
+    return enLettres
+      ? `${nom}, prévu : ${v}, ${marge}`
+      : `${nom} (prévu) : ${v}, ${marge}`;
+  };
+  const touche = (e: KeyboardEvent) => {
+    // La fiche produit écoute aussi ces touches (produit voisin, fermeture) : la courbe les garde pour elle.
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      e.stopPropagation();
+      const pas = e.key === 'ArrowLeft' ? -1 : 1;
+      setSurvol((i) => (i === null ? 11 : borne(i + pas)));
+    } else if (e.key === 'Escape' && survol !== null) {
+      e.stopPropagation();
+      setSurvol(null);
+    }
+  };
+
   return (
     <figure className="courbe">
       <svg
+        ref={toile}
         viewBox={`0 0 ${largeur} ${hauteur}`}
         role="img"
+        tabIndex={0}
         aria-label={`${reelle ? 'Recherches Google' : 'Intérêt'} sur 12 mois, et ${delta >= 0 ? '+' : ''}${delta} points prévus à 6 mois`}
+        onPointerDown={(e) => setSurvol(moisSous(e.clientX))}
+        onPointerMove={(e) => setSurvol(moisSous(e.clientX))}
+        onPointerLeave={(e) => {
+          // Au doigt, l'étiquette reste lisible une fois le doigt levé ; à la souris, elle part avec le curseur.
+          if (e.pointerType !== 'touch') setSurvol(null);
+        }}
+        onKeyDown={touche}
+        onBlur={() => setSurvol(null)}
       >
         {[0, 50, 100].map((g) => (
           <g key={g}>
@@ -123,7 +192,26 @@ export function Courbe({
           strokeWidth={2}
           strokeDasharray="5 4"
         />
+        {survol !== null && (
+          <g className="courbe-repere" aria-hidden="true">
+            <line x1={X(survol)} x2={X(survol)} y1={H} y2={H + ph} />
+            <circle cx={X(survol)} cy={Y(valeur(survol))} r={3.5} />
+          </g>
+        )}
       </svg>
+      {survol !== null && (
+        // Près du bord droit, l'étiquette bascule à gauche du repère ; sa largeur est bornée pour rester dans le cadre.
+        <div
+          className={`courbe-bulle${X(survol) > largeur / 2 ? ' a-gauche' : ''}`}
+          style={{ left: `${(X(survol) / largeur) * 100}%` }}
+          aria-hidden="true"
+        >
+          {texteSurvol(survol, false)}
+        </div>
+      )}
+      <p className="courbe-annonce" aria-live="polite">
+        {survol !== null ? texteSurvol(survol, true) : ''}
+      </p>
       <figcaption>
         Prévision à 6 mois :{' '}
         <b>

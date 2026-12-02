@@ -242,12 +242,62 @@
 }
 
 .courbe {
+  position: relative;
   margin: 0;
 }
 .courbe svg {
   display: block;
   width: 100%;
   height: auto;
+  /* Survol (#87) : une croix au-dessus du graphique ; au doigt, glisser de côté suit les mois sans faire défiler. */
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.courbe svg:focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.courbe-repere line {
+  stroke: var(--sarcelle);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.courbe-repere circle {
+  fill: var(--sarcelle);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+/* L'étiquette du mois survolé : à droite du repère, ou à gauche dans la moitié droite du graphique.
+   Sa largeur ne dépasse pas la moitié du cadre : elle passe sur deux lignes plutôt que d'en sortir. */
+.courbe-bulle {
+  position: absolute;
+  top: 0;
+  max-width: calc(50% - 10px);
+  transform: translateX(8px);
+  padding: 3px 8px;
+  border: 1px solid var(--filet);
+  border-radius: 6px;
+  background: var(--papier);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--encre);
+  pointer-events: none;
+}
+.courbe-bulle.a-gauche {
+  transform: translateX(calc(-100% - 8px));
+}
+/* L'annonce aux lecteurs d'écran : lue, mais pas affichée. */
+.courbe-annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .courbe .axe {
   font-size: 9px;
