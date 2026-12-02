@@ -3,21 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>TrendLab</title>
-    <script>
-      // Applique le thème mémorisé avant le premier rendu, sans flash
-      // (même clé que web/src/infrastructure/themeStorage.ts)
-      try {
-        var storedTheme = localStorage.getItem('trendlab-theme');
-        if (storedTheme === 'light' || storedTheme === 'dark') {
-          document.documentElement.dataset.theme = storedTheme;
-        }
-      } catch (error) {}
-    </script>
+    <!-- En ligne mais non répertorié : aucun moteur de recherche n'indexe le site (adr D5, article 10 du règlement) -->
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>TrendLab, trois versions</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f5f2ee;
+        color: #1d1b20;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(560px, calc(100vw - 32px));
+        padding: 32px 0;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 22px;
+        color: #49454f;
+      }
+      a {
+        display: block;
+        margin: 10px 0;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+        border: 1px solid #e2ded6;
+      }
+      a:hover {
+        border-color: #0a373a;
+      }
+      a b {
+        display: block;
+        font-size: 18px;
+      }
+      a span {
+        color: #79747e;
+        font-size: 14px;
+      }
+      small {
+        display: block;
+        margin-top: 22px;
+        color: #79747e;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <h1>TrendLab</h1>
+      <p>
+        Trois versions de l’interface, sur les mêmes données fictives, pour le
+        test utilisateur.
+      </p>
+      <a href="v2-2d/"
+        ><b>Version 2D</b
+        ><span>Les tubes : la paillasse classée par score</span></a
+      >
+      <a href="v2-3d/"
+        ><b>Version 3D</b><span>L’usine : un labo par segment</span></a
+      >
+      <a href="combinee/"
+        ><b>Version combinée</b
+        ><span>L’usine en haut, les produits en bas</span></a
+      >
+      <small
+        >Données fictives. Prototype du groupe 18, non répertorié par les
+        moteurs de recherche.</small
+      >
+    </main>
   </body>
 </html>

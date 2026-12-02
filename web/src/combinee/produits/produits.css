@@ -1,0 +1,181 @@
+/* La plaque d'un produit (nom + picto) et la page du présentoir. Polices et couleurs : celles de commun.css. */
+
+.plaque-produit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 4px;
+}
+.plaque-nom {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--creme, #fbf5ec);
+  border: 1px solid #b9a98f;
+  font-family: var(--titre, 'Familjen Grotesk', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--sarcelle, #0a373a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Le texte porte la coupe à deux lignes (sans marge intérieure : sinon la troisième ligne dépasse dans la marge). */
+.plaque-nom-texte {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.plaque-picto-zone {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+.plaque-picto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  cursor: help;
+  font: inherit;
+}
+.plaque-picto.etagere {
+  background: #eef3f2;
+  color: var(--sarcelle, #0a373a);
+}
+.plaque-picto.nouvel-arome {
+  background: #f3eff8;
+  color: #4e3f7a;
+}
+.plaque-picto:focus-visible {
+  outline: 3px solid #7fb7b2;
+  outline-offset: 2px;
+}
+
+.plaque-infobulle {
+  position: absolute;
+  left: 50%;
+  z-index: 20;
+  width: 210px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--sarcelle, #0a373a);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(10, 55, 58, 0.28);
+  font-family: var(
+    --texte,
+    'Atkinson Hyperlegible Next',
+    system-ui,
+    sans-serif
+  );
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease,
+    visibility 0.12s;
+}
+.plaque-infobulle.bas {
+  top: calc(100% + 8px);
+}
+.plaque-infobulle.haut {
+  bottom: calc(100% + 8px);
+}
+.plaque-picto-zone:hover .plaque-infobulle,
+.plaque-picto-zone:focus-within .plaque-infobulle {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Le présentoir (/combinee/presentoir/) ---------- */
+body.presentoir {
+  background: #f7f1e6;
+  color: var(--encre, #1d1b20);
+  font-family: var(--texte);
+  overflow-y: auto;
+}
+.pr-page {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 14px 48px 24px;
+}
+.pr-entete {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 6px;
+}
+.pr-entete h1 {
+  margin: 0;
+  font-family: var(--titre);
+  font-size: 22px;
+  color: var(--sarcelle);
+}
+.pr-entete p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--encre2, #49454f);
+}
+.pr-rangee {
+  position: relative;
+  margin: 0 0 22px;
+}
+.pr-etiquette-rangee {
+  margin: 0 0 2px 4px;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--encre2, #49454f);
+}
+.pr-cases {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.pr-case {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pr-vue {
+  height: clamp(130px, calc((100vh - 140px) / 3 - 96px), 230px);
+  margin-bottom: -30px;
+}
+/* L'étagère : le dessus (clair) puis la tranche de bois, sous les cases. Elle passe derrière les plaques. */
+.pr-etagere {
+  position: absolute;
+  z-index: 0;
+  left: -16px;
+  right: -16px;
+  bottom: -8px;
+  height: 74px;
+  border-radius: 6px;
+  background: linear-gradient(#e9cfaa 0 22px, #c99e74 22px 100%);
+  box-shadow: 0 10px 14px -6px rgba(110, 80, 50, 0.35);
+}
+.pr-case .plaque-produit {
+  margin-top: 54px;
+}
