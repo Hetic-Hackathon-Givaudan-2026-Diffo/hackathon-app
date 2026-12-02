@@ -3,6 +3,7 @@ import {
   CRITERES,
   etiquette,
   labo,
+  MENTION_DONNEES,
   NOM_SOURCE,
   type Produit,
 } from '../donnees/fictives';
@@ -24,6 +25,26 @@ import './vol.css';
 // La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit ») : à gauche les preuves, au centre le
 // produit, son score et la recommandation, à droite l'action et la composition. Les flèches passent au produit voisin
 // dans la liste en cours (le classement filtré). Échap ou la croix ferment.
+// Données du pipeline (02/12) : une preuve qui a un lien l'ouvre dans un nouvel onglet ; « La concurrence » n'est plus
+// montrée quand elle est vide (l'équipe ne l'affiche plus) ; une ligne discrète dit ce qui est réel et ce qui est simulé.
+
+// La petite flèche qui signale un lien vers la source (ouvert dans un nouvel onglet).
+const IconeLien = () => (
+  <svg
+    className="lien-icone"
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </svg>
+);
 export function FenetreProduit({
   p,
   liste,
@@ -137,9 +158,24 @@ export function FenetreProduit({
               {retenues.length} signaux retenus sur {p.preuves.length}
             </p>
             <ul className="fp-preuves">
-              {p.preuves.map((x) => (
-                <li key={x.titre}>
-                  <span className="t">{x.titre}</span>
+              {p.preuves.map((x, k) => (
+                <li key={`${k}-${x.titre}`}>
+                  <span className="t">
+                    {x.lien ? (
+                      <a
+                        className="lien-preuve"
+                        href={x.lien}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Ouvrir la source dans un nouvel onglet"
+                      >
+                        {x.titre}
+                        <IconeLien />
+                      </a>
+                    ) : (
+                      x.titre
+                    )}
+                  </span>
                   <span className="m">
                     {NOM_SOURCE[x.source] ?? x.source} · {dateClaire(x.date)}
                   </span>
@@ -191,8 +227,8 @@ export function FenetreProduit({
           >
             <h3>L’action</h3>
             <ol className="fp-actions">
-              {p.actions.map((a) => (
-                <li key={a}>{a}</li>
+              {p.actions.map((a, k) => (
+                <li key={`${k}-${a}`}>{a}</li>
               ))}
             </ol>
             <p className="fp-delai">
@@ -202,7 +238,7 @@ export function FenetreProduit({
             <h4>Le score, critère par critère</h4>
             <ul className="fp-criteres">
               {CRITERES.map((c, k) => (
-                <li key={c.nom}>
+                <li key={c.nom} title={p.notesCriteres?.[k]}>
                   <span className="n">
                     {c.nom}
                     <small>{Math.round(c.poids * 100)} %</small>
@@ -226,19 +262,29 @@ export function FenetreProduit({
             </ul>
             <h4>Ce qui le distingue</h4>
             <p className="fp-texte">{p.differenciation}</p>
-            <h4>La concurrence</h4>
-            <ul className="fp-concurrence">
-              {p.concurrence.map((c) => (
-                <li key={c.produit}>
-                  {c.produit}
-                  <small>
-                    {c.qui}, {c.quand}
-                  </small>
-                </li>
-              ))}
-            </ul>
+            {p.concurrence.length > 0 && (
+              <>
+                <h4>La concurrence</h4>
+                <ul className="fp-concurrence">
+                  {p.concurrence.map((c) => (
+                    <li key={c.produit}>
+                      {c.produit}
+                      <small>
+                        {c.qui}, {c.quand}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         </div>
+        {MENTION_DONNEES && (
+          <p className="fp-mention">
+            {MENTION_DONNEES}
+            {p.redigeParIA ? ' Textes rédigés par une IA.' : ''}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -5,12 +5,27 @@
 // Les 7 segments reprennent ceux du site de Givaudan (retours de Flora sur le FigJam, 30/11) ; le labo du futur
 // disparaît (« au bout du compte, ce qu'on veut savoir, c'est ce qu'on lance et quand ») : chaque produit porte
 // l'étiquette « Sur étagère » (ses arômes existent déjà) ou « Nouvel arôme » (un arôme à développer).
+//
+// Depuis le 02/12 (branche feature/donnees-pipeline) : par défaut, l'écran montre les données du pipeline G18
+// (depuis-pipeline.ts : tendances, produits, sources, étapes des coulisses), aux mêmes types. Les données inventées
+// ci-dessous restent dans le fichier et s'affichent avec ?donnees=fictives dans l'adresse, pour comparer.
+// Les segments (LABOS), les critères (CRITERES) et les calculs ne changent pas.
 
 export type Verdict = 'durable' | 'buzz' | 'a-confirmer';
 export type Phase = 'emergence' | 'croissance' | 'maturite' | 'declin';
 
 import type { SpecEmbleme } from '../emblemes/modele';
+import { PIPELINE } from './depuis-pipeline';
 export type { SpecEmbleme };
+
+// Les données affichées : celles du pipeline, sauf avec ?donnees=fictives dans l'adresse.
+export type OrigineDonnees = 'pipeline' | 'fictives';
+export const ORIGINE: OrigineDonnees =
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('donnees') === 'fictives'
+    ? 'fictives'
+    : 'pipeline';
+const DU_PIPELINE = ORIGINE === 'pipeline';
 
 export interface Tendance {
   id: string;
@@ -20,6 +35,31 @@ export interface Tendance {
   verdict: Verdict;
   confiance: number;
   phase: Phase;
+  // Données du pipeline seulement (absentes des données inventées) : le détail du verdict.
+  pourquoi?: LignePourquoi[]; // une ligne par source (« Pourquoi ce verdict »)
+  ceQuiFeraitChanger?: string[];
+  preuves?: Preuve[];
+  courbe?: CourbeMesuree | null; // null : pas de courbe de recherches pour cette tendance
+  sources?: string[]; // les noms courts des sources qui ont parlé de la tendance
+  score?: number; // de -1 (buzz) à 1 (durable)
+}
+export interface LignePourquoi {
+  source: string;
+  libelle: string;
+  famille: string;
+  valeur: number;
+  poids: number;
+  poidsEffectif: number;
+  confiance: number;
+  raison: string;
+}
+// La courbe mesurée par le pipeline : 12 mois (AAAA-MM) de recherches Google, puis 6 mois prévus et leur zone à 80 %.
+export interface CourbeMesuree {
+  mois: string[];
+  mesure: number[];
+  prevu: number[];
+  bas: number[];
+  haut: number[];
 }
 
 export interface Arome {
@@ -217,7 +257,8 @@ export const identite = (id: IdLabo): Labo =>
 export type Emplacement = 'devant' | 'fond-gauche' | 'fond-droite';
 
 // ---------- Les tendances ----------
-export const TENDANCES: Tendance[] = [
+// Les tendances inventées du test du 01/12 (affichées avec ?donnees=fictives).
+export const TENDANCES_FICTIVES: Tendance[] = [
   // Boissons
   {
     id: 'yuzu',
@@ -489,6 +530,9 @@ export const TENDANCES: Tendance[] = [
     phase: 'declin',
   },
 ];
+export const TENDANCES: Tendance[] = DU_PIPELINE
+  ? PIPELINE.tendances
+  : TENDANCES_FICTIVES;
 
 // ---------- Les produits : les opportunités ----------
 // Le score d'opportunité reprend les quatre critères du prototype TrendLab de l'équipe (provisoires) :
@@ -523,6 +567,8 @@ export interface Preuve {
   date: string; // AAAA-MM-JJ
   fiabilite: number; // en %
   statut: Statut;
+  lien?: string; // pipeline : l'adresse de la source, ouverte dans un nouvel onglet
+  extrait?: string; // pipeline : une citation courte (un commentaire, une phrase d'article)
 }
 
 export interface Produit {
@@ -546,9 +592,14 @@ export interface Produit {
   etape: EtapeChaine;
   decisions: string[];
   composition: { part: string; points: number; sur: number }[];
+  // Données du pipeline seulement : la courbe de la tendance (null : pas de courbe), les textes écrits par une IA,
+  // et une phrase par critère qui dit comment la note a été calculée.
+  courbe?: CourbeMesuree | null;
+  redigeParIA?: boolean;
+  notesCriteres?: string[];
 }
 
-type Brut = Omit<
+export type Brut = Omit<
   Produit,
   'scoreOpportunite' | 'decisions' | 'composition' | 'etape'
 >;
@@ -1751,7 +1802,16 @@ const BRUTS: Brut[] = [
   },
 ];
 
-export const PRODUITS: Produit[] = BRUTS.map(fini);
+// Les produits inventés (?donnees=fictives) ; le présentoir y prend l'objet d'un segment qui n'a aucun produit.
+export const PRODUITS_FICTIFS: Produit[] = BRUTS.map(fini);
+export const PRODUITS: Produit[] = DU_PIPELINE
+  ? PIPELINE.bruts.filter((p) => LABOS.some((l) => l.id === p.labo)).map(fini)
+  : PRODUITS_FICTIFS;
+// Un labo 3D n'a que trois établis (devant, fond à gauche, fond à droite). Si le pipeline donne plus de trois produits
+// à un labo, seul le premier de chaque emplacement y a son poste et son chimiste ; tous restent sur l'étagère du bas.
+export const auPoste = (p: Produit) =>
+  PRODUITS.find((x) => x.labo === p.labo && x.emplacement === p.emplacement) ===
+  p;
 
 // L'étiquette de Flora : un produit dont tous les arômes sont au catalogue est « sur étagère » (formule rapide) ;
 // sinon, il demande un « nouvel arôme ».
@@ -1768,7 +1828,10 @@ export const MOT_ETIQUETTE: Record<Etiquette, string> = {
 export type LieuTravail = IdLaboPresent | 'futur' | 'benne';
 export function lieuDeTravail(t: Tendance): LieuTravail {
   if (t.verdict === 'buzz') return 'benne';
-  return PRODUITS.find((p) => p.tendances.includes(t.id))?.labo ?? 'benne';
+  return (
+    PRODUITS.find((p) => auPoste(p) && p.tendances.includes(t.id))?.labo ??
+    'benne'
+  );
 }
 export const auPresent = (t: Tendance) => {
   const l = lieuDeTravail(t);
@@ -1851,7 +1914,8 @@ export interface Source {
   regle: string;
   volumeJour: number;
 }
-export const SOURCES: Source[] = [
+// Les sources inventées (?donnees=fictives). Celles du pipeline : GDELT (sphère), Google Trends (cône), YouTube (cube).
+export const SOURCES_FICTIVES: Source[] = [
   {
     nom: 'GDELT (presse mondiale)',
     court: 'GDELT',
@@ -1901,6 +1965,9 @@ export const SOURCES: Source[] = [
     volumeJour: 600,
   },
 ];
+export const SOURCES: Source[] = DU_PIPELINE
+  ? PIPELINE.sources
+  : SOURCES_FICTIVES;
 export const formeDe = (court?: string): Forme =>
   SOURCES.find((s) => s.court === court)?.forme ?? 'cube';
 export const NOM_SOURCE: Record<string, string> = Object.fromEntries(
@@ -1917,7 +1984,7 @@ export interface EtapeTraitement {
   phrase: string; // une phrase, pas plus
   chiffre: string; // la statistique du jour
 }
-export const ETAPES_TRAITEMENT: EtapeTraitement[] = [
+export const ETAPES_FICTIVES: EtapeTraitement[] = [
   {
     numero: 1,
     nom: 'Les signaux',
@@ -1937,16 +2004,24 @@ export const ETAPES_TRAITEMENT: EtapeTraitement[] = [
     nom: 'L’analyse',
     phrase:
       'Des IA entraînées sur des tendances passées disent : buzz ou tendance durable.',
-    chiffre: `640 → ${TENDANCES.length} tendances jugées`,
+    chiffre: `640 → ${TENDANCES_FICTIVES.length} tendances jugées`,
   },
   {
     numero: 4,
     nom: 'Le score',
     phrase:
       'Le calcul : chaque produit reçoit une note sur 100 et une recommandation.',
-    chiffre: `${PRODUITS.length} produits notés`,
+    chiffre: `${PRODUITS_FICTIFS.length} produits notés`,
   },
 ];
+// Pipeline : les vrais chiffres (données lues, commentaires et articles, tendances jugées, produits notés).
+export const ETAPES_TRAITEMENT: EtapeTraitement[] = DU_PIPELINE
+  ? PIPELINE.etapes
+  : ETAPES_FICTIVES;
+// La ligne discrète de la fiche produit (pipeline seulement) : ce qui est réel, ce qui est simulé.
+export const MENTION_DONNEES: string | null = DU_PIPELINE
+  ? PIPELINE.mention
+  : null;
 // Où se joue chaque étape dans l'usine.
 export const ETAPE_DU_LIEU: Partial<Record<string, number>> = {
   mine: 1,

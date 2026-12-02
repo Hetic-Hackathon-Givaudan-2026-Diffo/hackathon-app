@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {
+  auPoste,
   auPresent,
   CONCEPTS,
   dossier,
@@ -279,14 +280,17 @@ export function creerMonde(): Monde {
   };
   // Le sort d'une donnée suivie « valide » : une tendance qui travaille dans un labo, tour à tour le présent et le futur,
   // pour qu'on voie les deux fins. C'est une aide à la démonstration, dite comme telle dans vision.md.
-  const tendanceValide = (): Tendance => {
+  // Sans aucune tendance au travail dans un labo (aucun produit), la donnée suivie prend une tendance au hasard.
+  const tendanceValide = (): Tendance | undefined => {
     const auFutur =
       suivisValides++ % 2 === 1 &&
       TENDANCES.some((t) => lieuDeTravail(t) === 'futur');
     const choix = TENDANCES.filter((t) =>
       auFutur ? lieuDeTravail(t) === 'futur' : auPresent(t),
     );
-    return choix[Math.floor(m.rand() * choix.length)];
+    return choix.length
+      ? choix[Math.floor(m.rand() * choix.length)]
+      : choisirTendance(m);
   };
   const suivie = (s?: Signal) =>
     !!s && !!m.suivi && !m.suivi.fini && m.suivi.signal === s;
@@ -839,7 +843,9 @@ export function creerMonde(): Monde {
   // ---- Le labo du présent : un poste par produit ; le chimiste de la tendance va chercher son paquet et le verse dans le bécher ----
   // Entre deux preuves, il va chercher un arôme à l'étagère du catalogue et le verse : l'aval travaille sans cesse,
   // même quand les preuves se font attendre (finitions du 13/11). Invité au labo du futur, il y va par la rue.
-  PRODUITS.forEach((produit) =>
+  // Données du pipeline : un poste par établi (auPoste) ; une même tendance peut porter deux produits, d'où un identifiant
+  // de chimiste par produit et par tendance.
+  PRODUITS.filter(auPoste).forEach((produit) =>
     produit.tendances.forEach((id, i) => {
       const x0 = X_LABO[produit.labo];
       const poste = EMPLACEMENTS[produit.emplacement];
@@ -867,7 +873,7 @@ export function creerMonde(): Monde {
       const abord = D.abordPlateauPresent(produit.labo);
       const titreLabo = labo(produit.labo).titre.toLowerCase();
       const o = new Ouvrier(
-        `chimiste-${id}`,
+        `chimiste-${produit.id}-${id}`,
         'chimiste',
         [home[0], 0, home[1]],
         produit.labo,

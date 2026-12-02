@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Html, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
 import {
+  auPoste,
   labo,
   PRODUITS,
   tendance,
@@ -170,7 +171,7 @@ export function LaboPresent({
   const actif = lieu === id;
   const ensemble = lieu === 'ensemble' && !suivi;
   const l = labo(id);
-  const produits = PRODUITS.filter((p) => p.labo === id);
+  const produits = PRODUITS.filter((p) => p.labo === id && auPoste(p)); // trois établis au plus (données du pipeline)
   // Le survol et le clic ne servent que dans la vue d'ensemble (et pour passer d'un labo à l'autre) : pas pendant un parcours.
   const reactif = !suivi && !actif;
   useCursor(survol && reactif);
