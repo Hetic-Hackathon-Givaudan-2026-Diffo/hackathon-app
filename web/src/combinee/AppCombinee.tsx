@@ -292,10 +292,6 @@ export default function AppCombinee() {
         <header className="hud-haut">
           <div className="marque">
             <h1>TrendLab</h1>
-            <p className="mention-donnees">
-              Tendances : données réelles (Google Trends, GDELT, YouTube).
-              Catalogue d’arômes simulé.
-            </p>
             <LesCoulisses
               lieu={lieu}
               suivi={suivi}

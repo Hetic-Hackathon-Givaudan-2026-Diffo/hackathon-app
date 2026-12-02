@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ETAPES_TRAITEMENT, LABOS, labo } from '../../donnees/fictives';
+import {
+  ETAPES_TRAITEMENT,
+  LABOS,
+  labo,
+  MENTION_DONNEES,
+} from '../../donnees/fictives';
 import { fortsDu } from '../../donnees/opportunites';
 import { estLaboPresent, type Lieu } from '../../batiment/plan';
 import { useTic } from '../../ui/Raisons';
@@ -239,6 +244,10 @@ export function LesCoulisses({
       </button>
       {deploye && (
         <div className="coulisses-corps">
+          {/* Ce qui est réel et ce qui est simulé (AGENTS.md, ADR 0007), en tête des coulisses plutôt que sous le titre. */}
+          {MENTION_DONNEES && (
+            <p className="coulisses-mention">{MENTION_DONNEES}</p>
+          )}
           <p className="coulisses-titre">
             Les quatre étapes qui donnent un score
           </p>

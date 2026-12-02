@@ -28,6 +28,10 @@ import './vol.css';
 // Données du pipeline (02/12) : une preuve qui a un lien l'ouvre dans un nouvel onglet ; « La concurrence » n'est plus
 // montrée quand elle est vide (l'équipe ne l'affiche plus) ; une ligne discrète dit ce qui est réel et ce qui est simulé.
 
+// L'origine des textes de l'IA : ils sont pré-calculés en local et figés dans cache/opportunities/ (ADR 0007).
+// À mettre à jour si le pipeline est relancé avec un autre modèle ou à une autre date.
+const CACHE_IA = { modele: 'qwen3:8b', date: '2 décembre 2026' };
+
 // La petite flèche qui signale un lien vers la source (ouvert dans un nouvel onglet).
 const IconeLien = () => (
   <svg
@@ -282,7 +286,9 @@ export function FenetreProduit({
         {MENTION_DONNEES && (
           <p className="fp-mention">
             {MENTION_DONNEES}
-            {p.redigeParIA ? ' Textes rédigés par une IA.' : ''}
+            {p.redigeParIA
+              ? ` Textes rédigés par une IA (${CACHE_IA.modele}, modèle local), pré-calculés le ${CACHE_IA.date}.`
+              : ''}
           </p>
         )}
       </div>
