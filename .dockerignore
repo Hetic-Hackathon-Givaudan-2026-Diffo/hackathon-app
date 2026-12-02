@@ -1,0 +1,33 @@
+# Ce qui n'entre jamais dans le contexte de construction de l'image de production
+
+# Secrets
+.env
+**/.env
+**/.env.*
+
+# Dépendances et résultats de construction : refaits dans l'image
+node_modules
+**/node_modules
+dist
+**/dist
+
+# Base locale : données et scripts d'initialisation
+db/data
+db
+
+# Hors de l'image : dépôt, outillage, service ia, documentation
+.git
+.github
+.husky
+.devcontainer
+.vscode
+.idea
+.claude
+ia
+docs
+
+# Fichiers de la stack de dev et de l'image elle-même
+compose.yaml
+Dockerfile
+.dockerignore
+*.log

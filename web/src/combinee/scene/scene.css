@@ -1,0 +1,1182 @@
+/* Copie pour la combinée (refonte du 01/12) de src/scene/scene.css ; les ajouts de la vague 1 sont en fin de fichier.
+   L'interface posée sur l'usine (v2 3D et combinée) : peu d'éléments, compacts, repliables (Nicolas, 30/11 :
+   « comme l'affichage d'un jeu vidéo »), sur le fond beige de la maquette de Flora. Polices de D13. */
+html,
+body,
+#racine {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: #ead9c6;
+  color: var(--encre);
+  font-family: var(--texte);
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  font-size: 15px;
+}
+.hud > * {
+  pointer-events: auto;
+}
+.hud button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.hud :focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: 2px;
+}
+
+/* ---------- Le haut : la marque et « Play me ! », le choix du labo, la recherche ---------- */
+.hud-haut {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.hud-haut > * {
+  pointer-events: auto;
+}
+.marque h1 {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 14px 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.play:hover,
+.play.actif {
+  background: var(--sarcelle);
+  color: #fff;
+}
+.hud-centre {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+.hud-droite {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+.mention {
+  font-size: 13px;
+  padding: 4px 12px;
+  border: 1.5px dashed rgba(29, 27, 32, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  margin-top: 8px;
+}
+
+.choix-labo {
+  position: relative;
+}
+.choix-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.choix-bouton i,
+.choix-liste i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex: none;
+}
+.choix-liste {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  z-index: 50;
+  min-width: 300px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+.choix-liste button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  font-size: 15px;
+}
+.choix-liste button:hover,
+.choix-liste button[aria-selected='true'] {
+  background: #f3f1ee;
+}
+.choix-liste small {
+  flex: none;
+  white-space: nowrap;
+  margin-left: auto;
+  color: var(--sarcelle);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.recherche {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+  height: 40px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid var(--encre);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.recherche > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--encre2);
+}
+.recherche input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: none;
+  padding: 0 40px 0 40px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  border-radius: 20px;
+}
+.recherche-x {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: #eee;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- La colonne de gauche (v2 3D) ---------- */
+.colonne {
+  position: absolute;
+  left: 24px;
+  top: 132px;
+  width: 290px;
+  max-height: calc(100vh - 330px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+.colonne.repliee {
+  width: auto;
+}
+.colonne-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  font-family: var(--titre);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+.liste {
+  margin: 0;
+  padding: 0 6px 8px;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.liste button {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+}
+.liste button:hover {
+  background: #f3f1ee;
+}
+.liste button.sel {
+  border-color: var(--sarcelle);
+  background: #fff;
+}
+.liste .rang {
+  font-size: 12px;
+  color: var(--gris);
+  font-weight: 700;
+  text-align: right;
+}
+.liste .nom {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.liste .nom b {
+  font-size: 14.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.liste .nom small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+.liste .nom i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.liste .score {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 17px;
+}
+.liste .badge-e {
+  width: 20px;
+  height: 20px;
+}
+.liste .vide {
+  padding: 10px;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+/* ---------- La légende des étapes ---------- */
+.legende {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 290px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+.combinee .legende {
+  bottom: 262px;
+  width: 290px;
+}
+.legende.repliee {
+  width: auto;
+}
+.legende-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  background: none;
+  font-family: var(--titre);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+.legende ol {
+  margin: 0;
+  padding: 0 6px 8px;
+  list-style: none;
+}
+.legende li button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+}
+.legende li button:hover {
+  background: #f3f1ee;
+}
+.legende li.active button {
+  background: #eef3f2;
+}
+.legende .num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ddd8d0;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.legende li.active .num {
+  background: var(--sarcelle);
+  color: #fff;
+}
+.legende .corps {
+  display: flex;
+  flex-direction: column;
+}
+.legende .corps b {
+  font-size: 14.5px;
+}
+.legende .phrase {
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.legende .corps small {
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
+/* ---------- Le changement de labo ---------- */
+.nav-labos {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+.nav-labos > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 230px;
+  justify-content: center;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 17px;
+}
+.nav-labos > span i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.nav-labos > button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: #f0eeea;
+  display: grid;
+  place-items: center;
+}
+.nav-labos > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nav-labos > button.retour {
+  width: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.retour-ensemble {
+  position: absolute;
+  left: 50%;
+  top: 84px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ---------- « Play me ! » : le récit, étape par étape ---------- */
+.recit {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 48px));
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+}
+.combinee .recit {
+  bottom: 262px;
+}
+.recit-etapes {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.recit-etapes li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: #f3f1ee;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gris);
+}
+.recit-etapes li span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ddd8d0;
+  color: var(--encre);
+  font-size: 12px;
+}
+.recit-etapes li.faite {
+  color: var(--encre2);
+}
+.recit-etapes li.faite span {
+  background: #bfd3cf;
+}
+.recit-etapes li.en-cours {
+  background: #eef3f2;
+  color: var(--sarcelle);
+}
+.recit-etapes li.en-cours span {
+  background: var(--sarcelle);
+  color: #fff;
+}
+.recit-texte {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.recit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.recit-actions button {
+  padding: 7px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.recit-actions button.principal {
+  background: var(--sarcelle);
+  border-color: var(--sarcelle);
+  color: #fff;
+}
+
+/* ---------- La petite carte (v2 3D) ---------- */
+.carte {
+  position: absolute;
+  right: 24px;
+  top: 96px;
+  width: 370px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+  padding: 14px 18px 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+  animation: carte 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes carte {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.carte-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.carte-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--encre2);
+  font-weight: 700;
+}
+.carte-segment i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.carte-nav {
+  display: flex;
+  gap: 2px;
+}
+.carte-nav button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: var(--encre2);
+}
+.carte-nav button:hover:not(:disabled) {
+  background: #f3f1ee;
+}
+.carte-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.carte h2 {
+  margin: 6px 0 8px;
+  font-family: var(--titre);
+  font-size: 23px;
+  line-height: 1.15;
+}
+.carte-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.carte-score > b {
+  font-family: var(--titre);
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.carte-score > b small {
+  font-size: 15px;
+  color: var(--gris);
+  letter-spacing: 0;
+}
+.carte-score > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.carte-score strong {
+  font-size: 15.5px;
+}
+.carte-score strong.fort {
+  color: var(--sarcelle);
+}
+.carte-score .badge-e {
+  gap: 5px;
+  padding: 2px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.carte-phrase {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--encre2);
+}
+.carte h3 {
+  margin: 14px 0 6px;
+  font-size: 13.5px;
+  color: var(--encre2);
+}
+.carte ul,
+.carte ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.carte-tendances li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  padding: 2px 0;
+}
+.carte-tendances small {
+  color: var(--gris);
+  font-size: 12.5px;
+}
+.carte-sources li {
+  padding: 7px 0;
+  border-top: 1px solid #eeeae4;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.carte-sources small {
+  display: block;
+  color: var(--gris);
+  font-size: 12.5px;
+}
+.carte-actions li {
+  padding: 4px 0 4px 16px;
+  position: relative;
+  font-size: 14px;
+}
+.carte-actions li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sarcelle);
+}
+.carte-delai {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.carte-plus {
+  margin-top: 12px;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 10px;
+  background: #faf8f5;
+  font-weight: 700;
+  font-size: 14px;
+}
+.carte-plus:hover {
+  border-color: var(--sarcelle);
+  color: var(--sarcelle);
+}
+
+/* ---------- Le titre, les onglets et le compteur de l'étagère du bas (l'étagère elle-même : etagere/etagere.css) ---------- */
+.onglets-bas {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.onglets-bas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--encre2);
+}
+.onglets-bas button[aria-selected='true'] {
+  background: #fff;
+  color: var(--sarcelle);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.bas-compte {
+  font-size: 13.5px;
+  color: var(--encre2);
+}
+
+/* ---------- Les repères posés dans la scène ---------- */
+.etiquette-rayon .etat.etagere {
+  color: var(--sarcelle);
+  font-weight: 700;
+}
+.etiquette-rayon .etat.nouvel-arome {
+  color: #4e3f7a;
+  font-weight: 700;
+}
+.etiquette-etage .phrase-etape {
+  display: block;
+  max-width: 260px;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ---------- Audit UX du 30/11 ---------- */
+.mention {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border: 1.5px solid var(--encre);
+  background: #fff;
+}
+.colonne {
+  flex-direction: column;
+}
+.colonne-haut {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 4px;
+}
+.colonne-onglets {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f0eeea;
+}
+.colonne-titre {
+  margin: 4px 16px 2px;
+  font-family: var(--titre);
+  font-size: 16px;
+  font-weight: 700;
+}
+.colonne-onglets button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--encre2);
+  white-space: nowrap;
+}
+.colonne-onglets button[aria-selected='true'] {
+  background: #fff;
+  color: var(--sarcelle);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.colonne-onglets svg {
+  color: #b8860b;
+}
+.colonne-replier {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.colonne-replier:hover {
+  background: #f0eeea;
+}
+.colonne .vider {
+  margin: 0 14px 8px;
+  align-self: flex-start;
+}
+.colonne .legende-etiquettes {
+  padding: 8px 14px 12px;
+  border-top: 1px solid #eeeae4;
+}
+.retour-2d {
+  position: absolute;
+  left: 150px;
+  top: 70px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sarcelle);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.carte .retenir {
+  width: 100%;
+}
+.carte-plus {
+  margin-top: 10px;
+}
+.combinee .carte {
+  max-height: calc(100vh - 96px - 262px);
+}
+.bas-titre {
+  margin: 0;
+  font-family: var(--titre);
+  font-size: 20px;
+  font-weight: 700;
+}
+.bas-compte {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Refonte du 01/12, vague 1 ---------- */
+/* C4 : le filtre « Tous les labos » est centré sur la fenêtre, quelle que soit la largeur des blocs de gauche et de droite
+   (la bande du haut est symétrique : 24 px de chaque côté). */
+.combinee .hud-centre {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.combinee .choix-liste {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 320px;
+  max-width: min(440px, calc(100vw - 48px));
+}
+
+/* C5 à C7 : le menu « Les coulisses », en haut à gauche sous le titre, à la place de « Play me ! ». Le panneau se
+   déroule par-dessus la scène sans pousser le reste. */
+.coulisses {
+  position: relative;
+  margin-top: 8px;
+  width: 300px;
+}
+.coulisses-tete {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  font-family: var(--titre);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.coulisses-tete:hover:not(:disabled) {
+  background: #fff;
+}
+.coulisses-tete:disabled {
+  cursor: default;
+  background: var(--sarcelle);
+  color: #fff;
+}
+.coulisses-corps {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 300px;
+  padding: 6px 6px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+.coulisses-titre {
+  margin: 6px 10px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--encre2);
+}
+.coulisses ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coulisses li button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+}
+.coulisses li button:hover {
+  background: #f3f1ee;
+}
+.coulisses li.active button {
+  background: #eef3f2;
+}
+.coulisses .num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ddd8d0;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.coulisses li.active .num {
+  background: var(--sarcelle);
+  color: #fff;
+}
+.coulisses .corps {
+  display: flex;
+  flex-direction: column;
+}
+.coulisses .corps b {
+  font-size: 14.5px;
+}
+.coulisses .phrase {
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.coulisses .corps small {
+  font-size: 12.5px;
+  color: var(--encre2);
+}
+.coulisses .coulisses-lancer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 12px);
+  margin: 8px 6px 0;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sarcelle);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.coulisses .coulisses-lancer:hover,
+.coulisses .coulisses-lancer:focus-visible {
+  background: #14595d;
+  color: #fff;
+}
+.coulisses-commandes {
+  display: flex;
+  gap: 6px;
+  margin: 10px 6px 0;
+}
+.coulisses-commandes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.coulisses-commandes button:hover:not(:disabled) {
+  border-color: var(--sarcelle);
+  color: var(--sarcelle);
+}
+.coulisses-commandes button:disabled,
+.coulisses-commandes button[aria-pressed='true']:disabled {
+  background: #edeae5;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #5f5a63;
+  cursor: default;
+}
+.coulisses-commandes button[aria-pressed='true'],
+.coulisses-commandes button[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--sarcelle);
+  border-color: var(--sarcelle);
+  color: #fff;
+}
+/* Correctif de la vague 2 : au survol, l'icône prenait la couleur du fond (sarcelle sur sarcelle) et le bouton pause
+   devenait un rond plein ; elle garde maintenant sa couleur, et un libellé court l'accompagne. */
+.coulisses-commandes svg {
+  flex: none;
+  display: block;
+}
+.coulisses-commandes .pause-reprise {
+  min-width: 104px;
+}
+.coulisses-commandes .arreter {
+  margin-left: auto;
+}
+.coulisses-fin {
+  margin: 10px 10px 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.coulisses-fin button {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* Vague 2 (C11 à C13) : le marqueur des labos (mini-étiquette verte, comme l'étiquette de score des produits), le titre du
+   labo survolé et l'explication. Tout est sans réaction à la souris : seule la boîte invisible du labo reçoit le survol. */
+.labo-repere {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 30px;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--texte);
+}
+.etiquette-labo {
+  min-width: 36px;
+  height: 26px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: #2f9e6e;
+  color: #fff;
+  font: 700 17px/1 var(--titre);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    0 2px 7px rgba(0, 0, 0, 0.25);
+}
+.labo-titre {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--encre);
+  font: 700 20px/1.1 var(--titre);
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.labo-explication {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--sarcelle);
+  color: #fff;
+  font-size: 13.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(10, 55, 58, 0.28);
+}
+
+/* Vague 3 : la vue labo. Le calque flou entre la scène et l'interface (C16) ; les flèches ‹ › de labo en labo (C15) ;
+   l'en-tête de la page passe au-dessus des objets de l'étagère (canvas à 5, voir etagere/Etagere.tsx). */
+.flou-labo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: rgba(240, 228, 212, 0.12);
+  -webkit-backdrop-filter: blur(5px) saturate(0.95);
+  backdrop-filter: blur(5px) saturate(0.95);
+}
+.flou-labo.actif {
+  opacity: 1;
+}
+.combinee .hud-haut {
+  z-index: 10;
+}
+.combinee .retour-ensemble {
+  z-index: 9;
+}
+.labo-fleche {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  margin-top: -28px;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--sarcelle);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.labo-fleche:hover:not(:disabled) {
+  background: #fff;
+  transform: scale(1.06);
+}
+.labo-fleche:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.labo-fleche.gauche {
+  left: 24px;
+}
+.labo-fleche.droite {
+  right: 24px;
+}
+
+/* Vague 4 : en vue labo, les étiquettes HTML de la scène (drei Html : enfants du conteneur du canvas, après lui) sont
+   masquées, pour qu'aucune pastille ne transparaisse à travers le flou. */
+.scene-sans-html > div:not(:first-child) {
+  display: none !important;
+}

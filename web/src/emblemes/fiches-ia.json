@@ -1,0 +1,240 @@
+{
+  "cacao-cru": {
+    "nom": "Cacao cru",
+    "ingredients": ["Fèves de cacao", "Sucre de coco"],
+    "reponse": "{\n  \"type\": \"graine\",\n  \"couleur\": \"#5C3A21\",\n  \"allonge\": 1.6,\n  \"fente\": true\n}",
+    "fiche": {
+      "type": "graine",
+      "couleur": "#5C3A21",
+      "allonge": 1.6,
+      "fente": true
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "lait-amande": {
+    "nom": "Lait d'amande",
+    "ingredients": ["Amandes", "Eau"],
+    "reponse": "{\n  \"type\": \"coque\",\n  \"couleur\": \"#E8D5C4\",\n  \"pointe\": true,\n  \"chapeau\": false\n}",
+    "fiche": {
+      "type": "coque",
+      "couleur": "#E8D5C4",
+      "pointe": true,
+      "chapeau": false
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "praline-noisette": {
+    "nom": "Praliné noisette",
+    "ingredients": ["Noisettes", "Sucre"],
+    "reponse": "{\n  \"type\": \"coque\",\n  \"couleur\": \"#C19A6B\",\n  \"pointe\": false,\n  \"chapeau\": true\n}",
+    "fiche": {
+      "type": "coque",
+      "couleur": "#C19A6B",
+      "pointe": false,
+      "chapeau": true
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "kombucha": {
+    "nom": "Kombucha",
+    "ingredients": ["Thé noir", "Sucre", "Ferments"],
+    "reponse": "{\n  \"type\": \"bouteille\",\n  \"liquide\": \"#C98A3C\",\n  \"etiquette\": \"#F4EEE4\",\n  \"bouchon\": \"#3A3633\"\n}",
+    "fiche": {
+      "type": "bouteille",
+      "liquide": "#C98A3C",
+      "etiquette": "#F4EEE4",
+      "bouchon": "#3A3633"
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "framboise": {
+    "nom": "Framboise",
+    "ingredients": ["Framboises"],
+    "reponse": "{\n  \"type\": \"baies\",\n  \"couleur\": \"#C2185B\",\n  \"nombre\": 5,\n  \"grappe\": false\n}",
+    "fiche": {
+      "type": "baies",
+      "couleur": "#C2185B",
+      "nombre": 5,
+      "grappe": false
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "myrtille-sauvage": {
+    "nom": "Myrtille sauvage",
+    "ingredients": ["Myrtilles"],
+    "reponse": "{\n  \"type\": \"baies\",\n  \"couleur\": \"#4A5FA8\",\n  \"nombre\": 5,\n  \"grappe\": false\n}",
+    "fiche": {
+      "type": "baies",
+      "couleur": "#4A5FA8",
+      "nombre": 5,
+      "grappe": false
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "vanille-madagascar": {
+    "nom": "Vanille de Madagascar",
+    "ingredients": ["Gousses de vanille"],
+    "reponse": "{\n  \"type\": \"baton\",\n  \"couleur\": \"#8B5A2B\",\n  \"nombre\": 2,\n  \"roule\": false\n}",
+    "fiche": {
+      "type": "baton",
+      "couleur": "#8B5A2B",
+      "nombre": 2,
+      "roule": false
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "cannelle": {
+    "nom": "Cannelle",
+    "ingredients": ["Bâtons de cannelle"],
+    "reponse": "{\n  \"type\": \"baton\",\n  \"couleur\": \"#A0522D\",\n  \"nombre\": 2,\n  \"roule\": true\n}",
+    "fiche": {
+      "type": "baton",
+      "couleur": "#A0522D",
+      "nombre": 2,
+      "roule": true
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "citron-confit": {
+    "nom": "Citron confit",
+    "ingredients": ["Citrons", "Sucre", "Sel"],
+    "reponse": "{\n  \"type\": \"tranche\",\n  \"chair\": \"#F5E6A3\",\n  \"ecorce\": \"#E8C547\",\n  \"quartiers\": 8\n}",
+    "fiche": {
+      "type": "tranche",
+      "chair": "#F5E6A3",
+      "ecorce": "#E8C547",
+      "quartiers": 8
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "orange-sanguine": {
+    "nom": "Orange sanguine",
+    "ingredients": ["Oranges sanguines"],
+    "reponse": "{\n  \"type\": \"tranche\",\n  \"chair\": \"#B22222\",\n  \"ecorce\": \"#D2691E\",\n  \"quartiers\": 8\n}",
+    "fiche": {
+      "type": "tranche",
+      "chair": "#B22222",
+      "ecorce": "#D2691E",
+      "quartiers": 8
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "rose": {
+    "nom": "Rose",
+    "ingredients": ["Pétales de rose", "Eau de rose"],
+    "reponse": "{\n  \"type\": \"fleur\",\n  \"couleur\": \"#E8A0B0\",\n  \"coeur\": \"#F5D76E\",\n  \"petales\": 5\n}",
+    "fiche": {
+      "type": "fleur",
+      "couleur": "#E8A0B0",
+      "coeur": "#F5D76E",
+      "petales": 5
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "menthe-poivree": {
+    "nom": "Menthe poivrée",
+    "ingredients": ["Feuilles de menthe poivrée"],
+    "reponse": "{\n  \"type\": \"feuilles\",\n  \"couleur\": \"#5A8F5A\",\n  \"nombre\": 3\n}",
+    "fiche": {
+      "type": "feuilles",
+      "couleur": "#5A8F5A",
+      "nombre": 3
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "matcha-latte": {
+    "nom": "Matcha latte",
+    "ingredients": ["Thé matcha", "Lait"],
+    "reponse": "{\n  \"type\": \"tasse\",\n  \"couleur\": \"#F5F5F0\",\n  \"dessus\": \"#8A9A5B\"\n}",
+    "fiche": {
+      "type": "tasse",
+      "couleur": "#F5F5F0",
+      "dessus": "#8A9A5B"
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "cold-brew": {
+    "nom": "Cold brew",
+    "ingredients": ["Café en grains", "Eau froide"],
+    "reponse": "{\n  \"type\": \"graine\",\n  \"couleur\": \"#3A2318\",\n  \"allonge\": 1.4,\n  \"fente\": true\n}",
+    "fiche": {
+      "type": "graine",
+      "couleur": "#3A2318",
+      "allonge": 1.4,
+      "fente": true
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "boisson-avoine": {
+    "nom": "Boisson à l'avoine",
+    "ingredients": ["Avoine", "Eau"],
+    "reponse": "{\n  \"type\": \"bouteille\",\n  \"liquide\": \"#F5F0E6\",\n  \"etiquette\": \"#E8DCC4\",\n  \"bouchon\": \"#8B5A2B\"\n}",
+    "fiche": {
+      "type": "bouteille",
+      "liquide": "#F5F0E6",
+      "etiquette": "#E8DCC4",
+      "bouchon": "#8B5A2B"
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  },
+  "chocolat-piment": {
+    "nom": "Chocolat au piment",
+    "ingredients": ["Chocolat noir", "Piment"],
+    "reponse": "{\n  \"type\": \"baton\",\n  \"couleur\": \"#8B2500\",\n  \"nombre\": 2,\n  \"roule\": false\n}",
+    "fiche": {
+      "type": "baton",
+      "couleur": "#8B2500",
+      "nombre": 2,
+      "roule": false
+    },
+    "modele": "qwen3.8:27b",
+    "reglages": "température 0, graine 42",
+    "consigne": "763db3b47525",
+    "date": "2026-11-12"
+  }
+}
