@@ -136,7 +136,7 @@ export function Salle({
           position={[-L / 2 + 0.26, HM / 2 - 0.1, -0.4]}
           rotation={[0, Math.PI / 2, 0]}
         >
-          <EmblemeDeLabo type={embleme} />
+          <EmblemeDeLabo type={embleme} couleur={couleurMur} />
         </PastilleEmbleme>
       )}
       {/* plinthe */}

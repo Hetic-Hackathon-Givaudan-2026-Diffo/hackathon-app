@@ -143,7 +143,7 @@ export const LABOS: (Labo & { id: IdLaboPresent })[] = [
   },
   {
     id: 'labo-laitiers',
-    titre: 'Produits laitiers et fromages',
+    titre: 'Produits laitiers',
     court: 'produits laitiers',
     couleur: '#5BA6FF',
     embleme: 'cornet',
@@ -303,7 +303,7 @@ export const TENDANCES_FICTIVES: Tendance[] = [
     confiance: 0.52,
     phase: 'emergence',
   },
-  // Produits laitiers et fromages
+  // Produits laitiers
   {
     id: 'skyr',
     nom: 'Skyr',
@@ -810,7 +810,7 @@ const BRUTS: Brut[] = [
       'Revoir le score dans trois mois avant d’ouvrir un brief',
     ],
   },
-  // ---- Produits laitiers et fromages ----
+  // ---- Produits laitiers ----
   {
     id: 'skyr-fraise',
     nom: 'Skyr à la fraise, peu sucré',

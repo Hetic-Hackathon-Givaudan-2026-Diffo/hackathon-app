@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { EmblemeLabo } from '../donnees/fictives';
 import { Bouteille } from './familles';
@@ -262,7 +262,40 @@ function RoundedBoxSimple({
   );
 }
 
-export function EmblemeDeLabo({ type }: { type: EmblemeLabo }) {
+// 03/12 (retour de Flora) : avec `couleur`, l'emblème passe dans les nuances du labo. Chaque pièce garde sa luminosité
+// d'origine (le dessin reste lisible) et prend la teinte du labo. Les matériaux sont clonés : les autres emblèmes ne
+// bougent pas. Calcul en sRGB, comme teinte.ts (three.js lit en linéaire par défaut).
+export function EmblemeDeLabo({
+  type,
+  couleur,
+}: {
+  type: EmblemeLabo;
+  couleur?: string;
+}) {
+  const groupe = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    if (!couleur || !groupe.current) return;
+    const SRGB = THREE.SRGBColorSpace;
+    const labo = new THREE.Color(couleur).getHSL({ h: 0, s: 0, l: 0 }, SRGB);
+    groupe.current.traverse((o) => {
+      const m = (o as THREE.Mesh).material as
+        THREE.MeshStandardMaterial | undefined;
+      if (!m?.color) return;
+      const { l } = m.color.getHSL({ h: 0, s: 0, l: 0 }, SRGB);
+      const c = m.clone();
+      c.color.setHSL(
+        labo.h,
+        Math.max(0.35, labo.s),
+        Math.min(0.9, Math.max(0.28, l)),
+        SRGB,
+      );
+      (o as THREE.Mesh).material = c;
+    });
+  }, [couleur, type]);
+  return <group ref={groupe}>{dessin(type)}</group>;
+}
+
+function dessin(type: EmblemeLabo) {
   switch (type) {
     case 'gateau':
       return <Gateau />;
