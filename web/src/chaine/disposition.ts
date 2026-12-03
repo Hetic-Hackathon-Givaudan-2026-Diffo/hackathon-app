@@ -229,7 +229,9 @@ export const PREMIER_LABO: IdLaboPresent = LABOS[0].id;
 // La distribution vers les labos :
 // les autres sont servis par une conduite qui longe le haut des murs du fond, avec une descente par labo.
 export const Y_CONDUITE = 3.7;
-export const Z_CONDUITE = -3.6 + Z_LABOS;
+// 03/12 (retour de Flora) : la conduite passe À L'INTÉRIEUR des labos, sous le plafond, devant le mur du fond (face avant
+// à -2,94) ; avant, elle courait derrière lui (-3,6), hors de la vue.
+export const Z_CONDUITE = -2.62 + Z_LABOS;
 // Elle part dans le jour entre la tour et les labos ; les labos de l'étage ont la leur, un étage plus haut (une montée).
 const DEPART_CONDUITE = v(FACE_GAUCHE - 0.3, Y_CONDUITE, Z_CONDUITE);
 const DEPART_HAUT = v(DEPART_CONDUITE.x, Y_CONDUITE + Y_ETAGE_LABO, Z_CONDUITE);
@@ -258,8 +260,8 @@ export const descente = (l: IdLaboPresent) => {
   const y = Y_CONDUITE + Y_LABO[l];
   return new THREE.CatmullRomCurve3([
     v(r.x, y, Z_CONDUITE),
-    v(r.x, y - 0.6, Z_CONDUITE + 0.5),
-    v(r.x, r.y + 0.55, r.z - 0.15),
+    v(r.x, y - 0.6, Z_CONDUITE + 0.12),
+    v(r.x, r.y + 0.55, r.z - 0.1),
     r.clone(),
   ]);
 };
