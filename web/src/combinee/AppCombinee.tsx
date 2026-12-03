@@ -267,15 +267,14 @@ export default function AppCombinee() {
     : // Retour de Flora (03/12) : en vue labo, la salle prend tout l'écran, derrière l'interface.
       estLaboPresent(lieu)
       ? { gauche: 0, droite: 0, haut: 0, bas: 0 }
-      : // Maquette du 03/12 (Figma, 1920 × 970) : l'usine occupe à peu près x 170 à 1550 et y 235 à 700, au-dessus de l'étagère.
-        // Le haut et le bas en pixels fixes (l'en-tête et l'étagère ont une hauteur fixe ; en proportion, l'usine passait sous
-        // l'étagère dans une petite fenêtre) : 73 et 267, les valeurs de la maquette. Les côtés en proportion : x 170 et 1550 sur
-        // 1920, soit 9 % et 19 %. (Avant, -9 % à gauche compensait l'enseigne, qui comptait dans le cadrage et tirait l'usine à droite.)
+      : // Retour de Flora (03/12, capture annotée) : l'usine tient dans un cadre qui va de 24 % à 75 % de la largeur, sous la
+        // phrase d'accroche (170 px) et au-dessus du titre de l'étagère (322 px du bas). Haut et bas en pixels fixes : l'en-tête
+        // et l'étagère ont une hauteur fixe.
         {
-          gauche: Math.round(0.09 * largeurFenetre),
-          droite: Math.round(0.19 * largeurFenetre),
-          haut: 73,
-          bas: mesuresEtagere(hauteurFenetre).hauteur - 95,
+          gauche: Math.round(0.24 * largeurFenetre),
+          droite: Math.round(0.25 * largeurFenetre),
+          haut: 170,
+          bas: mesuresEtagere(hauteurFenetre).hauteur - 40,
         };
 
   return (
