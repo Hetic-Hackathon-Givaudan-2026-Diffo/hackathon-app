@@ -5,13 +5,13 @@ import {
   labo,
   MENTION_DONNEES,
   NOM_SOURCE,
+  type Preuve,
   type Produit,
 } from '../donnees/fictives';
 import {
   dateClaire,
   palier,
   rang,
-  recommandation,
   tendancesDe,
   CLASSEMENT,
 } from '../donnees/opportunites';
@@ -20,17 +20,40 @@ import { Courbe } from '../commun/Courbe';
 import { IconeEtiquette } from '../commun/Pack';
 import './vol.css';
 
+// Le lien d'une preuve (03/12) : son lien si la Data le livre (champ « lien » du pipeline) ; sinon une recherche des
+// tendances du produit sur la vraie source (les preuves de démonstration sont fictives : on ne pointe jamais vers un
+// faux article).
+const e_ = encodeURIComponent;
+const RECHERCHE: Record<string, (q: string[]) => string> = {
+  'Google Trends': (q) =>
+    `https://trends.google.com/trends/explore?q=${e_(q.join(','))}`,
+  GDELT: (q) => {
+    const t = q.map((x) => `"${x}"`).join(' OR ');
+    return `https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=html&query=${e_(q.length > 1 ? `(${t})` : t)}`;
+  }, // GDELT exige des parenthèses autour d'un OR
+  Wikipédia: (q) => `https://fr.wikipedia.org/w/index.php?search=${e_(q[0])}`,
+  'Open Food Facts': (q) =>
+    `https://fr.openfoodfacts.org/cgi/search.pl?search_simple=1&search_terms=${e_(q.join(' '))}`,
+  Presse: (q) =>
+    `https://news.google.com/search?hl=fr&gl=FR&ceid=FR:fr&q=${e_(q.join(' '))}`,
+  'Banque mondiale': () =>
+    'https://www.worldbank.org/en/research/commodity-markets',
+};
+RECHERCHE['Presse agroalimentaire'] = RECHERCHE.Presse;
+const lienPreuve = (x: Preuve, q: string[]) =>
+  x.lien ?? RECHERCHE[x.source]?.(q);
+
 // Copie pour la combinée (refonte du 01/12) de src/commun/FenetreProduit.tsx : sans « Retenir » (C3) et sans « Données
 // fictives » (C1) ; la 2D garde l'original. La vague 4 y mettra l'objet 3D du produit.
-// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit ») : à gauche la tendance qui le porte,
-// la courbe de l'intérêt puis les preuves ; au centre le produit, son score et la recommandation ; à droite l'action et
-// la composition. Les flèches passent au produit voisin dans la liste en cours (le classement filtré). Échap ou la
-// croix ferment.
-// Retour du jury (03/12) : la courbe monte sous la tendance, pour être vue sans défiler ; les preuves suivent, 4 au
-// plus (les « Retenu » d'abord, puis par fiabilité), et un bouton déplie les autres. La liste revient repliée quand on
-// passe à un autre produit.
-// Données du pipeline (02/12) : une preuve qui a un lien l'ouvre dans un nouvel onglet ; « La concurrence » n'est plus
-// montrée quand elle est vide (l'équipe ne l'affiche plus) ; une ligne discrète dit ce qui est réel et ce qui est simulé.
+// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit », revue le 03/12) : à gauche la courbe
+// de l'intérêt en tête, puis les preuves et la tendance qui le porte ; au centre le produit, son score, la
+// recommandation et le détail du score ; à droite l'action et la composition. Les flèches passent au produit voisin
+// dans la liste en cours (le classement filtré). Échap ou la croix ferment.
+// Retour du jury (03/12) : 4 preuves au plus (les « Retenu » d'abord, puis par fiabilité), et un bouton déplie les
+// autres. La liste revient repliée quand on passe à un autre produit.
+// Données du pipeline (02/12) : chaque preuve est une carte cliquable qui ouvre sa source dans un nouvel onglet ;
+// « La concurrence » n'est plus montrée quand elle est vide (l'équipe ne l'affiche plus) ; une ligne discrète dit ce
+// qui est réel et ce qui est simulé.
 
 // L'origine des textes de l'IA : ils sont pré-calculés en local et figés dans cache/opportunities/ (ADR 0007).
 // À mettre à jour si le pipeline est relancé avec un autre modèle ou à une autre date.
@@ -38,24 +61,6 @@ const CACHE_IA = { modele: 'qwen3:8b', date: '2 décembre 2026' };
 
 // Le nombre de preuves montrées avant le bouton « Voir les autres preuves ».
 const PREUVES_VISIBLES = 4;
-
-// La petite flèche qui signale un lien vers la source (ouvert dans un nouvel onglet).
-const IconeLien = () => (
-  <svg
-    className="lien-icone"
-    width="11"
-    height="11"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.4"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-  </svg>
-);
 export function FenetreProduit({
   p,
   liste,
@@ -87,6 +92,7 @@ export function FenetreProduit({
   const pal = palier(p.scoreOpportunite);
   const e = etiquette(p);
   const retenues = p.preuves.filter((x) => x.statut === 'Retenu');
+  const termes = tendancesDe(p).map((t) => t.nom);
   // Les « Retenu » d'abord, puis par fiabilité décroissante.
   const preuvesTriees = [...p.preuves].sort(
     (a, b) =>
@@ -177,54 +183,47 @@ export function FenetreProduit({
             tabIndex={0}
             aria-label="La tendance, l’intérêt et les preuves du produit (défile)"
           >
-            <h3>La tendance qui le porte</h3>
-            <ul className="fp-tendances">
-              {tendancesDe(p).map((t) => (
-                <li key={t.id}>
-                  <span className={`verdict ${t.verdict}`}>
-                    {MOT_VERDICT[t.verdict]}
-                  </span>
-                  <span>
-                    {t.nom}
-                    <small>confiance {Math.round(t.confiance * 100)} %</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <h4>L’intérêt, mesuré et prévu</h4>
+            <h3 className="fp-courbe-titre">L’intérêt, mesuré et prévu</h3>
             <Courbe p={p} />
-            <h4>Les preuves</h4>
+            <h3>Les preuves</h3>
             <p className="fp-resume">
               {retenues.length} signaux retenus sur {p.preuves.length}
             </p>
             <ul className="fp-preuves" id={`fp-preuves-${p.id}`}>
-              {preuvesMontrees.map((x, k) => (
-                <li key={`${k}-${x.titre}`}>
-                  <span className="t">
-                    {x.lien ? (
+              {preuvesMontrees.map((x, k) => {
+                const lien = lienPreuve(x, termes);
+                const contenu = (
+                  <>
+                    <span className="t">{x.titre}</span>
+                    <span className="m">
+                      {NOM_SOURCE[x.source] ?? x.source} · {dateClaire(x.date)}
+                    </span>
+                    <span className={x.statut === 'Retenu' ? 'v ok' : 'v'}>
+                      {x.statut}
+                      <small>fiabilité {x.fiabilite} %</small>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={`${k}-${x.titre}`}>
+                    {lien ? (
                       <a
-                        className="lien-preuve"
-                        href={x.lien}
+                        href={lien}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title="Ouvrir la source dans un nouvel onglet"
+                        title={`Ouvrir ${NOM_SOURCE[x.source] ?? x.source} (nouvel onglet)`}
                       >
-                        {x.titre}
-                        <IconeLien />
+                        {contenu}
+                        <span className="hors-ecran">
+                          (s’ouvre dans un nouvel onglet)
+                        </span>
                       </a>
                     ) : (
-                      x.titre
+                      <div>{contenu}</div>
                     )}
-                  </span>
-                  <span className="m">
-                    {NOM_SOURCE[x.source] ?? x.source} · {dateClaire(x.date)}
-                  </span>
-                  <span className={x.statut === 'Retenu' ? 'v ok' : 'v'}>
-                    {x.statut}
-                    <small>fiabilité {x.fiabilite} %</small>
-                  </span>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
             {autres > 0 && (
               <button
@@ -241,6 +240,20 @@ export function FenetreProduit({
                     : `Voir les ${autres} autres preuves`}
               </button>
             )}
+            <h4>La tendance qui le porte</h4>
+            <ul className="fp-tendances">
+              {tendancesDe(p).map((t) => (
+                <li key={t.id}>
+                  <span className={`verdict ${t.verdict}`}>
+                    {MOT_VERDICT[t.verdict]}
+                  </span>
+                  <span>
+                    {t.nom}
+                    <small>confiance {Math.round(t.confiance * 100)} %</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* ---- Le produit ---- */}
@@ -255,7 +268,23 @@ export function FenetreProduit({
               <IconeEtiquette e={e} />
               {e === 'etagere' ? 'Sur étagère' : 'Nouvel arôme'}
             </p>
-            <p className="fp-phrase">{recommandation(p)}</p>
+            <div className="fp-detail-score">
+              <h4>Le score, critère par critère</h4>
+              <ul className="fp-criteres">
+                {CRITERES.map((c, k) => (
+                  <li key={c.nom} title={p.notesCriteres?.[k]}>
+                    <span className="n">
+                      {c.nom}
+                      <small>{Math.round(c.poids * 100)} %</small>
+                    </span>
+                    <span className="b">
+                      <i style={{ width: `${p.criteres[k]}%` }} />
+                    </span>
+                    <span className="s">{p.criteres[k]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           {/* ---- L'action et la composition ---- */}
@@ -274,21 +303,6 @@ export function FenetreProduit({
               <span>Mise sur le marché estimée</span>
               <b>{p.delai}</b>
             </p>
-            <h4>Le score, critère par critère</h4>
-            <ul className="fp-criteres">
-              {CRITERES.map((c, k) => (
-                <li key={c.nom} title={p.notesCriteres?.[k]}>
-                  <span className="n">
-                    {c.nom}
-                    <small>{Math.round(c.poids * 100)} %</small>
-                  </span>
-                  <span className="b">
-                    <i style={{ width: `${p.criteres[k]}%` }} />
-                  </span>
-                  <span className="s">{p.criteres[k]}</span>
-                </li>
-              ))}
-            </ul>
             <h4>Les arômes</h4>
             <ul className="fp-aromes">
               {p.aromes.map((a) => (
