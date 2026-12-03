@@ -1184,7 +1184,7 @@ canvas {
 /* Retour de Flora (02/12) : les deux boutons qui font pivoter la vue d'ensemble d'un quart de tour. */
 .pivot {
   position: fixed;
-  z-index: 20;
+  z-index: 40;
   display: flex;
   gap: 8px;
 }
