@@ -5,8 +5,11 @@ import express, {
 } from 'express';
 import path from 'node:path';
 import pg from 'pg';
+import { createPgTrendCatalog } from './infrastructure/pgTrendCatalog.js';
+import { createPgTrendReader } from './infrastructure/pgTrendReader.js';
 import { createPgTubeCatalog } from './infrastructure/pgTubeCatalog.js';
 import { createPgTubeReader } from './infrastructure/pgTubeReader.js';
+import { createTrendsRouter } from './routes/trends.js';
 import { createTubesRouter } from './routes/tubes.js';
 
 // En dev, la configuration vient de api/.env ; en production, de l'hébergeur
@@ -39,6 +42,7 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use(createTubesRouter(createPgTubeReader(db), createPgTubeCatalog(db)));
+app.use(createTrendsRouter(createPgTrendReader(db), createPgTrendCatalog(db)));
 
 // Toute adresse /api inconnue suit le schéma Erreur ; les autres restent au front
 app.use('/api', (req, res) => {
