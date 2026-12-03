@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CRITERES,
   etiquette,
@@ -22,15 +22,22 @@ import './vol.css';
 
 // Copie pour la combinée (refonte du 01/12) de src/commun/FenetreProduit.tsx : sans « Retenir » (C3) et sans « Données
 // fictives » (C1) ; la 2D garde l'original. La vague 4 y mettra l'objet 3D du produit.
-// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit ») : à gauche les preuves, au centre le
-// produit, son score et la recommandation, à droite l'action et la composition. Les flèches passent au produit voisin
-// dans la liste en cours (le classement filtré). Échap ou la croix ferment.
+// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit ») : à gauche la tendance qui le porte,
+// la courbe de l'intérêt puis les preuves ; au centre le produit, son score et la recommandation ; à droite l'action et
+// la composition. Les flèches passent au produit voisin dans la liste en cours (le classement filtré). Échap ou la
+// croix ferment.
+// Retour du jury (03/12) : la courbe monte sous la tendance, pour être vue sans défiler ; les preuves suivent, 4 au
+// plus (les « Retenu » d'abord, puis par fiabilité), et un bouton déplie les autres. La liste revient repliée quand on
+// passe à un autre produit.
 // Données du pipeline (02/12) : une preuve qui a un lien l'ouvre dans un nouvel onglet ; « La concurrence » n'est plus
 // montrée quand elle est vide (l'équipe ne l'affiche plus) ; une ligne discrète dit ce qui est réel et ce qui est simulé.
 
 // L'origine des textes de l'IA : ils sont pré-calculés en local et figés dans cache/opportunities/ (ADR 0007).
 // À mettre à jour si le pipeline est relancé avec un autre modèle ou à une autre date.
 const CACHE_IA = { modele: 'qwen3:8b', date: '2 décembre 2026' };
+
+// Le nombre de preuves montrées avant le bouton « Voir les autres preuves ».
+const PREUVES_VISIBLES = 4;
 
 // La petite flèche qui signale un lien vers la source (ouvert dans un nouvel onglet).
 const IconeLien = () => (
@@ -80,6 +87,19 @@ export function FenetreProduit({
   const pal = palier(p.scoreOpportunite);
   const e = etiquette(p);
   const retenues = p.preuves.filter((x) => x.statut === 'Retenu');
+  // Les « Retenu » d'abord, puis par fiabilité décroissante.
+  const preuvesTriees = [...p.preuves].sort(
+    (a, b) =>
+      Number(b.statut === 'Retenu') - Number(a.statut === 'Retenu') ||
+      b.fiabilite - a.fiabilite,
+  );
+  // La liste dépliée vaut pour un produit : passer au voisin la remet repliée.
+  const [deplieePour, setDeplieePour] = useState<string | null>(null);
+  const depliee = deplieePour === p.id;
+  const autres = Math.max(0, preuvesTriees.length - PREUVES_VISIBLES);
+  const preuvesMontrees = depliee
+    ? preuvesTriees
+    : preuvesTriees.slice(0, PREUVES_VISIBLES);
   return (
     <div className={`fp-voile fp-3d ${etat}`} onClick={onFermer}>
       <div
@@ -151,18 +171,34 @@ export function FenetreProduit({
         </p>
 
         <div className="fp-grille">
-          {/* ---- Les preuves ---- */}
+          {/* ---- La tendance, l'intérêt et les preuves ---- */}
           <section
             className="fp-volet"
             tabIndex={0}
-            aria-label="Les preuves du produit (défile)"
+            aria-label="La tendance, l’intérêt et les preuves du produit (défile)"
           >
-            <h3>Les preuves</h3>
+            <h3>La tendance qui le porte</h3>
+            <ul className="fp-tendances">
+              {tendancesDe(p).map((t) => (
+                <li key={t.id}>
+                  <span className={`verdict ${t.verdict}`}>
+                    {MOT_VERDICT[t.verdict]}
+                  </span>
+                  <span>
+                    {t.nom}
+                    <small>confiance {Math.round(t.confiance * 100)} %</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <h4>L’intérêt, mesuré et prévu</h4>
+            <Courbe p={p} />
+            <h4>Les preuves</h4>
             <p className="fp-resume">
               {retenues.length} signaux retenus sur {p.preuves.length}
             </p>
-            <ul className="fp-preuves">
-              {p.preuves.map((x, k) => (
+            <ul className="fp-preuves" id={`fp-preuves-${p.id}`}>
+              {preuvesMontrees.map((x, k) => (
                 <li key={`${k}-${x.titre}`}>
                   <span className="t">
                     {x.lien ? (
@@ -190,22 +226,21 @@ export function FenetreProduit({
                 </li>
               ))}
             </ul>
-            <h4>La tendance qui le porte</h4>
-            <ul className="fp-tendances">
-              {tendancesDe(p).map((t) => (
-                <li key={t.id}>
-                  <span className={`verdict ${t.verdict}`}>
-                    {MOT_VERDICT[t.verdict]}
-                  </span>
-                  <span>
-                    {t.nom}
-                    <small>confiance {Math.round(t.confiance * 100)} %</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <h4>L’intérêt, mesuré et prévu</h4>
-            <Courbe p={p} />
+            {autres > 0 && (
+              <button
+                type="button"
+                className="fp-voir-preuves"
+                aria-expanded={depliee}
+                aria-controls={`fp-preuves-${p.id}`}
+                onClick={() => setDeplieePour(depliee ? null : p.id)}
+              >
+                {depliee
+                  ? 'Masquer'
+                  : autres === 1
+                    ? 'Voir l’autre preuve'
+                    : `Voir les ${autres} autres preuves`}
+              </button>
+            )}
           </section>
 
           {/* ---- Le produit ---- */}
