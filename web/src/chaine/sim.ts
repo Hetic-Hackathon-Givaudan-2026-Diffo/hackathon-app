@@ -302,7 +302,7 @@ export function* allerEnFile(
     const devant =
       force <= 0
         ? autres.find((a) => {
-            if (a === o) return false;
+            if (a === o || Math.abs(a.pos.y - o.pos.y) > 1) return false; // un autre étage (labos sur deux niveaux, 02/12)
             const rx = a.pos.x - o.pos.x,
               rz = a.pos.z - o.pos.z;
             const r = Math.hypot(rx, rz);

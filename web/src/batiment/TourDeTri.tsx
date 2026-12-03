@@ -1,10 +1,11 @@
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { ETAGES, type IdEtage } from '../donnees/fictives';
-import { DECOR, METIERS, nuance } from '../style/palette';
+import { METIERS, MONO, nuance } from '../style/palette';
 import { Chute } from './Conduit';
 import { Etage, Socle } from './Etage';
 import { MurDesDossiers } from './MurDesDossiers';
+import { RepereTour } from './RepereTour';
 import { TOUR_Z, type IdEtageTri, type Lieu } from './plan';
 import { Tuyau } from '../chaine/Rendu';
 import { LABOS } from '../donnees/fictives';
@@ -55,14 +56,14 @@ function Entonnoir({ position }: { position: THREE.Vector3 }) {
       <mesh position={[0, 0.45, 0]} rotation={[Math.PI, 0, 0]} castShadow>
         <coneGeometry args={[0.3, 0.38, 24, 1, true]} />
         <meshStandardMaterial
-          color="#8E99A3"
+          color={MONO.trait}
           roughness={0.85}
           side={THREE.DoubleSide}
         />
       </mesh>
       <mesh position={[0, 0.13, 0]} castShadow>
         <cylinderGeometry args={[0.035, 0.035, 0.26, 8]} />
-        <meshStandardMaterial color="#8E99A3" roughness={0.85} />
+        <meshStandardMaterial color={MONO.trait} roughness={0.85} />
       </mesh>
     </group>
   );
@@ -104,148 +105,160 @@ export function TourDeTri({
 
   return (
     <group>
-      <Socle
-        largeur={D.J.largeur - 0.4}
-        profondeur={D.J.profondeur - 0.4}
-        hauteur={D.J.y - 0.26 + 0.32}
-      />
+      <RepereTour>
+        <Socle
+          largeur={D.J.largeur - 0.4}
+          profondeur={D.J.profondeur - 0.4}
+          hauteur={D.J.y - 0.26 + 0.32}
+        />
 
-      <Etage
-        {...D.S}
-        couleur={COULEUR.sentinelles}
-        actif={lieu === 'sentinelles'}
-        cache={cache('sentinelles')}
-        onClick={() => allerA('sentinelles')}
-        etiquette={etiquette('sentinelles')}
-        montrer={ensemble}
-        survolable
-      >
-        {D.BUREAUX_S.map((x) => (
-          <Bureau
-            key={x}
-            x={x}
-            z={D.BUREAU_S_Z - TOUR_Z}
-            couleur={nuance(METIERS.sentinelle, 0.35)}
-          />
-        ))}
-      </Etage>
+        <Etage
+          {...D.S}
+          couleur={COULEUR.sentinelles}
+          actif={lieu === 'sentinelles'}
+          cache={cache('sentinelles')}
+          onClick={() => allerA('sentinelles')}
+          etiquette={etiquette('sentinelles')}
+          montrer={ensemble}
+          survolable
+        >
+          {D.BUREAUX_S.map((x) => (
+            <Bureau
+              key={x}
+              x={x}
+              z={D.BUREAU_S_Z - TOUR_Z}
+              couleur={nuance(METIERS.sentinelle, 0.35)}
+            />
+          ))}
+        </Etage>
 
-      <Etage
-        {...D.G}
-        couleur={COULEUR['garde-fous']}
-        actif={lieu === 'garde-fous'}
-        cache={cache('garde-fous')}
-        onClick={() => allerA('garde-fous')}
-        etiquette={etiquette('garde-fous')}
-        montrer={ensemble}
-        survolable
-      >
-        {/* le tapis roulant */}
-        <RoundedBox
-          args={[D.TAPIS.x1 - D.TAPIS.x0 + 0.6, 0.42, 0.62]}
-          radius={0.06}
-          position={[(D.TAPIS.x0 + D.TAPIS.x1) / 2, 0.21, D.TAPIS.z - TOUR_Z]}
-          castShadow
-          receiveShadow
+        <Etage
+          {...D.G}
+          couleur={COULEUR['garde-fous']}
+          actif={lieu === 'garde-fous'}
+          cache={cache('garde-fous')}
+          onClick={() => allerA('garde-fous')}
+          etiquette={etiquette('garde-fous')}
+          montrer={ensemble}
+          survolable
         >
-          <meshStandardMaterial color={DECOR.sombre} roughness={0.9} />
-        </RoundedBox>
-        <RoundedBox
-          args={[D.TAPIS.x1 - D.TAPIS.x0 + 0.5, 0.02, 0.5]}
-          radius={0.01}
-          position={[(D.TAPIS.x0 + D.TAPIS.x1) / 2, 0.425, D.TAPIS.z - TOUR_Z]}
-          receiveShadow
-        >
-          <meshStandardMaterial color="#56514C" roughness={1} />
-        </RoundedBox>
-        {/* la gouttière des rejets, le long du mur du fond */}
-        <RoundedBox
-          args={[D.GOUTTIERE.x0 - D.GOUTTIERE.x1, 0.12, 0.36]}
-          radius={0.03}
-          position={[
-            (D.GOUTTIERE.x0 + D.GOUTTIERE.x1) / 2,
-            0.36,
-            D.GOUTTIERE.z - TOUR_Z,
-          ]}
-          castShadow
-          receiveShadow
-        >
-          <meshStandardMaterial
-            color={nuance(METIERS.gardeFou, 0.3)}
-            roughness={0.95}
-          />
-        </RoundedBox>
-        {[0.24, -0.24].map((dz) => (
+          {/* le tapis roulant */}
           <RoundedBox
-            key={dz}
-            args={[D.GOUTTIERE.x0 - D.GOUTTIERE.x1, 0.14, 0.04]}
-            radius={0.015}
-            position={[
-              (D.GOUTTIERE.x0 + D.GOUTTIERE.x1) / 2,
-              0.45,
-              D.GOUTTIERE.z - TOUR_Z + dz * 0.75,
-            ]}
+            args={[D.TAPIS.x1 - D.TAPIS.x0 + 0.6, 0.42, 0.62]}
+            radius={0.06}
+            position={[(D.TAPIS.x0 + D.TAPIS.x1) / 2, 0.21, D.TAPIS.z - TOUR_Z]}
             castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={MONO.trait} roughness={0.9} />
+          </RoundedBox>
+          <RoundedBox
+            args={[D.TAPIS.x1 - D.TAPIS.x0 + 0.5, 0.02, 0.5]}
+            radius={0.01}
+            position={[
+              (D.TAPIS.x0 + D.TAPIS.x1) / 2,
+              0.425,
+              D.TAPIS.z - TOUR_Z,
+            ]}
+            receiveShadow
           >
             <meshStandardMaterial
-              color={nuance(METIERS.gardeFou, 0.15)}
+              color={nuance(MONO.trait, -0.25)}
+              roughness={1}
+            />
+          </RoundedBox>
+          {/* la gouttière des rejets, le long du mur du fond */}
+          <RoundedBox
+            args={[D.GOUTTIERE.x0 - D.GOUTTIERE.x1, 0.12, 0.36]}
+            radius={0.03}
+            position={[
+              (D.GOUTTIERE.x0 + D.GOUTTIERE.x1) / 2,
+              0.36,
+              D.GOUTTIERE.z - TOUR_Z,
+            ]}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial
+              color={nuance(METIERS.gardeFou, 0.3)}
               roughness={0.95}
             />
           </RoundedBox>
-        ))}
-        {/* l'arrivée de la chute des Sentinelles et le départ vers les Juges */}
-        <mesh
-          position={local(D.CHUTE_GJ.x, D.CHUTE_GJ.z)}
-          rotation={[-Math.PI / 2, 0, 0]}
+          {[0.24, -0.24].map((dz) => (
+            <RoundedBox
+              key={dz}
+              args={[D.GOUTTIERE.x0 - D.GOUTTIERE.x1, 0.14, 0.04]}
+              radius={0.015}
+              position={[
+                (D.GOUTTIERE.x0 + D.GOUTTIERE.x1) / 2,
+                0.45,
+                D.GOUTTIERE.z - TOUR_Z + dz * 0.75,
+              ]}
+              castShadow
+            >
+              <meshStandardMaterial
+                color={nuance(METIERS.gardeFou, 0.15)}
+                roughness={0.95}
+              />
+            </RoundedBox>
+          ))}
+          {/* l'arrivée de la chute des Sentinelles et le départ vers les Juges */}
+          <mesh
+            position={local(D.CHUTE_GJ.x, D.CHUTE_GJ.z)}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <ringGeometry args={[0.2, 0.32, 24]} />
+            <meshStandardMaterial color={MONO.trait} roughness={0.9} />
+          </mesh>
+        </Etage>
+
+        <Etage
+          {...D.J}
+          couleur={COULEUR.juges}
+          actif={lieu === 'juges'}
+          onClick={() => allerA('juges')}
+          etiquette={etiquette('juges')}
+          montrer={ensemble}
+          survolable
         >
-          <ringGeometry args={[0.2, 0.32, 24]} />
-          <meshStandardMaterial color="#8E99A3" roughness={0.9} />
-        </mesh>
-      </Etage>
+          <Bureau
+            x={D.TRIBUNE.x}
+            z={D.TRIBUNE.z - TOUR_Z}
+            largeur={D.TRIBUNE.largeur - 0.4}
+            couleur={nuance(METIERS.juge, 0.3)}
+          />
+          <MurDesDossiers
+            profondeur={D.J.profondeur}
+            etiquettes={lieu === 'juges'}
+          />
+        </Etage>
+        <Entonnoir position={D.SORTIES_J.present.bouche} />
+        <Entonnoir position={D.SORTIES_J.futur.bouche} />
+        <Entonnoir position={D.SORTIES_J.buzz.bouche} />
 
-      <Etage
-        {...D.J}
-        couleur={COULEUR.juges}
-        actif={lieu === 'juges'}
-        onClick={() => allerA('juges')}
-        etiquette={etiquette('juges')}
-        montrer={ensemble}
-        survolable
-      >
-        <Bureau
-          x={D.TRIBUNE.x}
-          z={D.TRIBUNE.z - TOUR_Z}
-          largeur={D.TRIBUNE.largeur - 0.4}
-          couleur={nuance(METIERS.juge, 0.3)}
-        />
-        <MurDesDossiers
-          profondeur={D.J.profondeur}
-          etiquettes={lieu === 'juges'}
-        />
-      </Etage>
-      <Entonnoir position={D.SORTIES_J.present.bouche} />
-      <Entonnoir position={D.SORTIES_J.futur.bouche} />
-      <Entonnoir position={D.SORTIES_J.buzz.bouche} />
-
-      {/* les chutes de verre entre les étages, et les tuyaux vers les labos et la benne */}
-      {!cache('sentinelles') && (
+        {/* les chutes de verre entre les étages */}
+        {!cache('sentinelles') && (
+          <Chute
+            x={D.CHUTE_SG.x}
+            z={D.CHUTE_SG.z}
+            bas={D.G.y + 0.42}
+            haut={D.S.y + 0.4}
+          />
+        )}
         <Chute
-          x={D.CHUTE_SG.x}
-          z={D.CHUTE_SG.z}
-          bas={D.G.y + 0.42}
-          haut={D.S.y + 0.4}
+          x={D.CHUTE_GJ.x}
+          z={D.CHUTE_GJ.z}
+          bas={D.J.y + 0.15}
+          haut={D.G.y + 0.05}
         />
-      )}
-      <Chute
-        x={D.CHUTE_GJ.x}
-        z={D.CHUTE_GJ.z}
-        bas={D.J.y + 0.15}
-        haut={D.G.y + 0.05}
-      />
+      </RepereTour>
+      {/* les tuyaux vers les labos et la benne, dans le repère du monde */}
       <Tuyau courbe={D.TUYAU_REJET} />
       <Tuyau courbe={D.TUYAU_PATISSERIE} />
       <Tuyau courbe={D.TUYAU_VERS_CONDUITE} />
       <Tuyau courbe={D.CONDUITE} />
+      <Tuyau courbe={D.MONTEE} />
+      <Tuyau courbe={D.CONDUITE_HAUT} />
       {LABOS_DESSERVIS.map((l) => (
         <Tuyau key={l} courbe={D.descente(l)} rayon={0.14} />
       ))}

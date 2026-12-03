@@ -4,13 +4,13 @@ import { Html, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { TENDANCES, type Tendance } from '../donnees/fictives';
 import { Embleme } from '../emblemes/Embleme';
-import { monde } from '../chaine/programmes';
+import { couleurDeTendance, monde } from '../chaine/programmes';
 import { couleurBlouse, DECOR, VERDICT } from '../style/palette';
 import { Verre } from '../labo/Verrerie';
 import { MOT_VERDICT, nombre } from '../ui/mots';
 
 // Le mur des Juges (revue.md, point 1) : le verdict se rend par tendance, pas par paquet.
-// Un dossier par tendance : une éprouvette remplie jusqu'à sa confiance, à la couleur de son verdict,
+// Un dossier par tendance : une éprouvette remplie jusqu'à sa confiance, à la couleur du segment de la tendance (gris pour un buzz),
 // bouchée par l'emblème de la tendance. Chaque preuve versée au dossier le fait réagir.
 // Le buzz garde ses bulles, pour rester lisible sans la couleur (D13, point 6).
 
@@ -74,7 +74,7 @@ function Dossier({
     });
   });
 
-  const couleur = VERDICT[t.verdict];
+  const couleur = couleurDeTendance(t);
   return (
     <group position={[x, y, 0]}>
       <group ref={groupe}>
@@ -121,7 +121,9 @@ function Dossier({
             <strong>{t.nom}</strong>
             <span
               className="mot-verdict"
-              style={{ color: t.verdict === 'buzz' ? '#B85A12' : couleur }}
+              style={{
+                color: t.verdict === 'buzz' ? '#B85A12' : VERDICT[t.verdict],
+              }}
             >
               {MOT_VERDICT[t.verdict]}, {Math.round(t.confiance * 100)} %
             </span>

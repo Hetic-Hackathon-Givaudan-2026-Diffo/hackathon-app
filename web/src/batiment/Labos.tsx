@@ -16,7 +16,7 @@ import { Bac } from '../chaine/Rendu';
 import * as D from '../chaine/disposition';
 import { EmblemeDeLabo } from '../emblemes/labos';
 import { nuance, VERDICT } from '../style/palette';
-import { EMPLACEMENTS, X_LABO, type Lieu } from './plan';
+import { EMPLACEMENTS, X_LABO, Y_LABO, Z_LABOS, type Lieu } from './plan';
 
 // React Three Fiber 9 ne fournit plus GroupProps : on le tire de ThreeElements.
 type GroupProps = ThreeElements['group'];
@@ -169,7 +169,7 @@ export function LaboPresent({
       }}
       onPointerOut={() => onSurvol(false)}
     >
-      <group position={[X_LABO[id], 0, 0]}>
+      <group position={[X_LABO[id], Y_LABO[id], Z_LABOS]}>
         <Salle etagereMurale couleurMur={l.couleur} />
         <Enseigne labo={id} position={[-0.7, 3.12, -2.92]} />
         <Cadre allume={survol && !actif && !eteint} couleur={l.couleur} />

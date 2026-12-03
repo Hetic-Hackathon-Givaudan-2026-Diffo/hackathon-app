@@ -6,7 +6,7 @@ import { formeDe } from '../donnees/fictives';
 import { GEOMETRIES } from '../chaine/formes';
 import { hasard, type Monde } from '../chaine/sim';
 import * as D from '../chaine/disposition';
-import { DECOR, ENCRE, METIERS, nuance } from '../style/palette';
+import { ENCRE, METIERS, MONO, nuance } from '../style/palette';
 import type { Lieu } from './plan';
 
 // La mine des données (v2, retours de l'équipe du 13/11) : une seule source visible, d'où sort toute la donnée.
@@ -15,10 +15,11 @@ import type { Lieu } from './plan';
 // boîte Open Food Facts, journal plié pour la presse, pièce pour la Banque mondiale et la FAO). Au-dessus de chaque
 // veine, sa forme en grand, à l'encre : c'est elle qui apprend le code. Les rails sortent par le portail de gauche.
 
-const ROCHE = '#B49C80';
-const ROCHE_SOMBRE = '#8F7A63';
-const COLLINE = '#BFA98B';
-const BOIS = DECOR.boisFonce;
+// Retour de Flora (02/12) : la mine est monochrome, dans la couleur de base, et fonce au survol.
+const ROCHE = MONO.base;
+const ROCHE_SOMBRE = MONO.fonce;
+const COLLINE = MONO.clair;
+const BOIS = MONO.trait;
 const cx = (D.MINE.x0 + D.MINE.x1) / 2;
 const largeur = D.MINE.x1 - D.MINE.x0;
 const profondeurGalerie = D.MINE.zAvant - D.MINE.zFond;
@@ -29,11 +30,13 @@ function Veine({
   court,
   graine,
   etiquette,
+  f,
 }: {
   x: number;
   court: string;
   graine: number;
   etiquette: boolean;
+  f: number;
 }) {
   const forme = formeDe(court);
   const incrustes = useMemo(() => {
@@ -56,7 +59,7 @@ function Veine({
         position={[x, D.SOL + 0.98, D.MINE.zFond + 0.03]}
         receiveShadow
       >
-        <meshStandardMaterial color={ROCHE_SOMBRE} roughness={1} />
+        <meshStandardMaterial color={nuance(ROCHE_SOMBRE, f)} roughness={1} />
       </RoundedBox>
       {incrustes.map((c, i) => (
         <mesh
@@ -67,7 +70,7 @@ function Veine({
           scale={c.e}
           castShadow
         >
-          <meshStandardMaterial color="#F1E8D8" roughness={0.85} />
+          <meshStandardMaterial color={MONO.clair} roughness={0.85} />
         </mesh>
       ))}
       {/* la forme de la source, en grand, au-dessus de la veine */}
@@ -84,9 +87,9 @@ function Veine({
       <mesh position={[x, D.SOL + 1.95, D.MINE.zFond + 0.55]}>
         <sphereGeometry args={[0.07, 14, 10]} />
         <meshStandardMaterial
-          color="#FFE7A8"
-          emissive="#FFD27A"
-          emissiveIntensity={1.1}
+          color={MONO.clair}
+          emissive={MONO.clair}
+          emissiveIntensity={0.5}
           roughness={0.6}
         />
       </mesh>
@@ -122,7 +125,10 @@ function Rails() {
             {[-0.17, 0.17].map((z) => (
               <mesh key={z} position={[0, 0.06, z]} castShadow receiveShadow>
                 <boxGeometry args={[l + 0.08, 0.04, 0.04]} />
-                <meshStandardMaterial color="#7E8A94" roughness={0.6} />
+                <meshStandardMaterial
+                  color={nuance(MONO.trait, -0.15)}
+                  roughness={0.6}
+                />
               </mesh>
             ))}
             {Array.from({ length: n }, (_, k) => (
@@ -202,7 +208,7 @@ export function Wagonnets({ m }: { m: Monde }) {
               raycast={rien}
             >
               <cylinderGeometry args={[0.05, 0.05, 0.03, 12]} />
-              <meshStandardMaterial color={DECOR.sombre} roughness={0.8} />
+              <meshStandardMaterial color={MONO.trait} roughness={0.8} />
             </mesh>
           ))}
         </group>
@@ -226,6 +232,8 @@ export function Mine({
   const zPortail = D.PORTAIL.z;
   const zMurs = (D.MINE.zFond + D.MINE.zAvant) / 2;
   const hMur = 2.4;
+  const f = survol && lieu !== 'mine' ? MONO.survol : 0;
+  const t = (c: string) => nuance(c, f);
   return (
     <group
       onPointerOver={(e) => {
@@ -238,188 +246,200 @@ export function Mine({
         if (lieu !== 'mine') onClic();
       }}
     >
-      {/* le sol de la galerie */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[cx, D.SOL + 0.005, zMurs]}
-        receiveShadow
+      {/* La mine pivotée (02/12) : le décor reste écrit dans son repère d'origine, ce groupe le place (disposition.ts, mondeMine). */}
+      <group
+        position={[...D.REPERE_MINE.position]}
+        rotation={[0, D.ROT_TOUR, 0]}
       >
-        <planeGeometry args={[largeur, profondeurGalerie]} />
-        <meshStandardMaterial color="#C4AE90" roughness={1} />
-      </mesh>
-      {/* le massif : le fond de la galerie, et la colline par-dessus */}
-      <RoundedBox
-        args={[largeur + 0.6, 3.2, 2.4]}
-        radius={0.3}
-        position={[cx, D.SOL + 1.6, D.MINE.zFond - 1.2]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={ROCHE} roughness={1} />
-      </RoundedBox>
-      {(
-        [
-          [-3, 2.9, 2.3, 0.55],
-          [0.6, 3.1, 2.8, 0.6],
-          [3.6, 2.8, 2.0, 0.5],
-        ] as const
-      ).map(([dx, y, r, sy], i) => (
-        <mesh
-          key={i}
-          position={[cx + dx, D.SOL + y, D.MINE.zFond - 1.5]}
-          scale={[1, sy, 0.75]}
-          castShadow
-          receiveShadow
-        >
-          <sphereGeometry args={[r, 32, 20]} />
-          <meshStandardMaterial
-            color={i % 2 ? COLLINE : nuance(COLLINE, -0.05)}
-            roughness={1}
-          />
-        </mesh>
-      ))}
-      {/* le mur de gauche, percé du portail des rails ; le mur de droite, plein */}
-      <RoundedBox
-        args={[0.7, hMur, zPortail - 0.55 - D.MINE.zFond]}
-        radius={0.15}
-        position={[
-          D.MINE.x0,
-          D.SOL + hMur / 2,
-          (D.MINE.zFond + zPortail - 0.55) / 2,
-        ]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={ROCHE} roughness={1} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.7, hMur, D.MINE.zAvant - zPortail - 0.55]}
-        radius={0.15}
-        position={[
-          D.MINE.x0,
-          D.SOL + hMur / 2,
-          (D.MINE.zAvant + zPortail + 0.55) / 2,
-        ]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={ROCHE} roughness={1} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.7, hMur - 1.3, 1.2]}
-        radius={0.12}
-        position={[D.MINE.x0, D.SOL + 1.3 + (hMur - 1.3) / 2, zPortail]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={ROCHE} roughness={1} />
-      </RoundedBox>
-      {/* le boisage du portail */}
-      {[-0.52, 0.52].map((dz) => (
-        <mesh
-          key={dz}
-          position={[D.MINE.x0 - 0.38, D.SOL + 0.66, zPortail + dz]}
-          castShadow
-        >
-          <boxGeometry args={[0.14, 1.32, 0.14]} />
-          <meshStandardMaterial color={BOIS} roughness={0.95} />
-        </mesh>
-      ))}
-      <mesh position={[D.MINE.x0 - 0.38, D.SOL + 1.36, zPortail]} castShadow>
-        <boxGeometry args={[0.16, 0.16, 1.3]} />
-        <meshStandardMaterial color={BOIS} roughness={0.95} />
-      </mesh>
-      <RoundedBox
-        args={[0.7, hMur, D.MINE.zAvant - D.MINE.zFond]}
-        radius={0.15}
-        position={[D.MINE.x1, D.SOL + hMur / 2, zMurs]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={ROCHE} roughness={1} />
-      </RoundedBox>
-      {/* le boisage de la galerie : des poteaux entre les veines, une poutre au-dessus */}
-      {[
-        ...D.VEINES.map((b) => b.x - 0.65),
-        D.VEINES[D.VEINES.length - 1].x + 0.65,
-      ].map((x) => (
-        <mesh
-          key={x}
-          position={[x, D.SOL + 1.2, D.MINE.zFond + 0.18]}
-          castShadow
-        >
-          <boxGeometry args={[0.14, 2.4, 0.14]} />
-          <meshStandardMaterial color={BOIS} roughness={0.95} />
-        </mesh>
-      ))}
-      <mesh
-        position={[cx - 0.25, D.SOL + 2.42, D.MINE.zFond + 0.18]}
-        castShadow
-      >
-        <boxGeometry args={[largeur - 0.6, 0.16, 0.16]} />
-        <meshStandardMaterial color={BOIS} roughness={0.95} />
-      </mesh>
-      {D.VEINES.map((b, i) => (
-        <Veine
-          key={b.court}
-          x={b.x}
-          court={b.court}
-          graine={1300 + i * 17}
-          etiquette={etiquettes}
-        />
-      ))}
-      {/* la galerie des réseaux sociaux, condamnée */}
-      <group position={[D.GALERIE_CONDAMNEE.x, D.SOL, D.MINE.zFond + 0.05]}>
-        <RoundedBox
-          args={[D.GALERIE_CONDAMNEE.largeur, 1.55, 0.06]}
-          radius={0.05}
-          position={[0, 0.8, 0]}
-        >
-          <meshStandardMaterial color={DECOR.sombre} roughness={1} />
-        </RoundedBox>
-        {[0.62, -0.62].map((a) => (
+        <group position={[-D.REPERE_MINE.centre.x, 0, -D.REPERE_MINE.centre.z]}>
+          {/* le sol de la galerie */}
           <mesh
-            key={a}
-            position={[0, 0.8, 0.08]}
-            rotation={[0, 0, a]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[cx, D.SOL + 0.005, zMurs]}
+            receiveShadow
+          >
+            <planeGeometry args={[largeur, profondeurGalerie]} />
+            <meshStandardMaterial color={t(MONO.clair)} roughness={1} />
+          </mesh>
+          {/* le massif : le fond de la galerie, et la colline par-dessus */}
+          <RoundedBox
+            args={[largeur + 0.6, 3.2, 2.4]}
+            radius={0.3}
+            position={[cx, D.SOL + 1.6, D.MINE.zFond - 1.2]}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={t(ROCHE)} roughness={1} />
+          </RoundedBox>
+          {(
+            [
+              [-3, 2.9, 2.3, 0.55],
+              [0.6, 3.1, 2.8, 0.6],
+              [3.6, 2.8, 2.0, 0.5],
+            ] as const
+          ).map(([dx, y, r, sy], i) => (
+            <mesh
+              key={i}
+              position={[cx + dx, D.SOL + y, D.MINE.zFond - 1.5]}
+              scale={[1, sy, 0.75]}
+              castShadow
+              receiveShadow
+            >
+              <sphereGeometry args={[r, 32, 20]} />
+              <meshStandardMaterial
+                color={t(i % 2 ? COLLINE : nuance(COLLINE, -0.05))}
+                roughness={1}
+              />
+            </mesh>
+          ))}
+          {/* le mur de gauche, percé du portail des rails ; le mur de droite, plein */}
+          <RoundedBox
+            args={[0.7, hMur, zPortail - 0.55 - D.MINE.zFond]}
+            radius={0.15}
+            position={[
+              D.MINE.x0,
+              D.SOL + hMur / 2,
+              (D.MINE.zFond + zPortail - 0.55) / 2,
+            ]}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={t(ROCHE)} roughness={1} />
+          </RoundedBox>
+          <RoundedBox
+            args={[0.7, hMur, D.MINE.zAvant - zPortail - 0.55]}
+            radius={0.15}
+            position={[
+              D.MINE.x0,
+              D.SOL + hMur / 2,
+              (D.MINE.zAvant + zPortail + 0.55) / 2,
+            ]}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={t(ROCHE)} roughness={1} />
+          </RoundedBox>
+          <RoundedBox
+            args={[0.7, hMur - 1.3, 1.2]}
+            radius={0.12}
+            position={[D.MINE.x0, D.SOL + 1.3 + (hMur - 1.3) / 2, zPortail]}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={t(ROCHE)} roughness={1} />
+          </RoundedBox>
+          {/* le boisage du portail */}
+          {[-0.52, 0.52].map((dz) => (
+            <mesh
+              key={dz}
+              position={[D.MINE.x0 - 0.38, D.SOL + 0.66, zPortail + dz]}
+              castShadow
+            >
+              <boxGeometry args={[0.14, 1.32, 0.14]} />
+              <meshStandardMaterial color={t(BOIS)} roughness={0.95} />
+            </mesh>
+          ))}
+          <mesh
+            position={[D.MINE.x0 - 0.38, D.SOL + 1.36, zPortail]}
             castShadow
           >
-            <boxGeometry args={[1.25, 0.14, 0.05]} />
-            <meshStandardMaterial color={DECOR.bois} roughness={0.95} />
+            <boxGeometry args={[0.16, 0.16, 1.3]} />
+            <meshStandardMaterial color={t(BOIS)} roughness={0.95} />
           </mesh>
-        ))}
-        {etiquettes && (
-          <Html
-            position={[0, 2.1, 0.3]}
-            center
-            className="etiquette-poste"
-            zIndexRange={[10, 0]}
+          <RoundedBox
+            args={[0.7, hMur, D.MINE.zAvant - D.MINE.zFond]}
+            radius={0.15}
+            position={[D.MINE.x1, D.SOL + hMur / 2, zMurs]}
+            castShadow
+            receiveShadow
           >
-            <span className="etiquette-sur">Galerie condamnée</span>
-            <strong>Réseaux sociaux non ouverts</strong>
-            <span className="etiquette-sur">
-              TikTok, Instagram, Reddit : on n'y creuse pas
-            </span>
-          </Html>
-        )}
+            <meshStandardMaterial color={t(ROCHE)} roughness={1} />
+          </RoundedBox>
+          {/* le boisage de la galerie : des poteaux entre les veines, une poutre au-dessus */}
+          {[
+            ...D.VEINES.map((b) => b.x - 0.65),
+            D.VEINES[D.VEINES.length - 1].x + 0.65,
+          ].map((x) => (
+            <mesh
+              key={x}
+              position={[x, D.SOL + 1.2, D.MINE.zFond + 0.18]}
+              castShadow
+            >
+              <boxGeometry args={[0.14, 2.4, 0.14]} />
+              <meshStandardMaterial color={t(BOIS)} roughness={0.95} />
+            </mesh>
+          ))}
+          <mesh
+            position={[cx - 0.25, D.SOL + 2.42, D.MINE.zFond + 0.18]}
+            castShadow
+          >
+            <boxGeometry args={[largeur - 0.6, 0.16, 0.16]} />
+            <meshStandardMaterial color={t(BOIS)} roughness={0.95} />
+          </mesh>
+          {D.VEINES.map((b, i) => (
+            <Veine
+              key={b.court}
+              x={b.x}
+              court={b.court}
+              graine={1300 + i * 17}
+              etiquette={etiquettes}
+              f={f}
+            />
+          ))}
+          {/* la galerie des réseaux sociaux, condamnée */}
+          <group position={[D.GALERIE_CONDAMNEE.x, D.SOL, D.MINE.zFond + 0.05]}>
+            <RoundedBox
+              args={[D.GALERIE_CONDAMNEE.largeur, 1.55, 0.06]}
+              radius={0.05}
+              position={[0, 0.8, 0]}
+            >
+              <meshStandardMaterial color={t(MONO.trait)} roughness={1} />
+            </RoundedBox>
+            {[0.62, -0.62].map((a) => (
+              <mesh
+                key={a}
+                position={[0, 0.8, 0.08]}
+                rotation={[0, 0, a]}
+                castShadow
+              >
+                <boxGeometry args={[1.25, 0.14, 0.05]} />
+                <meshStandardMaterial color={t(BOIS)} roughness={0.95} />
+              </mesh>
+            ))}
+            {etiquettes && (
+              <Html
+                position={[0, 2.1, 0.3]}
+                center
+                className="etiquette-poste"
+                zIndexRange={[10, 0]}
+              >
+                <span className="etiquette-sur">Galerie condamnée</span>
+                <strong>Réseaux sociaux non ouverts</strong>
+                <span className="etiquette-sur">
+                  TikTok, Instagram, Reddit : on n'y creuse pas
+                </span>
+              </Html>
+            )}
+          </group>
+          {lieu === 'ensemble' && cartouches && (
+            <Html
+              position={[cx, 0, D.MINE.zAvant + 0.9]}
+              className="etiquette-etage centre"
+              zIndexRange={[10, 0]}
+            >
+              <span
+                className="pastille"
+                style={{ background: METIERS.collecteur }}
+              />
+              <span>
+                <strong>1 · Les signaux</strong>
+                <span>12 400 par jour</span>
+              </span>
+            </Html>
+          )}
+        </group>
       </group>
       <Rails />
-      {lieu === 'ensemble' && cartouches && (
-        <Html
-          position={[cx, 0, D.MINE.zAvant + 0.9]}
-          className="etiquette-etage centre"
-          zIndexRange={[10, 0]}
-        >
-          <span
-            className="pastille"
-            style={{ background: METIERS.collecteur }}
-          />
-          <span>
-            <strong>1 · Les signaux</strong>
-            <span>12 400 par jour</span>
-          </span>
-        </Html>
-      )}
     </group>
   );
 }

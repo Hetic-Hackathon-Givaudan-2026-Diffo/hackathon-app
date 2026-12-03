@@ -8,7 +8,7 @@ body,
   height: 100%;
 }
 body {
-  background: #ead9c6;
+  background: #fbf8f5;
   color: var(--encre);
   font-family: var(--texte);
   overflow: hidden;
@@ -1188,4 +1188,26 @@ canvas {
    masquées, pour qu'aucune pastille ne transparaisse à travers le flou. */
 .scene-sans-html > div:not(:first-child) {
   display: none !important;
+}
+
+/* Retour de Flora (02/12) : les deux boutons qui font pivoter la vue d'ensemble d'un quart de tour. */
+.pivot {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+.pivot button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.pivot button:hover {
+  background: #f3f1ee;
 }
