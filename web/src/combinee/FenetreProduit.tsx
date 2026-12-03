@@ -40,6 +40,8 @@ const RECHERCHE: Record<string, (q: string[]) => string> = {
     `https://news.google.com/search?hl=fr&gl=FR&ceid=FR:fr&q=${e_(q.join(' '))}`,
   'Banque mondiale': () =>
     'https://www.worldbank.org/en/research/commodity-markets',
+  YouTube: (q) =>
+    `https://www.youtube.com/results?search_query=${e_(q.join(' '))}`,
 };
 RECHERCHE['Presse agroalimentaire'] = RECHERCHE.Presse;
 const lienPreuve = (x: Preuve, q: string[]) =>
