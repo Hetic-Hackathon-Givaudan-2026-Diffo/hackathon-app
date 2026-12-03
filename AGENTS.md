@@ -26,7 +26,7 @@ API Express et front Vite en TypeScript, avec une usine en 3D (React Three Fiber
 - Les tendances viennent de données réelles (Google Trends, GDELT, YouTube), traitées à l'avance par le pipeline de la Data (ia/pipeline/). Le catalogue d'arômes est simulé. Chaque écran le dit.
 - Un verdict (durable, à confirmer ou buzz) est affiché en texte, avec au moins une raison.
 - Tout texte produit par l'IA porte la mention « Rédigé par une IA ».
-- Polices : Atkinson Hyperlegible Next et Familjen Grotesk, installées par npm. Exception : Anton (licence OFL), dans `web/src/assets/`, sert uniquement à l'enseigne 3D. Aucune autre.
+- Polices : Atkinson Hyperlegible Next et Familjen Grotesk, installées par npm ; Barlow Condensed, Barlow Semi Condensed et Inter, installées par npm, pour la seule étagère de la maquette (ADR 0009). Exception : Anton (licence OFL), dans `web/src/assets/`, sert uniquement à l'enseigne 3D. Aucune autre.
 - Interface : ni emoji, ni tiret cadratin.
 
 ## Décisions
