@@ -6,18 +6,29 @@ import { Color } from 'three';
 // - les uniformes des agents du tri, en couleurs franches ;
 // - les blouses des chimistes (une par tendance), en pastels.
 
+// Retour de Flora (02/12) : seuls les labos, leurs chimistes et les signaux sont en couleur. La tour, la mine,
+// leurs machines et leurs agents sont dans une seule couleur de base, plus foncée au survol (MONO.survol).
+export const MONO = {
+  clair: '#F4F0EB',
+  base: '#E4DED7',
+  fonce: '#CBC3B9',
+  trait: '#A9A096',
+  survol: -0.1,
+} as const;
+
 export const DECOR = {
-  fond: '#EAD9C6',
-  sol: '#F0E4D1',
-  solAlterne: '#DEC8AA',
-  solBord: '#C9AD8C',
+  fond: '#FBF8F5',
+  // 02/12 : le carrelage, le mobilier des labos et la peau des personnages passent dans la couleur de base.
+  sol: MONO.clair,
+  solAlterne: '#ECE7E1',
+  solBord: '#DDD7D0',
   mur: '#A9C6E3',
   murBord: '#8FAFD0',
-  bois: '#C99E74',
-  boisFonce: '#A27A57',
-  meuble: '#DFA99E',
-  meubleClair: '#EBC3BA',
-  peau: '#EFD3AC',
+  bois: MONO.fonce,
+  boisFonce: MONO.trait,
+  meuble: MONO.base,
+  meubleClair: MONO.clair,
+  peau: MONO.clair,
   joue: '#E8A3A0',
   oeil: '#2B2420',
   sombre: '#3A3633',
@@ -32,10 +43,10 @@ export const VERDICT = {
 } as const;
 
 export const METIERS = {
-  collecteur: '#9A6B4B',
-  sentinelle: '#6FA8DC',
-  gardeFou: '#8E7CC3',
-  juge: '#E2B93B',
+  collecteur: MONO.fonce,
+  sentinelle: MONO.fonce,
+  gardeFou: MONO.fonce,
+  juge: MONO.fonce,
 } as const;
 
 export const BLOUSES = [

@@ -1,12 +1,14 @@
 import { useMemo } from 'react';
+import { Y_ETAGE_LABO } from '../batiment/plan';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { BLOUSES, DECOR, nuance } from '../style/palette';
+import { BLOUSES, DECOR, MONO, nuance } from '../style/palette';
 
 // Une pièce de la maquette, vue en coupe : un sol épais et deux murs, comme une maison de poupée.
+// Retour de Flora (02/12) : les murs montent jusqu'au plancher de l'étage du dessus, sans jour entre les étages.
 const L = 7.2,
   P = 5.6,
-  HM = 3.0;
+  HM = Y_ETAGE_LABO - 0.32 + 0.1;
 const CARREAU = 0.6;
 
 // Carrelage en damier, dessiné une fois (joints compris) puis répété sur le sol.
@@ -15,7 +17,7 @@ function useDamier() {
     const c = document.createElement('canvas');
     c.width = c.height = 256;
     const g = c.getContext('2d')!;
-    g.fillStyle = '#CDB79A';
+    g.fillStyle = MONO.base;
     g.fillRect(0, 0, 256, 256);
     const joint = 5;
     [
@@ -171,29 +173,6 @@ export function Salle({
           </group>
         </group>
       )}
-
-      {/* une fenêtre sur le mur de gauche, d'où vient la lumière */}
-      <group
-        position={[-L / 2 + 0.27, 1.55, -1.3]}
-        rotation={[0, Math.PI / 2, 0]}
-      >
-        <RoundedBox args={[1.7, 1.3, 0.05]} radius={0.04}>
-          <meshStandardMaterial
-            color="#F6E9D3"
-            roughness={1}
-            emissive="#F6E9D3"
-            emissiveIntensity={0.35}
-          />
-        </RoundedBox>
-        <mesh position={[0, 0, 0.03]}>
-          <boxGeometry args={[0.06, 1.3, 0.03]} />
-          <meshStandardMaterial color={DECOR.murBord} roughness={1} />
-        </mesh>
-        <mesh position={[0, 0, 0.03]}>
-          <boxGeometry args={[1.7, 0.06, 0.03]} />
-          <meshStandardMaterial color={DECOR.murBord} roughness={1} />
-        </mesh>
-      </group>
     </group>
   );
 }

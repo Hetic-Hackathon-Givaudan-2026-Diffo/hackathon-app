@@ -7,12 +7,15 @@ import {
   Lightformer,
   SoftShadows,
 } from '@react-three/drei';
-import { LABOS, type IdLaboPresent } from '../../donnees/fictives';
+import { type IdLaboPresent } from '../../donnees/fictives';
 import { Batiment, type Depuis } from './Batiment';
 import {
   cadrage,
   directionVue,
+  USINE,
   X_LABO,
+  Y_LABO,
+  Z_LABOS,
   distanceSuivi,
   estLaboPresent,
   posteProduit,
@@ -43,7 +46,9 @@ export const zoomDeDistance = (distance: number, hauteur: number) =>
 
 // L'angle de la vue d'ensemble, en degrés : à peu près isométrique (35° d'élévation, 30° d'azimut). On l'ajuste sans toucher
 // au code par l'adresse : ?azimut=30&elevation=35.
-const ANGLE_DEFAUT = { azimut: 30, elevation: 35 };
+// 02/12 : élévation abaissée à 22° pour voir l'intérieur des labos du rez-de-chaussée sous ceux de l'étage.
+// Retour de Flora (02/12) : 42° d'azimut, l'angle de sa capture, d'où l'enseigne « Trend Lab » se lit.
+const ANGLE_DEFAUT = { azimut: 42, elevation: 22 };
 function angleVue() {
   const q = new URLSearchParams(window.location.search);
   const lire = (nom: string, defaut: number, min: number, max: number) => {
@@ -66,13 +71,49 @@ function directionAngle(azimut: number, elevation: number) {
   );
 }
 // La boîte d'un labo (la même que celle du survol, Labos.tsx) ; on y ajoute de quoi loger le titre et la pastille au-dessus.
-const BOITE_LABO = {
-  l: 7.6,
-  h: 4.4 + 1.4,
-  p: 6.0,
-  y: (4.4 + 1.4) / 2,
-  z: -0.4,
-};
+// Retour de Flora (02/12) : la vue d'ensemble pivote autour du centre de l'usine (glisser, ou les boutons quart de tour).
+// Le zoom est celui où l'usine entière tient à l'écran sous l'angle courant.
+function emprise(azimut: number, elevation: number) {
+  const dir = directionAngle(azimut, elevation);
+  const droite = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+  const haut = dir.clone().cross(droite).normalize();
+  let x0 = Infinity,
+    x1 = -Infinity,
+    y0 = Infinity,
+    y1 = -Infinity;
+  const c = new THREE.Vector3();
+  for (const b of USINE)
+    for (let i = 0; i < 8; i++) {
+      c.set(i & 1 ? b.x1 : b.x0, i & 2 ? b.y1 : b.y0, i & 4 ? b.z1 : b.z0);
+      const x = c.dot(droite),
+        y = c.dot(haut);
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+    }
+  // Le centre de l'emprise à l'écran (dans le plan de la caméra) : la vue y vise, l'usine reste centrée en tournant.
+  const centre = droite
+    .multiplyScalar((x0 + x1) / 2)
+    .addScaledVector(haut, (y0 + y1) / 2);
+  return { l: x1 - x0, h: y1 - y0, centre };
+}
+const SENSIBILITE = 0.35; // degrés par pixel glissé
+const PAS_ROTATION = 45; // un clic sur un bouton : un huitième de tour (retour de Flora, 02/12 : avant, un quart)
+
+// Retour de Flora (02/12) : une légère perspective plutôt que l'isométrie stricte. La caméra est perspective, au champ étroit ;
+// les vues gardent leur « zoom » (pixels par unité à la cible) et on en tire la distance qui donne la même taille à la cible.
+const CHAMP = 18;
+const distancePour = (zoom: number, hauteur: number) =>
+  hauteur / zoom / (2 * Math.tan(THREE.MathUtils.degToRad(CHAMP) / 2));
+function placer(
+  p: THREE.Vector3,
+  t: THREE.Vector3,
+  zoom: number,
+  hauteur: number,
+) {
+  p.sub(t).normalize().multiplyScalar(distancePour(zoom, hauteur)).add(t);
+}
 const DISTANCE_ENSEMBLE = 70;
 // Parcours « Suivre un signal » : sans perspective, les objets proches paraissent plus gros qu'avant ; on recule un peu le zoom
 // pour garder du contexte autour du signal.
@@ -155,9 +196,9 @@ function Realisateur({
     const t = new THREE.Vector3(vers[3], vers[4], vers[5]);
     const zoom = vers[6];
     decaler(p, t, zoom, size.width, size.height, marges);
+    placer(p, t, zoom, size.height);
     if (!premier.current) onVol(true);
     c.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, !premier.current);
-    c.zoomTo(zoom, !premier.current);
     premier.current = false;
   }, [cle]);
 
@@ -214,8 +255,8 @@ function Realisateur({
     const zoom =
       zoomDeDistance(distanceSuivi(v.etape), size.height) * ZOOM_SUIVI;
     decaler(p, t, zoom, size.width, size.height, marges);
+    placer(p, t, zoom, size.height);
     c.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, true);
-    c.zoomTo(zoom, true);
     if (v.etape !== lieuSuivi.current) {
       lieuSuivi.current = v.etape;
       onLieu(v.etape);
@@ -285,6 +326,10 @@ export function Scene({
   onRepos?: () => void;
 }) {
   const [, setEnVol] = useState(false);
+  const [azimut, setAzimut] = useState(() => angleVue().azimut);
+  const pivotable = lieu === 'ensemble' && !suivi;
+  // Un glisser n'est pas un clic : au-delà de 4 pixels, le clic qui suit est avalé (pas de labo ouvert par mégarde).
+  const glisse = useRef<{ x: number; a: number; bouge: boolean } | null>(null);
   const fenetre = useFenetre();
   const sujet = useMemo<V3 | undefined>(() => {
     if (!produitOuvert || !estLaboPresent(lieu)) return undefined;
@@ -299,46 +344,29 @@ export function Scene({
   // Septième valeur : le zoom (voir zoomDeDistance).
   const vers = useMemo(() => {
     if (lieu === 'ensemble') {
-      const { azimut, elevation } = angleVue();
+      const { elevation } = angleVue();
       const dir = directionAngle(azimut, elevation);
-      const droite = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
-      const haut = dir.clone().cross(droite).normalize();
-      let x0 = Infinity,
-        x1 = -Infinity,
-        y0 = Infinity,
-        y1 = -Infinity;
-      const c = new THREE.Vector3();
-      for (const l of LABOS)
-        for (let i = 0; i < 8; i++) {
-          c.set(
-            X_LABO[l.id] + ((i & 1 ? 1 : -1) * BOITE_LABO.l) / 2,
-            BOITE_LABO.y + ((i & 2 ? 1 : -1) * BOITE_LABO.h) / 2,
-            BOITE_LABO.z + ((i & 4 ? 1 : -1) * BOITE_LABO.p) / 2,
-          );
-          const x = c.dot(droite),
-            y = c.dot(haut);
-          x0 = Math.min(x0, x);
-          x1 = Math.max(x1, x);
-          y0 = Math.min(y0, y);
-          y1 = Math.max(y1, y);
-        }
+      // Retour de Flora (02/12) : l'usine remplit l'écran sous l'angle courant (le zoom suit la rotation, sans à-coup :
+      // CameraControls l'amortit). Avant, il valait pour tous les angles à la fois et l'usine paraissait petite.
+      const { l, h, centre } = emprise(azimut, elevation);
       const largeurUtile = Math.max(
         1,
         fenetre.l - marges.gauche - marges.droite - 48,
       );
       const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
-      const zoom = Math.min(largeurUtile / (x1 - x0), hauteurUtile / (y1 - y0));
-      const t = droite
-        .clone()
-        .multiplyScalar((x0 + x1) / 2)
-        .addScaledVector(haut, (y0 + y1) / 2);
+      const zoom = Math.min(largeurUtile / l, hauteurUtile / h);
+      const t = centre;
       const p = t.clone().addScaledVector(dir, DISTANCE_ENSEMBLE);
       return [p.x, p.y, p.z, t.x, t.y, t.z, zoom];
     }
     // Vue labo (vague 3, C14) : de face, à hauteur des postes. La caméra regarde le fond du labo droit devant elle ; le zoom est
     // celui où la salle (7,2 de large, 4,4 de haut, avec un peu d'air) tient entre l'en-tête et l'étagère.
     if (estLaboPresent(lieu) && !sujet) {
-      const t = new THREE.Vector3(X_LABO[lieu], 1.3, -0.9);
+      const t = new THREE.Vector3(
+        X_LABO[lieu],
+        1.3 + Y_LABO[lieu],
+        -0.9 + Z_LABOS,
+      );
       const dir = new THREE.Vector3(0, 0.2, 1).normalize();
       const largeurUtile = Math.max(
         1,
@@ -361,6 +389,7 @@ export function Scene({
     lieu,
     sujet,
     depuis,
+    azimut,
     marges.gauche,
     marges.droite,
     marges.haut,
@@ -369,82 +398,124 @@ export function Scene({
     fenetre.h,
   ]);
   return (
-    <Canvas
-      className={masquerHtml ? 'scene-sans-html' : undefined}
-      shadows
-      dpr={[1, 2]}
-      orthographic
-      camera={{ position: [13.5, 40, 90], zoom: 30, near: 0.1, far: 400 }}
-      onPointerMissed={fermer}
-    >
-      <color attach="background" args={[DECOR.fond]} />
-      <fog attach="fog" args={[DECOR.fond, 150, 300]} />
-      <SoftShadows size={22} samples={10} focus={0.4} />
-      <hemisphereLight args={['#FFF4E6', '#B89A7A', 0.9]} />
-      <directionalLight
-        position={[-14, 28, 14]}
-        intensity={1.7}
-        color="#FFF1DE"
-        castShadow
-        shadow-mapSize={[4096, 4096]}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
+    <>
+      <Canvas
+        className={masquerHtml ? 'scene-sans-html' : undefined}
+        shadows
+        flat
+        dpr={[1, 2]}
+        camera={{ position: [13.5, 40, 90], fov: CHAMP, near: 0.5, far: 900 }}
+        onPointerMissed={fermer}
+        onPointerDown={(e) => {
+          glisse.current =
+            pivotable && e.button === 0
+              ? { x: e.clientX, a: azimut, bouge: false }
+              : null;
+        }}
+        onPointerMove={(e) => {
+          const g = glisse.current;
+          if (!g || !(e.buttons & 1)) return;
+          const dx = e.clientX - g.x;
+          if (Math.abs(dx) > 4) g.bouge = true;
+          if (g.bouge) setAzimut(g.a - dx * SENSIBILITE);
+        }}
+        onClickCapture={(e) => {
+          if (glisse.current?.bouge) e.stopPropagation();
+          glisse.current = null;
+        }}
+        style={{ cursor: pivotable ? 'grab' : undefined }}
       >
-        <orthographicCamera
-          attach="shadow-camera"
-          args={[-64, 34, 26, -26, 1, 140]}
+        <color attach="background" args={[DECOR.fond]} />
+        <fog attach="fog" args={[DECOR.fond, 320, 700]} />{' '}
+        {/* la caméra perspective recule plus loin que l'ancienne */}
+        <SoftShadows size={22} samples={10} focus={0.4} />
+        <hemisphereLight args={['#FFFFFF', '#D8D2CB', 0.9]} />
+        <directionalLight
+          position={[-14, 28, 14]}
+          intensity={1.7}
+          color="#FFF8F0"
+          castShadow
+          shadow-mapSize={[4096, 4096]}
+          shadow-bias={-0.0004}
+          shadow-normalBias={0.03}
+        >
+          <orthographicCamera
+            attach="shadow-camera"
+            args={[-64, 34, 26, -26, 1, 140]}
+          />
+        </directionalLight>
+        <directionalLight
+          position={[14, 10, 14]}
+          intensity={0.45}
+          color="#E9EEFF"
         />
-      </directionalLight>
-      <directionalLight
-        position={[14, 10, 14]}
-        intensity={0.45}
-        color="#E9EEFF"
-      />
-      <Environment resolution={256}>
-        <Lightformer
-          form="rect"
-          intensity={2.2}
-          position={[0, 6, -6]}
-          scale={[12, 5, 1]}
-          color="#FFF3E2"
+        <Environment resolution={256}>
+          <Lightformer
+            form="rect"
+            intensity={2.2}
+            position={[0, 6, -6]}
+            scale={[12, 5, 1]}
+            color="#FFF3E2"
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.2}
+            position={[-7, 3, 2]}
+            rotation-y={Math.PI / 2}
+            scale={[8, 4, 1]}
+            color="#FFE9CC"
+          />
+          <Lightformer
+            form="rect"
+            intensity={0.8}
+            position={[7, 3, 4]}
+            rotation-y={-Math.PI / 2}
+            scale={[8, 4, 1]}
+            color="#E3ECFF"
+          />
+        </Environment>
+        <GeleHorloge enPause={enPause} />
+        <Batiment
+          lieu={lieu}
+          allerA={setLieu}
+          produitOuvert={produitOuvert}
+          ouvrirProduit={ouvrirProduit}
+          suivi={suivi}
+          enPause={enPause}
+          marqueurs={marqueurs}
+          recherche={recherche}
+          eteints={eteints}
         />
-        <Lightformer
-          form="rect"
-          intensity={1.2}
-          position={[-7, 3, 2]}
-          rotation-y={Math.PI / 2}
-          scale={[8, 4, 1]}
-          color="#FFE9CC"
+        <Realisateur
+          vers={vers}
+          marges={marges}
+          suivi={suivi}
+          onLieu={setLieu}
+          onVol={setEnVol}
+          onRepos={onRepos}
         />
-        <Lightformer
-          form="rect"
-          intensity={0.8}
-          position={[7, 3, 4]}
-          rotation-y={-Math.PI / 2}
-          scale={[8, 4, 1]}
-          color="#E3ECFF"
-        />
-      </Environment>
-      <GeleHorloge enPause={enPause} />
-      <Batiment
-        lieu={lieu}
-        allerA={setLieu}
-        produitOuvert={produitOuvert}
-        ouvrirProduit={ouvrirProduit}
-        suivi={suivi}
-        enPause={enPause}
-        marqueurs={marqueurs}
-        recherche={recherche}
-        eteints={eteints}
-      />
-      <Realisateur
-        vers={vers}
-        marges={marges}
-        suivi={suivi}
-        onLieu={setLieu}
-        onVol={setEnVol}
-        onRepos={onRepos}
-      />
-    </Canvas>
+      </Canvas>
+      {pivotable && (
+        <div
+          className="pivot"
+          style={{ right: marges.droite + 16, bottom: marges.bas + 16 }}
+        >
+          <button
+            type="button"
+            aria-label="Tourner la vue d'un huitième de tour vers la gauche"
+            onClick={() => setAzimut((a) => a - PAS_ROTATION)}
+          >
+            ↺
+          </button>
+          <button
+            type="button"
+            aria-label="Tourner la vue d'un huitième de tour vers la droite"
+            onClick={() => setAzimut((a) => a + PAS_ROTATION)}
+          >
+            ↻
+          </button>
+        </div>
+      )}
+    </>
   );
 }

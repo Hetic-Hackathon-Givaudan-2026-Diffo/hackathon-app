@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
+import { etatLabo } from './teinte';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { ENCRE } from '../../style/palette';
+import { DECOR, ENCRE } from '../../style/palette';
 import { LABOS, PRODUITS, type IdLaboPresent } from '../../donnees/fictives';
 import { Benne } from '../../batiment/Benne';
 import { LaboPresent } from './Labos';
 import { TourDeTri } from '../../batiment/TourDeTri';
 import {
   estLaboPresent,
-  TROTTOIR,
-  X_LABO,
   type IdEtageTri,
   type Lieu,
 } from '../../batiment/plan';
 import { monde } from '../../chaine/programmes';
 import { MonteCharge, Ouvriers, Signaux } from '../../chaine/Rendu';
 import { Mine, Wagonnets } from '../../batiment/Mine';
+import { Enseigne } from '../../batiment/Enseigne';
 import type { Ouvrier } from '../../chaine/sim';
 import * as D from '../../chaine/disposition';
 
@@ -141,56 +140,17 @@ export function Batiment({
 
   return (
     <group>
-      {/* l'île, en deux parties : la tour et ses abords, la rue des labos qui s'étire à gauche */}
-      {D.ILES.map((i) => (
-        <RoundedBox
-          key={i.x0}
-          args={[i.x1 - i.x0, 0.34, i.z1 - i.z0]}
-          radius={0.12}
-          position={[(i.x0 + i.x1) / 2, -0.5, (i.z0 + i.z1) / 2]}
-          receiveShadow
-          castShadow
-        >
-          <meshStandardMaterial color="#CDB496" roughness={1} />
-        </RoundedBox>
-      ))}
-      {/* le trottoir de la rue des labos, au niveau du sol des salles : on y passe d'un labo à l'autre */}
-      <RoundedBox
-        args={[TROTTOIR.x1 - TROTTOIR.x0, 0.32, TROTTOIR.z1 - TROTTOIR.z0]}
-        radius={0.06}
-        position={[
-          (TROTTOIR.x0 + TROTTOIR.x1) / 2,
-          -0.16,
-          (TROTTOIR.z0 + TROTTOIR.z1) / 2,
-        ]}
-        receiveShadow
-        castShadow
-      >
-        <meshStandardMaterial color="#E2D3BE" roughness={1} />
-      </RoundedBox>
-      {/* les couloirs entre les labos */}
-      {Object.values(X_LABO)
-        .map((x) => x + 3.8)
-        .map((x) => (
-          <RoundedBox
-            key={x}
-            args={[0.8, 0.06, 5.4]}
-            radius={0.02}
-            position={[x, -0.3, -0.4]}
-            receiveShadow
-          >
-            <meshStandardMaterial color="#E7D9C6" roughness={1} />
-          </RoundedBox>
-        ))}
+      {/* Retour de Flora (02/12) : plus de socle ni de trottoir, le fond fait office de sol, au niveau du sol des salles. */}
       {/* v2 : plus de mer ; la maquette est posée sur une grande table, et toute la donnée sort de la mine */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, D.SOL_DEHORS, -4]}
+        position={[0, D.SOL - 0.002, -4]}
         receiveShadow
       >
         <planeGeometry args={[400, 400]} />
-        <meshStandardMaterial color="#E3D2B9" roughness={1} />
+        <meshStandardMaterial color={DECOR.fond} roughness={1} />
       </mesh>
+      <Enseigne />
       <Mine lieu={lieu} onClic={() => allerA('mine')} cartouches={cartouches} />
       <Wagonnets m={monde} />
       <MonteCharge m={monde} cacheHaut={iActif > 0} />
@@ -223,6 +183,15 @@ export function Batiment({
         parle={(l) => l === lieu}
         onClic={clicOuvrier}
         interactif={lieu !== 'ensemble'}
+        etatLabo={(id) =>
+          etatLabo({
+            lieu,
+            suivi,
+            marqueur: marqueurs[id] ?? 0,
+            eteint: eteints.has(id),
+            survol: survole === id,
+          })
+        }
       />
       <Signaux
         m={monde}

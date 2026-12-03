@@ -1,15 +1,12 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useTeinte, type Etat } from '../combinee/scene/teinte';
+import type { IdLaboPresent } from '../donnees/fictives';
+import { RepereTour } from '../batiment/RepereTour';
 import { useFrame } from '@react-three/fiber';
 import { Html, RoundedBox, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
-import { formeDe, type Forme } from '../donnees/fictives';
-import {
-  CAGETTE,
-  CAGETTE_ECHELLE,
-  FORMES,
-  GEOMETRIES,
-  MARQUES,
-} from './formes';
+import type { Forme } from '../donnees/fictives';
+import { FORMES, GEOMETRIES } from './formes';
 import {
   Chimiste,
   Collecteur,
@@ -17,14 +14,12 @@ import {
   Juge,
   Sentinelle,
 } from '../personnages/Metiers';
-import { METIERS, nuance } from '../style/palette';
+import { METIERS, MONO, nuance } from '../style/palette';
 import type { Lieu } from '../batiment/plan';
 import type { Annonce, Monde, Ouvrier } from './sim';
 import * as D from './disposition';
 
 const MAX = 700; // par forme
-const MAX_CAGETTES = 300;
-const CREME_MARQUE = new THREE.Color('#F6F0E6');
 
 // ---------- Les données et les paquets de la chaîne ----------
 // Une donnée a la forme de sa source (chaine/formes.ts). Un paquet est une cagette à la couleur de sa tendance,
@@ -38,7 +33,6 @@ export function Signaux({
   plafond?: number;
 }) {
   const formes = useRef<Partial<Record<Forme, THREE.InstancedMesh>>>({});
-  const cagettes = useRef<THREE.InstancedMesh>(null);
   const outils = useMemo(
     () => ({
       m4: new THREE.Matrix4(),
@@ -52,17 +46,14 @@ export function Signaux({
   );
   useLayoutEffect(() => {
     const blanc = new THREE.Color('#ffffff');
-    for (const im of [...Object.values(formes.current), cagettes.current]) {
+    for (const im of Object.values(formes.current)) {
       if (im) for (let i = 0; i < im.count; i++) im.setColorAt(i, blanc);
     }
   }, []);
   useFrame(() => {
     const ims = formes.current;
-    const cg = cagettes.current;
-    if (!cg) return;
-    const { m4, q, e, s, p, n } = outils;
+    const { m4, q, e, s, n } = outils;
     for (const f of FORMES) n[f] = 0;
-    let nc = 0;
     const poser = (
       f: Forme,
       pos: THREE.Vector3,
@@ -87,26 +78,9 @@ export function Signaux({
       );
       q.setFromEuler(e);
       const t = sig.taille * Math.min(1, sig.age * 3);
-      if (!sig.sources) {
-        poser(sig.forme ?? formeDe(sig.source), sig.pos, t, sig.couleur);
-        continue;
-      }
-      if (nc >= MAX_CAGETTES) continue;
-      s.copy(CAGETTE_ECHELLE).multiplyScalar(t);
-      m4.compose(sig.pos, q, s);
-      cg.setMatrixAt(nc, m4);
-      cg.setColorAt(nc, sig.couleur);
-      nc++;
-      sig.sources.forEach((src, k) => {
-        p.set(
-          (k - (sig.sources!.length - 1) / 2) * MARQUES.x * t,
-          MARQUES.y * t,
-          0,
-        )
-          .applyQuaternion(q)
-          .add(sig.pos);
-        poser(formeDe(src), p, MARQUES.taille * t, CREME_MARQUE);
-      });
+      // 02/12 : toutes les données de la chaîne sont des orbes (plus de forme par source ni de cagette) ;
+      // seules les pièces des labos qui ont une forme déclarée la gardent.
+      poser(sig.forme ?? 'sphere', sig.pos, t, sig.couleur);
     }
     for (const f of FORMES) {
       const im = ims[f];
@@ -115,9 +89,6 @@ export function Signaux({
       im.instanceMatrix.needsUpdate = true;
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
     }
-    cg.count = nc;
-    cg.instanceMatrix.needsUpdate = true;
-    if (cg.instanceColor) cg.instanceColor.needsUpdate = true;
   });
   return (
     <group>
@@ -134,14 +105,17 @@ export function Signaux({
           <meshStandardMaterial roughness={0.75} />
         </instancedMesh>
       ))}
-      <instancedMesh
-        ref={cagettes}
-        args={[CAGETTE, undefined, MAX_CAGETTES]}
-        castShadow
-        frustumCulled={false}
-      >
-        <meshStandardMaterial roughness={0.75} />
-      </instancedMesh>
+    </group>
+  );
+}
+
+// Un chimiste prend la teinte de son labo (02/12) : couleur de base quand le labo est vide, à moitié au survol.
+function ChimisteTeinte({ o, etat }: { o: Ouvrier; etat: Etat }) {
+  const ref = useRef<THREE.Group>(null);
+  useTeinte(ref, etat);
+  return (
+    <group ref={ref}>
+      <Chimiste labo={o.labo!} pilote={o} />
     </group>
   );
 }
@@ -153,12 +127,14 @@ function Ouvrier3D({
   parle: parleDans,
   onClic,
   interactif,
+  etat,
 }: {
   o: Ouvrier;
   m: Monde;
   parle: (l: Lieu) => boolean;
   onClic: (o: Ouvrier) => void;
   interactif: boolean;
+  etat?: Etat;
 }) {
   const ref = useRef<THREE.Group>(null);
   const [survol, setSurvol] = useState(false);
@@ -205,7 +181,7 @@ function Ouvrier3D({
       {o.metier === 'garde-fou' && <GardeFou pilote={o} />}
       {o.metier === 'juge' && <Juge pilote={o} />}
       {o.metier === 'chimiste' && o.labo && (
-        <Chimiste labo={o.labo} pilote={o} />
+        <ChimisteTeinte o={o} etat={etat ?? 'plein'} />
       )}
       {parle && annonce && (
         // La bulle ne tourne pas avec l'ouvrier : elle est posée au-dessus de sa tête, face à l'écran.
@@ -231,12 +207,14 @@ export function Ouvriers({
   parle,
   onClic,
   interactif = true,
+  etatLabo,
 }: {
   m: Monde;
   cache: (l: Lieu) => boolean;
   parle: (l: Lieu) => boolean;
   onClic: (o: Ouvrier) => void;
   interactif?: boolean;
+  etatLabo?: (id: IdLaboPresent) => Etat;
 }) {
   return (
     <group>
@@ -250,6 +228,7 @@ export function Ouvriers({
             parle={parle}
             onClic={onClic}
             interactif={interactif}
+            etat={o.labo && o.labo !== 'futur' ? etatLabo?.(o.labo) : undefined}
           />
         ))}
     </group>
@@ -283,29 +262,47 @@ export function MonteCharge({
   const rien = () => null;
   return (
     <group>
-      {[-0.32, 0.32].map((dx) => (
+      <RepereTour>
+        {[-0.32, 0.32].map((dx) => (
+          <RoundedBox
+            key={dx}
+            args={[0.14, H + 0.4, 0.14]}
+            radius={0.03}
+            position={[D.MC.x + dx, D.SOL + (H + 0.4) / 2, D.MC.z]}
+            castShadow
+          >
+            <meshStandardMaterial color={MONO.trait} roughness={0.85} />
+          </RoundedBox>
+        ))}
         <RoundedBox
-          key={dx}
-          args={[0.14, H + 0.4, 0.14]}
+          args={[D.MC.x - D.BAC_S.x + 0.9, 0.12, 0.5]}
           radius={0.03}
-          position={[D.MC.x + dx, D.SOL + (H + 0.4) / 2, D.MC.z]}
+          position={[
+            (D.MC.x + D.BAC_S.x) / 2,
+            D.MC.haut + 0.25,
+            (D.MC.z + D.BAC_S.z) / 2,
+          ]}
           castShadow
         >
-          <meshStandardMaterial color="#8E99A3" roughness={0.85} />
+          <meshStandardMaterial color={MONO.trait} roughness={0.85} />
         </RoundedBox>
-      ))}
-      <RoundedBox
-        args={[D.MC.x - D.BAC_S.x + 0.9, 0.12, 0.5]}
-        radius={0.03}
-        position={[
-          (D.MC.x + D.BAC_S.x) / 2,
-          D.MC.haut + 0.25,
-          (D.MC.z + D.BAC_S.z) / 2,
-        ]}
-        castShadow
-      >
-        <meshStandardMaterial color="#8E99A3" roughness={0.85} />
-      </RoundedBox>
+        <Bac
+          position={[D.BAC_MC.x, D.SOL, D.BAC_MC.z]}
+          couleur={METIERS.collecteur}
+        />
+        {!cacheHaut && (
+          <Bac
+            position={[D.BAC_S.x, D.S.y, D.BAC_S.z]}
+            couleur={METIERS.sentinelle}
+          />
+        )}
+        <Bac
+          position={[D.ENTREE_J.x, D.J.y, D.ENTREE_J.z]}
+          couleur={METIERS.juge}
+          petit
+        />
+      </RepereTour>
+      {/* les nacelles suivent les données, dans le repère du monde */}
       {Array.from({ length: NACELLES }, (_, i) => (
         <group
           key={i}
@@ -334,21 +331,6 @@ export function MonteCharge({
           ))}
         </group>
       ))}
-      <Bac
-        position={[D.BAC_MC.x, D.SOL, D.BAC_MC.z]}
-        couleur={METIERS.collecteur}
-      />
-      {!cacheHaut && (
-        <Bac
-          position={[D.BAC_S.x, D.S.y, D.BAC_S.z]}
-          couleur={METIERS.sentinelle}
-        />
-      )}
-      <Bac
-        position={[D.ENTREE_J.x, D.J.y, D.ENTREE_J.z]}
-        couleur={METIERS.juge}
-        petit
-      />
     </group>
   );
 }
