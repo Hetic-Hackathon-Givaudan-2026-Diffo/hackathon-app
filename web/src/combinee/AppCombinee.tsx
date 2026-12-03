@@ -1,17 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ETAGES,
   etiquette,
   labo,
   LABOS,
   type IdLaboPresent,
 } from '../donnees/fictives';
-import { CLASSEMENT, cherche, fortsDu } from '../donnees/opportunites';
+import { MONO } from '../style/palette';
+import {
+  CLASSEMENT,
+  cherche,
+  fortsDu,
+  produitsDu,
+} from '../donnees/opportunites';
 import { estLaboPresent, type Lieu } from '../batiment/plan';
 import { Scene, type Marges } from './scene/Scene';
 import { ChoixLabo, LesCoulisses, Recherche } from './scene/Hud';
 import { FenetreProduit } from './FenetreProduit';
 import { VolProduit, type PhaseVol } from './VolProduit';
-import { Etagere, mesuresEtagere, type Filtre } from './etagere/Etagere';
+import { Etagere, type Filtre } from './etagere/Etagere';
 import {
   arreterParcours,
   etatParcours,
@@ -50,19 +57,28 @@ const Fleche = ({ sens }: { sens: 1 | -1 }) => (
   </svg>
 );
 
-// La hauteur de la fenêtre, suivie quand on la redimensionne : l'étagère (donc la marge basse de la caméra) en dépend.
-function useHauteur() {
-  const [h, setH] = useState(window.innerHeight);
+// La taille de la fenêtre, suivie quand on la redimensionne : l'étagère et les marges de la caméra en dépendent.
+function useFenetre() {
+  const [t, setT] = useState({ l: window.innerWidth, h: window.innerHeight });
   useEffect(() => {
-    const f = () => setH(window.innerHeight);
+    const f = () => setT({ l: window.innerWidth, h: window.innerHeight });
     window.addEventListener('resize', f);
     return () => window.removeEventListener('resize', f);
   }, []);
-  return h;
+  return t;
+}
+
+// Texte sombre ou blanc sur la couleur d'un labo, selon sa clarté (la pastille « LABO » prend la couleur du labo survolé).
+function encreSur(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const lum =
+    (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) /
+    255;
+  return lum > 0.62 ? 'rgba(0,0,0,.9)' : '#fff';
 }
 
 export default function AppCombinee() {
-  const hauteurFenetre = useHauteur();
+  const { l: largeurFenetre, h: hauteurFenetre } = useFenetre();
   const [lieu, setLieu] = useState<Lieu>('ensemble');
   const [q, setQ] = useState('');
   const [filtre, setFiltre] = useState<Filtre>('tout');
@@ -70,6 +86,19 @@ export default function AppCombinee() {
   const [suivi, setSuivi] = useState(false);
   const [enPause, setEnPause] = useState(false);
   const [enAvant, setEnAvant] = useState<string | null>(null);
+  const [survol3d, setSurvol] = useState<string | null>(null);
+  const [survolMenu, setSurvolMenu] = useState<string | null>(null);
+  const survol = survolMenu ?? survol3d;
+  const etageSurvole = ETAGES.find((e) => e.id === survol);
+  const survolInfo = etageSurvole
+    ? { pastille: 'Ressources', nom: etageSurvole.equipe, couleur: MONO.fonce }
+    : survol && LABOS.some((l) => l.id === survol)
+      ? {
+          pastille: 'Labo',
+          nom: labo(survol as IdLaboPresent).titre,
+          couleur: labo(survol as IdLaboPresent).couleur,
+        }
+      : null;
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Vague 4 : l'objet volant (VolProduit). `pret` = il a dessiné ses premières images (la case lâche alors le sien) ;
   // `revele` = la fenêtre, montée dès le départ mais invisible, apparaît autour de lui.
@@ -96,10 +125,14 @@ export default function AppCombinee() {
       });
     return m;
   }, [recherche, trouves]);
+  // Retour de Flora (03/12) : un labo n'est éteint que si son segment n'a aucune opportunité (aucun résultat en recherche) ;
+  // s'il en a, même toutes sous 75, il reste allumé, sans marqueur.
   const eteints = useMemo(
     () =>
       new Set(
-        recherche ? LABOS.filter((l) => !marqueurs[l.id]).map((l) => l.id) : [],
+        LABOS.filter((l) =>
+          recherche ? !marqueurs[l.id] : !produitsDu(l.id).length,
+        ).map((l) => l.id),
       ),
     [recherche, marqueurs],
   );
@@ -176,23 +209,10 @@ export default function AppCombinee() {
     const x = CLASSEMENT.find((y) => y.id === id);
     if (x && estLaboPresent(lieu) && x.labo !== lieu) setLieu(x.labo);
   };
-  // Un clic sur un produit de l'étagère. Depuis la vue labo : il lévite, la vue zoome sur lui et il devient la fenêtre
-  // produit (C23, voir VolProduit). Depuis la vue d'ensemble (C22) : on va d'abord dans son labo (le produit y est mis en
-  // évidence), puis l'animation s'enchaîne dès que la caméra est arrivée (Scene : onRepos) ; le minuteur n'est qu'un filet.
+  // Un clic sur un produit de l'étagère (retour de Flora, 03/12) : la fenêtre s'ouvre sur place, depuis la vue labo comme
+  // depuis la vue d'ensemble, sans passer par le labo ; à la fermeture on retrouve la même vue.
   const choisirProduit = (id: string) => {
-    if (vol) return;
-    const p = CLASSEMENT.find((x) => x.id === id);
-    if (!p) return;
-    if (estLaboPresent(lieu)) return ouvrir(id);
-    annulerOuverture();
-    if (suivi) arreterSuivi();
-    setOuvert(null);
-    setEnAvant(id);
-    setLieu(p.labo);
-    enAttente.current = id;
-    minuteur.current = setTimeout(() => {
-      if (enAttente.current === id) ouvrir(id);
-    }, 3500);
+    if (!vol && CLASSEMENT.some((x) => x.id === id)) ouvrir(id);
   };
   const cameraArrivee = () => {
     const id = enAttente.current;
@@ -249,13 +269,18 @@ export default function AppCombinee() {
   const pOuvert = ouvert ? CLASSEMENT.find((p) => p.id === ouvert) : undefined;
   // La fenêtre passe par-dessus la scène : la caméra ne bouge pas quand on ouvre un produit. Pendant le parcours,
   // l'étagère du bas est masquée et le menu « Les coulisses » occupe la gauche : la donnée suivie est centrée entre les deux.
-  // Retour C26 : l'étagère est la même dans les deux vues (même hauteur) ; rien de la scène ne doit passer sous elle.
-  const bas = mesuresEtagere(hauteurFenetre).hauteur + 6;
   const marges: Marges = suivi
     ? { gauche: 330, droite: 0, haut: 110, bas: 30 }
-    : estLaboPresent(lieu)
-      ? { gauche: 0, droite: 0, haut: 70, bas }
-      : { gauche: 0, droite: 0, haut: 64, bas };
+    : // Retour de Flora (03/12) : en vue labo, la salle prend tout l'écran, derrière l'interface.
+      estLaboPresent(lieu)
+      ? { gauche: 0, droite: 0, haut: 0, bas: 0 }
+      : // Maquette du 03/12 (Figma, 1920 × 970) : l'usine occupe à peu près x 170 à 1550 et y 235 à 700, au-dessus de l'étagère.
+        {
+          gauche: Math.round(-0.09 * largeurFenetre),
+          droite: Math.round(0.155 * largeurFenetre),
+          haut: Math.round(0.075 * hauteurFenetre),
+          bas: Math.round(0.275 * hauteurFenetre),
+        };
 
   return (
     <>
@@ -279,6 +304,8 @@ export default function AppCombinee() {
           recherche={recherche}
           eteints={eteints}
           marges={marges}
+          onSurvol={setSurvol}
+          survolMenu={survolMenu}
         />
       </div>
 
@@ -292,6 +319,11 @@ export default function AppCombinee() {
         <header className="hud-haut">
           <div className="marque">
             <h1>TrendLab</h1>
+            <p className="accroche">
+              L’usine qui transforme les tendances
+              <br />
+              en opportunité
+            </p>
             <LesCoulisses
               lieu={lieu}
               suivi={suivi}
@@ -308,7 +340,33 @@ export default function AppCombinee() {
             />
           </div>
           <div className="hud-centre">
-            <ChoixLabo lieu={lieu} onChoisir={allerA} />
+            {/* 03/12 : le retour à la vue d'ensemble, une flèche à gauche du menu, dans le même style. */}
+            {lieu !== 'ensemble' && !suivi && (
+              <button
+                className="bouton-retour"
+                onClick={() => allerA('ensemble')}
+                aria-label="Retour à la vue d’ensemble"
+                title="Vue d’ensemble"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+            )}
+            <ChoixLabo
+              lieu={lieu}
+              onChoisir={allerA}
+              onSurvol={setSurvolMenu}
+            />
           </div>
           <div className="hud-droite">
             <Recherche
@@ -321,25 +379,22 @@ export default function AppCombinee() {
           </div>
         </header>
 
-        {lieu !== 'ensemble' && !suivi && (
-          <button
-            className="retour-ensemble"
-            onClick={() => allerA('ensemble')}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {/* Maquette du 03/12 : le labo, l'étage de la tour ou la mine survolé dans la vue d'ensemble, son nom en haut au centre.
+            Les labos portent leur couleur ; la tour et la mine, monochromes, sont des « Ressources » dans la couleur de base foncée. */}
+        {/* Survol venu du menu : la liste nomme déjà le labo, et le titre passerait par-dessus. */}
+        {lieu === 'ensemble' && !suivi && !survolMenu && survolInfo && (
+          <div className="survol-labo" aria-live="polite">
+            <span
+              className="survol-pastille"
+              style={{
+                background: survolInfo.couleur,
+                color: encreSur(survolInfo.couleur),
+              }}
             >
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-            Vue d’ensemble
-          </button>
+              {survolInfo.pastille}
+            </span>
+            <p className="survol-nom">{survolInfo.nom}</p>
+          </div>
         )}
 
         {estLaboPresent(lieu) && !suivi && (
@@ -380,7 +435,6 @@ export default function AppCombinee() {
                   ? `Résultats pour « ${q.trim()} »`
                   : 'Les meilleures opportunités'
             }
-            compte={`${liste.length} produit${liste.length > 1 ? 's' : ''}`}
             enAvant={enAvant}
             ouvertId={ouvert}
             voleId={vol?.pret ? vol.id : null}

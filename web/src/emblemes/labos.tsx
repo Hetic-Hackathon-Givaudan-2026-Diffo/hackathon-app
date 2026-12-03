@@ -204,7 +204,7 @@ function Sachet() {
   );
 }
 
-// Compléments et nutraceutiques : une gélule en deux couleurs, posée en biais.
+// Nutrition et santé : une gélule en deux couleurs, posée en biais.
 function Gelule() {
   return (
     <group position={[0, 0.48, 0]} rotation={[0, 0, 0.55]}>

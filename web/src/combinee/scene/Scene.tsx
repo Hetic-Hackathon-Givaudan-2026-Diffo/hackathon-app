@@ -307,6 +307,8 @@ export function Scene({
   marges,
   masquerHtml = false,
   onRepos,
+  onSurvol,
+  survolMenu,
 }: {
   lieu: Lieu;
   setLieu: (l: Lieu) => void;
@@ -320,6 +322,8 @@ export function Scene({
   recherche: boolean;
   eteints: Set<string>;
   marges: Marges;
+  onSurvol?: (id: string | null) => void;
+  survolMenu?: string | null;
   /** Vue labo : aucune étiquette HTML de la scène (postes, noms…) ne doit transparaître à travers le flou. */
   masquerHtml?: boolean;
   /** La caméra est arrivée (fin du déplacement). */
@@ -373,7 +377,8 @@ export function Scene({
         fenetre.l - marges.gauche - marges.droite,
       );
       const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
-      const zoom = Math.min(largeurUtile / 8.6, hauteurUtile / 5.2);
+      // 03/12 : la salle couvre tout l'écran (elle déborde sur un côté plutôt que de laisser un vide).
+      const zoom = Math.max(largeurUtile / 7.2, hauteurUtile / 4.4);
       const p = t.clone().addScaledVector(dir, 14);
       return [p.x, p.y, p.z, t.x, t.y, t.z, zoom];
     }
@@ -429,19 +434,21 @@ export function Scene({
         <fog attach="fog" args={[DECOR.fond, 320, 700]} />{' '}
         {/* la caméra perspective recule plus loin que l'ancienne */}
         <SoftShadows size={22} samples={10} focus={0.4} />
-        <hemisphereLight args={['#FFFFFF', '#D8D2CB', 0.9]} />
+        {/* Retour de Flora (03/12) : lumières neutres, les teintes chaudes jaunissaient la couleur de base. */}
+        <hemisphereLight args={['#FFFFFF', '#DCDCDC', 0.9]} />
         <directionalLight
           position={[-14, 28, 14]}
           intensity={1.7}
-          color="#FFF8F0"
+          color="#FFFFFF"
           castShadow
           shadow-mapSize={[4096, 4096]}
           shadow-bias={-0.0004}
           shadow-normalBias={0.03}
         >
+          {/* 03/12 : la zone des ombres va jusqu'au T et au R de TREND LAB (avant, leurs ombres étaient coupées) */}
           <orthographicCamera
             attach="shadow-camera"
-            args={[-64, 34, 26, -26, 1, 140]}
+            args={[-100, 34, 34, -34, 1, 160]}
           />
         </directionalLight>
         <directionalLight
@@ -455,7 +462,7 @@ export function Scene({
             intensity={2.2}
             position={[0, 6, -6]}
             scale={[12, 5, 1]}
-            color="#FFF3E2"
+            color="#FFFFFF"
           />
           <Lightformer
             form="rect"
@@ -463,7 +470,7 @@ export function Scene({
             position={[-7, 3, 2]}
             rotation-y={Math.PI / 2}
             scale={[8, 4, 1]}
-            color="#FFE9CC"
+            color="#FFFFFF"
           />
           <Lightformer
             form="rect"
@@ -485,6 +492,8 @@ export function Scene({
           marqueurs={marqueurs}
           recherche={recherche}
           eteints={eteints}
+          onSurvol={onSurvol}
+          survolMenu={survolMenu}
         />
         <Realisateur
           vers={vers}
@@ -496,10 +505,7 @@ export function Scene({
         />
       </Canvas>
       {pivotable && (
-        <div
-          className="pivot"
-          style={{ right: marges.droite + 16, bottom: marges.bas + 16 }}
-        >
+        <div className="pivot" style={{ right: 26, bottom: marges.bas + 16 }}>
           <button
             type="button"
             aria-label="Tourner la vue d'un huitième de tour vers la gauche"

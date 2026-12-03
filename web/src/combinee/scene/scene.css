@@ -435,22 +435,6 @@ canvas {
   font-weight: 700;
   font-size: 14px;
 }
-.retour-ensemble {
-  position: absolute;
-  left: 50%;
-  top: 84px;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-  font-weight: 700;
-  font-size: 14px;
-}
 
 /* ---------- « Play me ! » : le récit, étape par étape ---------- */
 .recit {
@@ -1141,9 +1125,19 @@ canvas {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.6s ease;
-  background: rgba(240, 228, 212, 0.12);
-  -webkit-backdrop-filter: blur(5px) saturate(0.95);
-  backdrop-filter: blur(5px) saturate(0.95);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  /* 03/12 : un flou d'objectif, net au centre, de plus en plus flou vers les bords */
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    transparent 22%,
+    #000 85%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    transparent 22%,
+    #000 85%
+  );
 }
 .flou-labo.actif {
   opacity: 1;
@@ -1151,10 +1145,7 @@ canvas {
 .combinee .hud-haut {
   z-index: 10;
 }
-.combinee .retour-ensemble {
-  z-index: 9;
-}
-.labo-fleche {
+.combinee .labo-fleche {
   position: absolute;
   z-index: 10;
   top: 50%;
@@ -1210,4 +1201,188 @@ canvas {
 }
 .pivot button:hover {
   background: #f3f1ee;
+}
+
+/* ---------- Maquette de Flora du 03/12 (Figma, 1920 × 970) ----------
+   En-tête : « TrendLab » en Barlow Semi Condensed 32 et sa phrase en Inter 16 ; au centre, le menu « Vue d'ensemble » (300 × 42) ;
+   à droite, la recherche (200 × 42) ; les deux en pastilles blanches translucides, ombre douce. Au survol d'un labo, son nom en
+   haut au centre, sous une pastille « LABO » à sa couleur. « Les coulisses » et les boutons de rotation restent (choix de Flora). */
+.combinee .hud-haut {
+  top: 25px;
+  left: 28px;
+  right: 26px;
+}
+.combinee .marque h1 {
+  margin-top: 6px;
+  font:
+    700 32px/38px 'Barlow Semi Condensed',
+    var(--titre);
+  letter-spacing: 0;
+  color: #000;
+}
+.combinee .accroche {
+  margin: 68px 0 0;
+  font:
+    500 16px/22px 'Inter',
+    var(--texte);
+  color: #000;
+}
+.combinee .marque .coulisses {
+  margin-top: 16px;
+}
+.combinee .hud-centre,
+.combinee .hud-droite {
+  margin-top: 0;
+}
+.combinee .choix-bouton {
+  position: relative;
+  width: 300px;
+  height: 42px;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 46px 6px 16px;
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 14px rgba(67, 52, 37, 0.1);
+  font:
+    500 15px/15px 'Inter',
+    var(--texte);
+  color: rgba(0, 0, 0, 0.9);
+}
+.combinee .choix-bouton:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.choix-chevron {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.combinee .choix-liste {
+  top: 48px;
+  font-family: 'Inter', var(--texte);
+}
+.combinee .recherche {
+  width: 200px;
+  height: 42px;
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 14px rgba(67, 52, 37, 0.1);
+}
+.combinee .recherche:focus-within {
+  background: rgba(255, 255, 255, 0.7);
+}
+.combinee .recherche input {
+  padding: 0 44px 0 16px;
+  font:
+    500 15px/15px 'Inter',
+    var(--texte);
+  color: rgba(0, 0, 0, 0.9);
+  border-radius: 25px;
+}
+.combinee .recherche input::placeholder {
+  color: rgba(0, 0, 0, 0.9);
+  opacity: 1;
+}
+.combinee .recherche > svg {
+  left: auto;
+  right: 12px;
+  color: #1d1b20;
+  pointer-events: none;
+}
+.combinee .recherche-x {
+  right: 10px;
+}
+.survol-labo {
+  position: absolute;
+  z-index: 10;
+  top: 137px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  pointer-events: none;
+}
+.survol-pastille {
+  padding: 4px 10px;
+  border-radius: 30px;
+  font:
+    500 11px/13px 'Inter',
+    var(--texte);
+  text-transform: uppercase;
+}
+.survol-nom {
+  margin: 0;
+  font:
+    700 32px/38px 'Barlow Semi Condensed',
+    var(--titre);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #000;
+}
+.pivot button {
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 14px rgba(67, 52, 37, 0.1);
+}
+.pivot button:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* 03/12 : le bouton retour, une flèche à gauche du menu, au style du menu ; posé hors du flux pour que le menu reste centré. */
+.bouton-retour {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 14px rgba(67, 52, 37, 0.1);
+  color: rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+}
+.bouton-retour:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* 03/12 : les boutons de l'interface, plus clairs, en verre liquide : fond blanc translucide, flou et saturation de ce qui
+   passe dessous, un liseré clair et un reflet en haut. */
+.combinee .choix-bouton,
+.combinee .bouton-retour,
+.combinee .recherche,
+.combinee .coulisses-tete,
+.combinee .labo-fleche,
+.combinee .eta-fleche,
+.pivot button {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.35),
+    0 4px 18px rgba(40, 40, 40, 0.12);
+}
+.combinee .choix-bouton:hover,
+.combinee .bouton-retour:hover,
+.combinee .coulisses-tete:hover,
+.combinee .labo-fleche:hover:not(:disabled),
+.combinee .eta-fleche:hover,
+.pivot button:hover,
+.combinee .recherche:focus-within {
+  background: rgba(255, 255, 255, 0.8);
 }

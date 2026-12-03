@@ -213,8 +213,8 @@ export const LABOS: (Labo & { id: IdLaboPresent })[] = [
   },
   {
     id: 'labo-complements',
-    titre: 'Compléments et nutraceutiques',
-    court: 'compléments',
+    titre: 'Nutrition et santé',
+    court: 'nutrition et santé',
     couleur: '#50CFBE',
     embleme: 'gelule',
     emballage: 'pot',
@@ -440,7 +440,7 @@ export const TENDANCES_FICTIVES: Tendance[] = [
     confiance: 0.55,
     phase: 'croissance',
   },
-  // Compléments et nutraceutiques
+  // Nutrition et santé
   {
     id: 'plantes-apaisantes',
     nom: 'Plantes apaisantes',
@@ -1515,7 +1515,7 @@ const BRUTS: Brut[] = [
     ],
     actions: ['Garder en veille et relire le score chaque mois'],
   },
-  // ---- Compléments et nutraceutiques ----
+  // ---- Nutrition et santé ----
   {
     id: 'shot-gingembre-curcuma',
     nom: 'Shot digestion gingembre et curcuma',

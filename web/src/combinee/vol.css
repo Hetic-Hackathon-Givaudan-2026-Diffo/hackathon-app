@@ -118,3 +118,62 @@
   outline: 2px solid var(--sarcelle);
   outline-offset: -2px;
 }
+
+/* 03/12 : un vignettage sur la vue 3D, les bords s'assombrissent doucement. Sous les étiquettes de la scène et l'interface. */
+.fond-zoom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 45%,
+    transparent 55%,
+    rgba(30, 30, 30, 0.22) 100%
+  );
+}
+
+/* 03/12 (retour de Flora) : la fenêtre prend presque tout l'écran ; les deux colonnes perdent leur fond et leur marge
+   intérieure, pour que leur texte parte du même bord que le nom du produit (aligné à gauche). Les ombres de défilement
+   reprennent le blanc de la fenêtre. */
+.fp-voile.fp-3d .fp {
+  width: calc(100vw - 96px);
+  max-width: 1680px;
+  height: calc(100vh - 64px);
+  padding-inline: 88px;
+}
+.fp-voile.fp-3d .fp-titre,
+.fp-voile.fp-3d .fp-segment {
+  text-align: left;
+}
+.fp-voile.fp-3d .fp-grille {
+  grid-template-columns: 1fr 320px 1fr;
+  gap: 56px;
+}
+.fp-voile.fp-3d .fp-volet {
+  padding: 8px 0 18px;
+  border-radius: 0;
+  scrollbar-color: #a9a39a transparent;
+  background:
+    linear-gradient(var(--papier) 30%, rgba(255, 255, 255, 0)) 0 0 / 100% 26px
+      no-repeat local,
+    linear-gradient(rgba(255, 255, 255, 0), var(--papier) 70%) 0 100% / 100%
+      26px no-repeat local,
+    radial-gradient(
+        farthest-side at 50% 0,
+        rgba(20, 32, 30, 0.16),
+        rgba(20, 32, 30, 0)
+      )
+      0 0 / 100% 9px no-repeat scroll,
+    radial-gradient(
+        farthest-side at 50% 100%,
+        rgba(20, 32, 30, 0.16),
+        rgba(20, 32, 30, 0)
+      )
+      0 100% / 100% 9px no-repeat scroll,
+    var(--papier);
+}
+.fp-voile.fp-3d .courbe svg {
+  display: block;
+  max-width: 400px;
+}

@@ -9,13 +9,13 @@ import {
   tendance,
   type IdLaboPresent,
 } from '../../donnees/fictives';
+import { produitsDu } from '../../donnees/opportunites';
 import { Poste } from '../../labo/Poste';
 import { Salle } from '../../labo/Salle';
 import { Bac } from '../../chaine/Rendu';
 import * as D from '../../chaine/disposition';
 import { VERDICT } from '../../style/palette';
 import { etatLabo, useTeinte } from './teinte';
-import { Enseigne } from '../../batiment/Labos';
 import {
   EMPLACEMENTS,
   X_LABO,
@@ -83,6 +83,7 @@ export function LaboPresent({
   recherche,
   eteint,
   survol,
+  attenue = false,
   onSurvol,
 }: {
   id: IdLaboPresent;
@@ -96,6 +97,7 @@ export function LaboPresent({
   recherche: boolean;
   eteint: boolean;
   survol: boolean;
+  attenue?: boolean;
   onSurvol: (b: boolean) => void;
 }) {
   const actif = lieu === id;
@@ -106,9 +108,9 @@ export function LaboPresent({
   const reactif = !suivi && !actif;
   useCursor(survol && reactif);
   const avecOpportunite = marqueur > 0 && !eteint;
-  const etatEffectif = etatLabo({ lieu, suivi, marqueur, eteint, survol });
+  const etatEffectif = etatLabo({ lieu, suivi, eteint, survol, attenue });
   const groupe = useRef<THREE.Group>(null);
-  useTeinte(groupe, etatEffectif);
+  useTeinte(groupe, etatEffectif, labo(id).couleur);
   useEffect(() => {
     if (!reactif) onSurvol(false);
   }, [reactif]);
@@ -154,8 +156,12 @@ export function LaboPresent({
     <group visible={!masque}>
       <group position={[X_LABO[id], Y_LABO[id], Z_LABOS]}>
         <group ref={groupe}>
-          <Salle etagereMurale couleurMur={l.couleur} />
-          <Enseigne labo={id} position={[-0.7, 2.55, -2.92]} />
+          {/* 03/12 : ni étagère murale, ni enseigne au-dessus du labo ; l'emblème est au centre du mur de gauche (Salle.tsx). */}
+          <Salle
+            couleurMur={l.couleur}
+            embleme={l.embleme}
+            produits={produitsDu(id)}
+          />
           {produits.map((produit) => {
             const e = EMPLACEMENTS[produit.emplacement];
             const largeur =
@@ -221,7 +227,6 @@ export function LaboPresent({
                   {marqueur}
                 </span>
               )}
-              {survol && <span className="labo-titre">{l.titre}</span>}
               {survol && avecOpportunite && (
                 <span className="labo-explication">
                   {phraseMarqueur(marqueur, recherche)}

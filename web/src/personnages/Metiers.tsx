@@ -78,8 +78,9 @@ export function Chimiste({ labo, geste, ...p }: P & { labo: IdLabo }) {
       geste={geste ?? 'travail'}
       couleur={l.couleur}
       tenue="blouse"
-      tete={
-        <group position={[0, -0.04, 0]} scale={0.5}>
+      // 03/12 : l'emblème du labo est un insigne sur la blouse, aplati contre elle (il coiffait la tête).
+      poitrine={
+        <group scale={[0.2, 0.2, 0.07]}>
           <EmblemeDeLabo type={l.embleme} />
         </group>
       }
