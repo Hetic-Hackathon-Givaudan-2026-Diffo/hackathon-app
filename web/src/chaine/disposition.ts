@@ -1,14 +1,20 @@
 import * as THREE from 'three';
 import { LABOS, SOURCES, type IdLaboPresent } from '../donnees/fictives';
 import {
+  auRdc,
   BANC_FUTUR,
   BANC_LARGEUR,
   BENNE,
   etageTri,
   LABO_FUTUR_X,
+  MINE_X,
+  MINE_Z,
   TOUR_Z,
   X_LABO,
   X_MIN_LABOS,
+  Y_ETAGE_LABO,
+  Y_LABO,
+  Z_LABOS,
 } from '../batiment/plan';
 
 // Où se trouve chaque maillon de la chaîne. Les décors et la simulation lisent les mêmes points.
@@ -19,6 +25,21 @@ export const SOL_DEHORS = -0.6; // le terrain autour de l'île
 export const S = etageTri('sentinelles');
 export const G = etageTri('garde-fous');
 export const J = etageTri('juges');
+
+// La tour pivotée de 90° (retours de Flora, 02/12 : elle s'ouvre vers la droite). Ses points sont écrits dans son repère
+// d'origine (face à la caméra, centrée en x = 0, z = TOUR_Z) ; monde() les tourne autour de son axe.
+// Le décor de la tour est dessiné dans ce repère, dans un groupe tourné (RepereTour.tsx) ; la simulation passe par monde().
+export const ROT_TOUR = Math.PI / 2;
+export const mondeXZ = (x: number, z: number): [number, number] => [
+  z - TOUR_Z,
+  TOUR_Z - x,
+];
+export const monde = (p: THREE.Vector3) => v(p.z - TOUR_Z, p.y, TOUR_Z - p.x);
+export const versTour = (p: THREE.Vector3): [number, number] => [
+  TOUR_Z - p.z,
+  p.x + TOUR_Z,
+];
+const FACE_GAUCHE = -J.profondeur / 2; // la face de la tour tournée vers les labos (x monde)
 
 // ---- La récolte : la mine des données (v2, retours de l'équipe du 13/11) ----
 // « Tout devrait sortir d'une seule source, sinon on sent que la donnée vient de nulle part » : la mer des signaux
@@ -52,24 +73,39 @@ export const VEINES: {
   poids: s.volumeJour,
 }));
 export const GALERIE_CONDAMNEE = { x: 19.2, largeur: 0.9 };
-// Les rails : le long des veines, vers la gauche, par le portail, jusqu'au bac du monte-charge.
 export const Y_RAIL = SOL + 0.04;
 export const PORTAIL = { x: MINE.x0, z: Z_RAIL };
-export const RAILS = [
-  v(18.9, Y_RAIL, Z_RAIL),
-  v(MINE.x0 - 0.2, Y_RAIL, Z_RAIL),
-  v(9.0, Y_RAIL, TOUR_Z + 1.4),
-  v(7.95, Y_RAIL, TOUR_Z + 1.4),
+export const RAIL_DEPART_X = MINE.x1 - 1.1; // le bout des rails, au fond de la galerie (repère de la mine)
+// La mine pivotée (retours de Flora, 02/12) : au fond, dans le prolongement de la tour, ouverte vers la droite comme elle,
+// le portail des rails tourné vers la tour. Ses points sont écrits dans son repère d'origine (ouverte face à la caméra,
+// portail à gauche) ; mondeMine() les tourne de 90°, comme monde() pour la tour (décor : Mine.tsx).
+const CENTRE_MINE = {
+  x: (MINE.x0 + MINE.x1) / 2,
+  z: (MINE.zFond + MINE.zAvant) / 2,
+};
+export const mondeMineXZ = (x: number, z: number): [number, number] => [
+  MINE_X + (z - CENTRE_MINE.z),
+  MINE_Z - (x - CENTRE_MINE.x),
 ];
+export const mondeMine = (p: THREE.Vector3) => {
+  const [x, z] = mondeMineXZ(p.x, p.z);
+  return v(x, p.y, z);
+};
+export const angleMine = (a: number) => a + Math.PI / 2;
+export const REPERE_MINE = {
+  position: [MINE_X, 0, MINE_Z] as const,
+  centre: CENTRE_MINE,
+};
 // L'île de l'usine : la tour et ses abords, la rue des labos qui s'étire à gauche, et le plateau de la mine à droite.
 // v2 : l'île s'avance aussi jusqu'au parvis des rayons, de l'autre côté du trottoir.
+// 02/12 : la tour pivotée déborde devant et derrière les labos ; le monte-charge et la benne sont derrière elle.
 export const ILES = [
-  { x0: -10.2, x1: 10.2, z0: -10.9, z1: 6.7 },
-  { x0: X_MIN_LABOS - 4.2, x1: 10.2, z0: -3.7, z1: 6.7 },
-  { x0: 9.8, x1: 21.2, z0: -12.2, z1: -2.6 },
+  { x0: -4.2, x1: 3.4, z0: -15.0, z1: -1.2 },
+  { x0: X_MIN_LABOS - 4.2, x1: 3.4, z0: -3.9 + Z_LABOS, z1: 4.4 + Z_LABOS },
+  { x0: MINE_X - 5.0, x1: MINE_X + 3.0, z0: MINE_Z - 5.6, z1: -14.6 },
 ];
 
-// ---- Le monte-charge ----
+// ---- Le monte-charge (repère de la tour : il se dresse derrière elle) ----
 export const BAC_MC = v(7.4, SOL + 0.06, TOUR_Z + 1.4);
 export const ABORD_BAC_MC: [number, number] = [8.15, TOUR_Z + 1.75];
 export const MC = { x: 6.5, z: TOUR_Z + 0.5, haut: S.y + 1.4 };
@@ -80,6 +116,16 @@ export const CHEMIN_MC = [
   v(MC.x, MC.haut, MC.z),
   v(BAC_S.x, MC.haut, BAC_S.z),
   v(BAC_S.x, S.y + 0.35, BAC_S.z),
+].map(monde);
+export const BAC_MC_MONDE = monde(BAC_MC);
+export const BAC_S_MONDE = monde(BAC_S);
+// Les rails : le long des veines, vers la gauche, par le portail, puis entre la tour et la mine jusqu'au bac du monte-charge.
+const SORTIE_MINE = mondeMine(v(MINE.x0 - 0.2, Y_RAIL, Z_RAIL));
+export const RAILS = [
+  mondeMine(v(RAIL_DEPART_X, Y_RAIL, Z_RAIL)),
+  SORTIE_MINE,
+  v(SORTIE_MINE.x, Y_RAIL, BAC_MC_MONDE.z),
+  v(BAC_MC_MONDE.x - 0.55, Y_RAIL, BAC_MC_MONDE.z),
 ];
 
 // ---- Les Sentinelles : six bureaux, et une boucle à sens unique ----
@@ -89,7 +135,7 @@ export const CHEMIN_MC = [
 // trois données au bac ; elles rentrent par l'allée du retour, juste derrière les bureaux, sans rien traverser.
 // On ne traverse qu'en partant, depuis son bureau, quand les deux allées sont libres ; dans une allée, on attend la personne
 // devant soi : jamais de face-à-face.
-export const BUREAUX_S = [-4.9, -3.5, -2.1, -0.7, 0.7, 2.1]; // x des bureaux ; on travaille derrière, face à la caméra
+export const BUREAUX_S = [-3.9, -2.65, -1.4, -0.15, 1.1, 2.35]; // resserrés pour l'étage de 9,5 (02/12) // x des bureaux ; on travaille derrière, face à la caméra
 export const BUREAU_S_Z = TOUR_Z + 1.05;
 export const POSTE_S_Z = TOUR_Z + 0.2;
 export const Z_RETOUR_S = TOUR_Z - 0.6;
@@ -121,7 +167,7 @@ const courbe = (a: THREE.Vector3, b: THREE.Vector3, levee: number) => {
   return new THREE.QuadraticBezierCurve3(a, c, b);
 };
 export const TUYAU_REJET = courbe(
-  v(GOUTTIERE.x1, GOUTTIERE.y, GOUTTIERE.z),
+  monde(v(GOUTTIERE.x1, GOUTTIERE.y, GOUTTIERE.z)),
   BOUCHE_BENNE.clone(),
   0.6,
 );
@@ -138,6 +184,7 @@ export const ANNEAU_J = {
   zAvant: TOUR_Z + 1.3,
 };
 export const ENTREE_J = v(CHUTE_GJ.x, J.y + 0.02, CHUTE_GJ.z);
+export const ENTREE_J_MONDE = monde(ENTREE_J);
 export const ABORD_ENTREE_J: [number, number] = [ANNEAU_J.xG, ANNEAU_J.zFond];
 export const POSTES_J: [number, number][] = [
   [-1.65, TOUR_Z - 0.15],
@@ -148,27 +195,27 @@ export const POSTES_J: [number, number][] = [
 export const TRIBUNE = { x: 0, largeur: 4.4, z: TOUR_Z + 0.5 };
 export const SORTIES_J = {
   present: {
-    bouche: v(-3.3, J.y + 0.55, TOUR_Z + 1.3),
+    bouche: v(-(J.largeur / 2 - 0.45), J.y + 0.55, TOUR_Z + 1.3),
     abord: [ANNEAU_J.xG, TOUR_Z + 0.85] as [number, number],
   },
   futur: {
-    bouche: v(3.3, J.y + 0.55, TOUR_Z + 1.3),
+    bouche: v(J.largeur / 2 - 0.45, J.y + 0.55, TOUR_Z + 1.3),
     abord: [ANNEAU_J.xD, TOUR_Z + 0.85] as [number, number],
   },
   buzz: {
-    bouche: v(3.3, J.y + 0.4, TOUR_Z - 1.1),
+    bouche: v(J.largeur / 2 - 0.45, J.y + 0.4, TOUR_Z - 1.1),
     abord: [ANNEAU_J.xD, ANNEAU_J.zFond] as [number, number],
   },
 };
 
 // ---- Les labos : la réception (l'entonnoir) et le plateau où l'on vient chercher les paquets ----
 export const receptionPresent = (l: IdLaboPresent) =>
-  v(X_LABO[l] + 2.7, 1.75, -2.4);
+  v(X_LABO[l] + 2.7, 1.75 + Y_LABO[l], -2.4 + Z_LABOS);
 export const plateauPresent = (l: IdLaboPresent) =>
-  v(X_LABO[l] + 3.05, 0.04, -1.2);
+  v(X_LABO[l] + 3.05, 0.04 + Y_LABO[l], -1.2 + Z_LABOS);
 export const abordPlateauPresent = (l: IdLaboPresent): [number, number] => [
   X_LABO[l] + 2.62,
-  -1.2,
+  -1.2 + Z_LABOS,
 ];
 export const RECEPTION_FUTUR = v(LABO_FUTUR_X - 3.05, 1.75, -2.0);
 export const PLATEAU_FUTUR = v(LABO_FUTUR_X - 3.05, 0.04, -1.2);
@@ -182,45 +229,83 @@ export const PREMIER_LABO: IdLaboPresent = LABOS[0].id;
 // La distribution vers les labos :
 // les autres sont servis par une conduite qui longe le haut des murs du fond, avec une descente par labo.
 export const Y_CONDUITE = 3.7;
-export const Z_CONDUITE = -3.6;
-const DEPART_CONDUITE = v(-3.5, Y_CONDUITE, Z_CONDUITE);
-export const TUYAU_VERS_CONDUITE = courbe(
-  SORTIES_J.present.bouche.clone(),
-  DEPART_CONDUITE.clone(),
-  0.4,
-);
+export const Z_CONDUITE = -3.6 + Z_LABOS;
+// Elle part dans le jour entre la tour et les labos ; les labos de l'étage ont la leur, un étage plus haut (une montée).
+const DEPART_CONDUITE = v(FACE_GAUCHE - 0.3, Y_CONDUITE, Z_CONDUITE);
+const DEPART_HAUT = v(DEPART_CONDUITE.x, Y_CONDUITE + Y_ETAGE_LABO, Z_CONDUITE);
+// Les labos sont collés à la tour (02/12) : depuis la bouche du présent, le tuyau monte sous le plafond des Juges,
+// longe leur mur du fond par l'intérieur, puis le traverse vers le labo ou vers la conduite, derrière les labos.
+const BOUCHE_PRESENT = monde(SORTIES_J.present.bouche);
+const LE_LONG_DU_MUR = FACE_GAUCHE + 0.45;
+const SORTIE_INTERIEURE = [
+  BOUCHE_PRESENT,
+  v(BOUCHE_PRESENT.x, 3.3, BOUCHE_PRESENT.z),
+  v(LE_LONG_DU_MUR, 3.9, BOUCHE_PRESENT.z - 0.2),
+];
+const tuyau = (points: THREE.Vector3[]) =>
+  new THREE.CatmullRomCurve3(
+    points.map((p) => p.clone()),
+    false,
+    'centripetal',
+  );
+export const TUYAU_VERS_CONDUITE = tuyau([
+  ...SORTIE_INTERIEURE,
+  v(LE_LONG_DU_MUR, 3.9, Z_CONDUITE + 0.3),
+  DEPART_CONDUITE,
+]);
 export const descente = (l: IdLaboPresent) => {
   const r = receptionPresent(l);
+  const y = Y_CONDUITE + Y_LABO[l];
   return new THREE.CatmullRomCurve3([
-    v(r.x, Y_CONDUITE, Z_CONDUITE),
-    v(r.x, Y_CONDUITE - 0.6, Z_CONDUITE + 0.5),
-    v(r.x, 2.3, r.z - 0.15),
+    v(r.x, y, Z_CONDUITE),
+    v(r.x, y - 0.6, Z_CONDUITE + 0.5),
+    v(r.x, r.y + 0.55, r.z - 0.15),
     r.clone(),
   ]);
 };
-const LABOS_DESSERVIS = (Object.keys(X_LABO) as IdLaboPresent[]).filter(
+export const LABOS_DESSERVIS = (Object.keys(X_LABO) as IdLaboPresent[]).filter(
   (l) => l !== PREMIER_LABO,
 );
-const xMin = Math.min(...LABOS_DESSERVIS.map((l) => receptionPresent(l).x));
+const xMin = (ls: IdLaboPresent[]) =>
+  Math.min(...ls.map((l) => receptionPresent(l).x));
+const DESSERVIS_RDC = LABOS_DESSERVIS.filter(auRdc);
+const DESSERVIS_HAUT = LABOS_DESSERVIS.filter((l) => !auRdc(l));
 export const CONDUITE = new THREE.LineCurve3(
   DEPART_CONDUITE.clone(),
-  v(xMin, Y_CONDUITE, Z_CONDUITE),
+  v(xMin(DESSERVIS_RDC), Y_CONDUITE, Z_CONDUITE),
 );
-export const TUYAU_PATISSERIE = courbe(
-  SORTIES_J.present.bouche.clone(),
-  receptionPresent(PREMIER_LABO),
-  2.4,
+export const MONTEE = new THREE.LineCurve3(
+  DEPART_CONDUITE.clone(),
+  DEPART_HAUT.clone(),
 );
+export const CONDUITE_HAUT = new THREE.LineCurve3(
+  DEPART_HAUT.clone(),
+  v(xMin(DESSERVIS_HAUT), DEPART_HAUT.y, Z_CONDUITE),
+);
+const R1 = receptionPresent(PREMIER_LABO);
+export const TUYAU_PATISSERIE = tuyau([
+  ...SORTIE_INTERIEURE,
+  v(LE_LONG_DU_MUR, 3.9, R1.z),
+  v(R1.x, R1.y + 0.9, R1.z),
+  R1,
+]);
 
 // Le trajet complet d'une preuve, de la bouche des Juges jusqu'au plateau de son labo.
 export function trajetVersLabo(l: IdLaboPresent): THREE.Vector3[] {
   const r = receptionPresent(l);
-  const fin = [v(r.x, 0.9, r.z), plateauPresent(l).clone().setY(0.2)];
+  const fin = [
+    v(r.x, 0.9 + Y_LABO[l], r.z),
+    plateauPresent(l)
+      .clone()
+      .setY(0.2 + Y_LABO[l]),
+  ];
   if (l === PREMIER_LABO)
     return [...echantillons(TUYAU_PATISSERIE, 20), ...fin];
+  const montee = auRdc(l) ? [] : [DEPART_HAUT.clone()];
   return [
     ...echantillons(TUYAU_VERS_CONDUITE, 12),
-    v(r.x, Y_CONDUITE, Z_CONDUITE),
+    ...montee,
+    v(r.x, Y_CONDUITE + Y_LABO[l], Z_CONDUITE),
     ...echantillons(descente(l), 10).slice(1),
     ...fin,
   ];
@@ -230,7 +315,7 @@ function echantillons(c: THREE.Curve<THREE.Vector3>, n: number) {
 }
 
 export const TUYAU_FUTUR = courbe(
-  SORTIES_J.futur.bouche.clone(),
+  monde(SORTIES_J.futur.bouche),
   RECEPTION_FUTUR.clone(),
   2.4,
 );
@@ -267,7 +352,7 @@ export function trajetVersBanc(depart: THREE.Vector3[]): THREE.Vector3[] {
   ];
 }
 export const TUYAU_BUZZ = courbe(
-  SORTIES_J.buzz.bouche.clone(),
+  monde(SORTIES_J.buzz.bouche),
   BOUCHE_BENNE.clone(),
   0.3,
 );

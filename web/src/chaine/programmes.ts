@@ -4,12 +4,10 @@ import {
   auPresent,
   CONCEPTS,
   dossier,
-  formeDe,
   labo,
   LABOS,
   lieuDeTravail,
   MOTIFS_ECART,
-  NOM_FORME,
   PRODUITS,
   tendance,
   TENDANCES,
@@ -31,8 +29,10 @@ import {
   VOIE_DROITE_Z,
   VOIE_GAUCHE_Z,
   X_LABO,
+  Y_LABO,
+  Z_LABOS,
 } from '../batiment/plan';
-import { nuance, VERDICT } from '../style/palette';
+import { nuance } from '../style/palette';
 import { MOT_VERDICT } from '../ui/mots';
 import {
   aller,
@@ -55,20 +55,39 @@ import * as D from './disposition';
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export const DUREE_CONCEPT = 9; // secondes : l'invité et son hôte préparent le concept ensemble
-const BRUT = ['#F6F0E6', '#EFE7DA', '#F9F4EC', '#E9E0D2'];
+// Retour de Flora (02/12) : un orbe reste noir jusqu'aux Juges, qui lui donnent la couleur du segment (labo) de sa tendance.
+const NOIR = '#1E1C1A';
+export const couleurDeTendance = (t?: Tendance) => {
+  const l = t && lieuDeTravail(t);
+  return l && l !== 'benne' && l !== 'futur' ? labo(l).couleur : SANS_TENDANCE;
+};
 const SANS_TENDANCE = '#B7B0A8';
 const ECARTE = '#9C958D';
 const angleVers = (o: Ouvrier, x: number, z: number) =>
   Math.atan2(x - o.pos.x, z - o.pos.z);
+// La tour est pivotée (disposition.ts, monde) : ses ouvriers pensent dans le repère de la tour ; T() traduit un point,
+// R() un angle, et enTour() lit la position d'un collègue dans ce repère.
+const T = D.mondeXZ;
+const R = (angle: number) => angle + D.ROT_TOUR;
+const enTour = (o: Ouvrier) => D.versTour(o.pos);
+const enMonde = (x: number, y: number, z: number): [number, number, number] => {
+  const [a, b] = T(x, z);
+  return [a, y, b];
+};
 
 // Le tapis roulant des Garde-fous : chaque paquet file vers la station la moins chargée et y attend son contrôle.
 class Tapis {
   files: Signal[][] = D.STATIONS_G.map(() => []);
-  enRoute: { s: Signal; cible: number; station: number | null }[] = [];
+  // x : la position le long du tapis, dans le repère de la tour (la tour est pivotée, le tapis ne suit plus l'axe x du monde).
+  enRoute: { s: Signal; x: number; cible: number; station: number | null }[] =
+    [];
   private tour = 0;
   constructor(private versJuges: (s: Signal) => void) {}
   private y(s: Signal) {
     return D.TAPIS.y + s.taille / 2 + 0.03;
+  }
+  private placer(s: Signal, x: number) {
+    s.pos.copy(D.monde(v(x, this.y(s), D.TAPIS.z)));
   }
   private charge(i: number) {
     return (
@@ -77,7 +96,7 @@ class Tapis {
   }
   poser(s: Signal) {
     s.pose = true;
-    s.pos.set(D.TAPIS.x0, this.y(s), D.TAPIS.z);
+    this.placer(s, D.TAPIS.x0);
     const n = D.STATIONS_G.length;
     let mieux = this.tour % n;
     for (let k = 1; k < n; k++) {
@@ -85,13 +104,18 @@ class Tapis {
       if (this.charge(i) < this.charge(mieux)) mieux = i;
     }
     this.tour = mieux + 1;
-    this.enRoute.push({ s, cible: D.STATIONS_G[mieux], station: mieux });
+    this.enRoute.push({
+      s,
+      x: D.TAPIS.x0,
+      cible: D.STATIONS_G[mieux],
+      station: mieux,
+    });
   }
   reprendre(s: Signal, x: number) {
     s.pose = true;
     s.porteur = undefined;
-    s.pos.set(x, this.y(s), D.TAPIS.z);
-    this.enRoute.push({ s, cible: D.TAPIS.x1, station: null });
+    this.placer(s, x);
+    this.enRoute.push({ s, x, cible: D.TAPIS.x1, station: null });
   }
   prendre(i: number) {
     const s = this.files[i].shift();
@@ -101,14 +125,15 @@ class Tapis {
   private ranger(i: number) {
     const amont = Math.sign(D.TAPIS.x0 - D.TAPIS.x1);
     this.files[i].forEach((s, k) =>
-      s.pos.set(D.STATIONS_G[i] + amont * k * 0.32, this.y(s), D.TAPIS.z),
+      this.placer(s, D.STATIONS_G[i] + amont * k * 0.32),
     );
   }
   pas(dt: number) {
     for (const e of [...this.enRoute]) {
-      const d = e.cible - e.s.pos.x;
-      e.s.pos.x += Math.sign(d) * Math.min(Math.abs(d), 0.9 * dt);
-      if (Math.abs(e.cible - e.s.pos.x) < 0.01) {
+      const d = e.cible - e.x;
+      e.x += Math.sign(d) * Math.min(Math.abs(d), 0.9 * dt);
+      this.placer(e.s, e.x);
+      if (Math.abs(e.cible - e.x) < 0.01) {
         this.enRoute.splice(this.enRoute.indexOf(e), 1);
         if (e.station !== null) {
           this.files[e.station].push(e.s);
@@ -205,10 +230,10 @@ const MOTIF_COURT: Record<string, string> = {
 
 export function creerMonde(): Monde {
   const m = new Monde();
-  const bacMC = new Pile(D.BAC_MC, 3, 0.2);
-  const bacS = new Pile(D.BAC_S, 3, 0.2);
+  const bacMC = new Pile(D.BAC_MC_MONDE, 3, 0.2);
+  const bacS = new Pile(D.BAC_S_MONDE, 3, 0.2);
   // Les cagettes (0,3 de large, 0,2 de profondeur) se rangent côte à côte sans se chevaucher.
-  const entreeJ = new Pile(D.ENTREE_J, 2, 0.34, 0.26);
+  const entreeJ = new Pile(D.ENTREE_J_MONDE, 2, 0.34, 0.26);
   const plateaux = Object.fromEntries(
     LABOS.map((l) => [l.id, new Pile(D.plateauPresent(l.id), 2, 0.34, 0.26)]),
   ) as Record<IdLaboPresent, Pile>;
@@ -232,9 +257,11 @@ export function creerMonde(): Monde {
     raconter(m, s, 'Il tombe chez les Juges.', 'juges');
     const pts = [
       s.pos.clone(),
-      v(D.TAPIS.x1, s.pos.y, D.CHUTE_GJ.z),
-      v(D.CHUTE_GJ.x, D.G.y + 0.2, D.CHUTE_GJ.z),
-      v(D.CHUTE_GJ.x, D.J.y + 0.2, D.CHUTE_GJ.z),
+      ...[
+        v(D.TAPIS.x1, s.pos.y, D.CHUTE_GJ.z),
+        v(D.CHUTE_GJ.x, D.G.y + 0.2, D.CHUTE_GJ.z),
+        v(D.CHUTE_GJ.x, D.J.y + 0.2, D.CHUTE_GJ.z),
+      ].map(D.monde),
     ];
     m.envoyer(s, chemin(pts), 1.8, () => entreeJ.ajouter(s));
   });
@@ -250,12 +277,14 @@ export function creerMonde(): Monde {
   const affleurer = (i: number): Signal => {
     const veine = D.VEINES[i];
     const s = m.creer(
-      v(
-        veine.x + (m.rand() - 0.5) * 0.5,
-        0.35 + m.rand() * 0.9,
-        D.Z_VEINE + 0.08,
+      D.mondeMine(
+        v(
+          veine.x + (m.rand() - 0.5) * 0.5,
+          0.35 + m.rand() * 0.9,
+          D.Z_VEINE + 0.08,
+        ),
       ),
-      BRUT[Math.floor(m.rand() * BRUT.length)],
+      NOIR,
       0.13,
     );
     s.source = veine.court;
@@ -272,10 +301,9 @@ export function creerMonde(): Monde {
     const s = affleurer(i);
     attenteSuivi.veine = i;
     attenteSuivi.s = s;
-    const forme = NOM_FORME[formeDe(s.source)];
     const recit = valide
-      ? `Une donnée affleure dans la veine ${s.source} : ${forme}, la forme de sa source. On la suit jusqu'au bout de la chaîne.`
-      : `Une donnée affleure dans la veine ${s.source} (${forme}), prise au hasard : la plupart sont écartées en route.`;
+      ? `Une donnée affleure dans la veine ${s.source} : un orbe noir, encore brut. On la suit jusqu'au bout de la chaîne.`
+      : `Une donnée affleure dans la veine ${s.source} (un orbe noir), prise au hasard : la plupart sont écartées en route.`;
     m.suivi = { signal: s, recit, etape: 'mine', fini: false, valide };
   };
   // Le sort d'une donnée suivie « valide » : une tendance qui travaille dans un labo, tour à tour le présent et le futur,
@@ -356,7 +384,9 @@ export function creerMonde(): Monde {
       new Ouvrier(
         `collecteur-${i}`,
         'collecteur',
-        [veine.x, D.SOL, D.Z_MINEUR],
+        ((p) => [p.x, p.y, p.z] as [number, number, number])(
+          D.mondeMine(v(veine.x, D.SOL, D.Z_MINEUR)),
+        ),
         'mine',
       ),
       function* (m, o): Programme {
@@ -368,14 +398,19 @@ export function creerMonde(): Monde {
           m.suivi.signal === attenteSuivi.s &&
           !m.suivi.fini;
         while (true) {
-          yield* aller(o, veine.x, D.Z_MINEUR);
+          yield* aller(o, ...D.mondeMineXZ(veine.x, D.Z_MINEUR));
           yield* attendreQue(
             o,
             () => placeEnHaut() || suiviIci(),
             'repos',
-            Math.PI,
+            D.angleMine(Math.PI),
           );
-          yield* attendre(o, suiviIci() ? 0.9 : coup, 'marteau', Math.PI);
+          yield* attendre(
+            o,
+            suiviIci() ? 0.9 : coup,
+            'marteau',
+            D.angleMine(Math.PI),
+          );
           let s: Signal;
           if (suiviIci()) {
             s = attenteSuivi.s;
@@ -388,10 +423,10 @@ export function creerMonde(): Monde {
             `Un Mineur l'extrait de la veine ${veine.court}, avec sa date, et la pose dans un wagonnet.`,
           );
           m.stats.recoltes++;
-          yield* aller(o, veine.x, D.Z_ABORD_RAIL);
-          yield* attendre(o, 0.4, 'porter', 0);
+          yield* aller(o, ...D.mondeMineXZ(veine.x, D.Z_ABORD_RAIL));
+          yield* attendre(o, 0.4, 'porter', D.angleMine(0));
           o.mains.pop();
-          rails.poser(s, D.RAILS[0].x - veine.x);
+          rails.poser(s, D.RAIL_DEPART_X - veine.x);
         }
       },
     );
@@ -406,21 +441,23 @@ export function creerMonde(): Monde {
     const o = new Ouvrier(
       `sentinelle-${i}`,
       'sentinelle',
-      [bx, D.S.y, D.POSTE_S_Z],
+      enMonde(bx, D.S.y, D.POSTE_S_Z),
       'sentinelles',
     );
     sentinelles.push(o);
     m.ajouterOuvrier(o, function* (m, o): Programme {
       o.vitesse = 2.3; // six bureaux en ligne : les plus éloignés du bac ont du chemin
       const marcher = (x: number, z: number) =>
-        allerEnFile(o, x, z, sentinelles);
+        allerEnFile(o, ...T(x, z), sentinelles);
+      const allerT = (x: number, z: number) => aller(o, ...T(x, z));
       // On ne part de son bureau que si les deux allées sont libres à sa hauteur : l'allée du retour (on arrive de la droite)
       // et l'allée de l'aller (on arrive de la gauche). On attend à son bureau, sans gêner personne.
-      const dans = (a: Ouvrier, z: number, de: number, a_: number) =>
-        a !== o &&
-        Math.abs(a.pos.z - z) < 0.45 &&
-        a.pos.x > bx + de &&
-        a.pos.x < bx + a_;
+      const dans = (a: Ouvrier, z: number, de: number, a_: number) => {
+        const [ax, az] = enTour(a);
+        return (
+          a !== o && Math.abs(az - z) < 0.45 && ax > bx + de && ax < bx + a_
+        );
+      };
       const peutPartir = () =>
         !sentinelles.some(
           (a) =>
@@ -432,10 +469,10 @@ export function creerMonde(): Monde {
           o,
           peutPartir,
           o.mains.length ? 'attente' : 'guet',
-          0,
+          R(0),
         );
-        yield* aller(o, bx, D.Z_RETOUR_S);
-        yield* aller(o, bx, D.Z_ALLER_S);
+        yield* allerT(bx, D.Z_RETOUR_S);
+        yield* allerT(bx, D.Z_ALLER_S);
         const p = o.mains[0];
         if (p) {
           yield* marcher(...D.LANCER_S);
@@ -443,13 +480,13 @@ export function creerMonde(): Monde {
             o,
             0.35,
             'porter',
-            angleVers(o, D.CHUTE_SG.x, D.CHUTE_SG.z),
+            angleVers(o, ...T(D.CHUTE_SG.x, D.CHUTE_SG.z)),
           );
           o.mains.pop();
           raconter(
             m,
             p,
-            'Elle lance la cagette dans la chute, par-dessus l’allée du retour : direction les Garde-fous.',
+            'Elle lance l’orbe dans la chute, par-dessus l’allée du retour : direction les Garde-fous.',
             'garde-fous',
           );
           const haut = v(
@@ -461,9 +498,11 @@ export function creerMonde(): Monde {
             p,
             chemin([
               p.pos.clone(),
-              haut,
-              v(D.CHUTE_SG.x, D.S.y + 0.35, D.CHUTE_SG.z),
-              v(D.CHUTE_SG.x, D.TAPIS.y + 0.15, D.CHUTE_SG.z),
+              ...[
+                haut,
+                v(D.CHUTE_SG.x, D.S.y + 0.35, D.CHUTE_SG.z),
+                v(D.CHUTE_SG.x, D.TAPIS.y + 0.15, D.CHUTE_SG.z),
+              ].map(D.monde),
             ]),
             1.4,
             () => tapis.poser(p),
@@ -480,7 +519,7 @@ export function creerMonde(): Monde {
             o,
             0.35,
             'ramasser',
-            angleVers(o, D.BAC_S.x, D.BAC_S.z),
+            angleVers(o, D.BAC_S_MONDE.x, D.BAC_S_MONDE.z),
           );
           reserves.bacS -= 3;
           prendreEnMain(o, bacS.prendre((x) => suivie(x)) ?? bacS.prendre()!);
@@ -493,11 +532,11 @@ export function creerMonde(): Monde {
         }
         yield* marcher(...D.SORTIE_BAC_S);
         yield* marcher(bx, D.Z_RETOUR_S);
-        yield* aller(o, bx, D.POSTE_S_Z);
+        yield* allerT(bx, D.POSTE_S_Z);
       };
       while (true) {
         if (!o.mains.length) {
-          yield* attendreQue(o, () => libresBacS() >= 3, 'guet', 0);
+          yield* attendreQue(o, () => libresBacS() >= 3, 'guet', R(0));
           reserves.bacS += 3;
           yield* tour(true);
           if (!o.mains.length) continue;
@@ -507,14 +546,14 @@ export function creerMonde(): Monde {
           o.mains[0],
           'À son bureau, elle la lit, avec les deux autres.',
         );
-        yield* attendre(o, 2.0, 'lecture', 0);
+        yield* attendre(o, 2.0, 'lecture', R(0));
         const suiviIci = o.mains.some((x) => suivie(x));
         const sources = o.mains.map((x) => x.source ?? '');
         for (const s of o.mains) m.retirer(s);
         o.mains = [];
         const valide = suiviIci && m.suivi!.valide;
         const t = valide ? tendanceValide() : choisirTendance(m);
-        const p = m.creer(o.pos, t ? t.couleur : SANS_TENDANCE, 0.2);
+        const p = m.creer(o.pos, NOIR, 0.2);
         p.sources = sources;
         p.tendance = t?.id;
         p.rejete = !valide && (!t || m.rand() < 0.25);
@@ -532,12 +571,12 @@ export function creerMonde(): Monde {
             m,
             p,
             t
-              ? `Elle les range dans une cagette à la couleur de « ${t.nom} » ; leurs formes dépassent du dessus, chaque donnée garde sa source.${ensemble}`
-              : 'Aucune tendance suivie n’y correspond : la cagette reste grise.',
+              ? `Elle les réunit en un orbe : « ${t.nom} ». Il reste noir jusqu’aux Juges.${ensemble}`
+              : 'Aucune tendance suivie n’y correspond : l’orbe reste gris.',
           );
         }
         m.stats.regroupes++;
-        yield* attendre(o, 0.5, 'lecture', 0);
+        yield* attendre(o, 0.5, 'lecture', R(0));
         yield* tour(false);
       }
     });
@@ -549,12 +588,12 @@ export function creerMonde(): Monde {
       new Ouvrier(
         `garde-${i}`,
         'garde-fou',
-        [sx, D.G.y, D.POSTE_G_Z],
+        enMonde(sx, D.G.y, D.POSTE_G_Z),
         'garde-fous',
       ),
       function* (m, o): Programme {
         while (true) {
-          yield* attendreQue(o, () => tapis.files[i].length > 0, 'repos', 0);
+          yield* attendreQue(o, () => tapis.files[i].length > 0, 'repos', R(0));
           const s = tapis.prendre(i)!;
           prendreEnMain(o, s);
           raconter(
@@ -562,8 +601,8 @@ export function creerMonde(): Monde {
             s,
             'Un Garde-fou l’examine : doublon, source douteuse, hors sujet, publicité ?',
           );
-          yield* attendre(o, 1.8, 'lecture', 0);
-          yield* attendre(o, 1.2, 'tampon', 0);
+          yield* attendre(o, 1.8, 'lecture', R(0));
+          yield* attendre(o, 1.2, 'tampon', R(0));
           if (s.rejete) {
             annoncer(
               m,
@@ -571,14 +610,14 @@ export function creerMonde(): Monde {
               `Écarté : ${MOTIF_COURT[s.motif ?? ''] ?? 'hors sujet'}`,
               'ecarte',
             );
-            yield* attendre(o, 0.45, 'porter', Math.PI);
+            yield* attendre(o, 0.45, 'porter', R(Math.PI));
             o.mains.pop();
             s.couleur.set(ECARTE);
             m.stats.ecartes++;
             const pts = [
               s.pos.clone(),
-              v(o.pos.x, D.GOUTTIERE.y + 0.12, D.GOUTTIERE.z),
-              v(D.GOUTTIERE.x1, D.GOUTTIERE.y, D.GOUTTIERE.z),
+              D.monde(v(sx, D.GOUTTIERE.y + 0.12, D.GOUTTIERE.z)),
+              D.monde(v(D.GOUTTIERE.x1, D.GOUTTIERE.y, D.GOUTTIERE.z)),
               ...echantillonner(D.TUYAU_REJET, 14).slice(1),
               D.PILE_BENNE.clone(),
             ];
@@ -599,12 +638,12 @@ export function creerMonde(): Monde {
                 true,
               );
             });
-            yield* attendre(o, 0.35, 'repos', 0);
+            yield* attendre(o, 0.35, 'repos', R(0));
           } else {
             annoncer(m, o, 'Gardé');
             raconter(m, s, 'Gardé : il repart sur le tapis, vers les Juges.');
             o.mains.pop();
-            tapis.reprendre(s, o.pos.x);
+            tapis.reprendre(s, sx);
             m.stats.gardes++;
           }
         }
@@ -619,27 +658,34 @@ export function creerMonde(): Monde {
   const A = D.ANNEAU_J;
   const aLEntree = new Set<Ouvrier>(); // qui attend un paquet au coin de l'entrée : il ne gêne pas ceux qui repartent
   D.POSTES_J.forEach(([hx, hz], i) => {
-    const o = new Ouvrier(`juge-${i}`, 'juge', [hx, D.J.y, hz], 'juges');
+    const o = new Ouvrier(`juge-${i}`, 'juge', enMonde(hx, D.J.y, hz), 'juges');
     juges.push(o);
     m.ajouterOuvrier(o, function* (m, o): Programme {
       o.vitesse = 2.4;
       const marcher = (x: number, z: number) =>
-        allerEnFile(o, x, z, juges, undefined, (a) => aLEntree.has(a));
+        allerEnFile(o, ...T(x, z), juges, undefined, (a) => aLEntree.has(a));
       const fondLibre = () =>
-        !juges.some(
-          (a) =>
+        !juges.some((a) => {
+          const [ax, az] = enTour(a);
+          return (
             a !== o &&
             !aLEntree.has(a) &&
-            Math.abs(a.pos.z - A.zFond) < 0.45 &&
-            a.pos.x > hx - 1.6 &&
-            a.pos.x < hx + 0.9,
-        );
+            Math.abs(az - A.zFond) < 0.45 &&
+            ax > hx - 1.6 &&
+            ax < hx + 0.9
+          );
+        });
       const deposer = function* (bouche: THREE.Vector3): Programme {
-        yield* attendre(o, 0.3, 'porter', angleVers(o, bouche.x, bouche.z));
+        yield* attendre(
+          o,
+          0.3,
+          'porter',
+          angleVers(o, ...T(bouche.x, bouche.z)),
+        );
         o.mains.pop();
       };
       // Au départ, il est à son poste, les mains vides : il rejoint l'anneau et fait le tour jusqu'à l'entrée.
-      yield* attendreQue(o, fondLibre, 'repos', 0);
+      yield* attendreQue(o, fondLibre, 'repos', R(0));
       yield* marcher(hx, A.zFond);
       yield* marcher(A.xD, A.zFond);
       yield* marcher(A.xD, A.zAvant);
@@ -653,10 +699,10 @@ export function creerMonde(): Monde {
           o,
           () => entreeJ.items.length > 0,
           'repos',
-          -Math.PI / 2,
+          R(-Math.PI / 2),
         );
         aLEntree.delete(o);
-        yield* attendre(o, 0.3, 'ramasser', -Math.PI / 2);
+        yield* attendre(o, 0.3, 'ramasser', R(-Math.PI / 2));
         const s = entreeJ.prendre((x) => suivie(x)) ?? entreeJ.prendre();
         if (!s) continue;
         prendreEnMain(o, s);
@@ -667,10 +713,10 @@ export function creerMonde(): Monde {
         );
         yield* marcher(hx, A.zFond);
         yield* marcher(hx, hz);
-        yield* attendre(o, 1.6, 'marteau', 0);
+        yield* attendre(o, 1.6, 'marteau', R(0));
         const t = TENDANCES.find((x) => x.id === s.tendance);
         const verdict = t?.verdict ?? 'buzz';
-        s.couleur.set(VERDICT[verdict]);
+        s.couleur.set(couleurDeTendance(t)); // un buzz ne va dans aucun labo : il reste gris
         annoncer(
           m,
           o,
@@ -683,7 +729,7 @@ export function creerMonde(): Monde {
           raconter(
             m,
             s,
-            `Il rejoint le dossier de « ${t.nom} » sur le mur : ${m.preuves[t.id]} preuves. Verdict de la tendance : ${MOT_VERDICT[verdict].toLowerCase()}, confiance ${Math.round(t.confiance * 100)} %.`,
+            `Il rejoint le dossier de « ${t.nom} » sur le mur : ${m.preuves[t.id]} preuves. Verdict de la tendance : ${MOT_VERDICT[verdict].toLowerCase()}, confiance ${Math.round(t.confiance * 100)} %. L’orbe prend la couleur de son segment.`,
           );
         }
         m.stats.juges++;
@@ -693,7 +739,7 @@ export function creerMonde(): Monde {
         const sortie = D.SORTIES_J[cle];
         // Le tour, dans le sens de l'anneau, jusqu'à la sortie du paquet : le coin du fond (buzz), le côté droit (futur),
         // ou le côté gauche après l'allée de devant (présent).
-        yield* attendreQue(o, fondLibre, 'attente', 0);
+        yield* attendreQue(o, fondLibre, 'attente', R(0));
         yield* marcher(hx, A.zFond);
         yield* marcher(A.xD, A.zFond);
         if (cle !== 'buzz') {
@@ -708,7 +754,7 @@ export function creerMonde(): Monde {
           }
         }
         yield* deposer(sortie.bouche);
-        const debut = [s.pos.clone(), sortie.bouche.clone()];
+        const debut = [s.pos.clone(), D.monde(sortie.bouche)];
         if (lieu !== 'futur' && lieu !== 'benne') {
           // Vers un labo du présent : le tuyau direct, ou la conduite du fond puis la descente du labo.
           const pts = [...debut, ...D.trajetVersLabo(lieu).slice(1)];
@@ -850,18 +896,19 @@ export function creerMonde(): Monde {
       const x0 = X_LABO[produit.labo];
       const poste = EMPLACEMENTS[produit.emplacement];
       const plateau = plateaux[produit.labo];
+      const z0 = Z_LABOS;
       const L = (pts: [number, number][]) =>
-        pts.map(([x, z]) => [x0 + x, z] as [number, number]);
+        pts.map(([x, z]) => [x0 + x, z0 + z] as [number, number]);
       const home: [number, number] = [
         x0 + poste.x + (i - (produit.tendances.length - 1) / 2) * 0.95,
-        poste.z - 0.95,
+        z0 + poste.z - 0.95,
       ];
       // Devant : on rejoint le couloir de derrière (z -0,6) à sa propre hauteur, pour ne pas couper par la place du voisin.
       const couloir: [number, number][] =
         produit.emplacement === 'devant'
           ? [
-              [home[0], -0.6],
-              [x0 + 1.9, -0.6],
+              [home[0], z0 - 0.6],
+              [x0 + 1.9, z0 - 0.6],
             ]
           : [];
       const versPlateau = couloir.length ? couloir : L(poste.chemin);
@@ -875,7 +922,7 @@ export function creerMonde(): Monde {
       const o = new Ouvrier(
         `chimiste-${produit.id}-${id}`,
         'chimiste',
-        [home[0], 0, home[1]],
+        [home[0], Y_LABO[produit.labo], home[1]],
         produit.labo,
         id,
       );

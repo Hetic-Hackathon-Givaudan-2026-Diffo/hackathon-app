@@ -30,7 +30,7 @@ export function Chute({
       {[-h / 2, h / 2].map((y) => (
         <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.33, 0.04, 10, 36]} />
-          <meshStandardMaterial color="#8E99A3" roughness={0.8} />
+          <meshStandardMaterial color="#A9A096" roughness={0.8} />
         </mesh>
       ))}
     </group>

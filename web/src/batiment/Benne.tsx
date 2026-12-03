@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Html, RoundedBox, useCursor } from '@react-three/drei';
 import { BUZZ_PAR_JOUR, ECARTES_PAR_JOUR } from '../donnees/fictives';
-import { DECOR, VERDICT } from '../style/palette';
+import { MONO, nuance, VERDICT } from '../style/palette';
 import { nombre } from '../ui/mots';
 import { BENNE } from './plan';
 
@@ -21,7 +21,7 @@ export function Benne({
     H = 1.1,
     P = 1.3,
     e = 0.1;
-  const caisse = survol && !actif ? '#8DA4B8' : '#7F96AA';
+  const caisse = nuance(MONO.base, survol && !actif ? MONO.survol : 0);
   const paquets: [number, number, number, string][] = [
     [-0.5, 0.95, 0.2, '#9C958D'],
     [-0.1, 1.0, -0.2, VERDICT.buzz],
@@ -98,7 +98,7 @@ export function Benne({
           rotation={[0, 0, Math.PI / 2]}
         >
           <cylinderGeometry args={[0.13, 0.13, 0.1, 20]} />
-          <meshStandardMaterial color={DECOR.sombre} roughness={0.9} />
+          <meshStandardMaterial color={MONO.trait} roughness={0.9} />
         </mesh>
       ))}
       {etiquette && (

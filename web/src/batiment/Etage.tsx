@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Html, RoundedBox, useCursor } from '@react-three/drei';
-import { nuance } from '../style/palette';
+import { MONO, nuance } from '../style/palette';
 import { H_ETAGE, TOUR_Z } from './plan';
 
 // Un étage de la tour de tri, vu en coupe : un plancher et un mur du fond à la couleur de l'équipe.
@@ -32,7 +32,10 @@ export function Etage({
   const [survol, setSurvol] = useState(false);
   useCursor(survol && !actif);
   const hMur = H_ETAGE - 0.26;
-  const sol = survol && !actif ? '#F4EADB' : '#E7D9C6';
+  // couleur : gardée dans la signature, l'étage est maintenant monochrome (02/12) et fonce au survol.
+  void couleur;
+  const f = survol && !actif ? MONO.survol : 0;
+  const sol = nuance(MONO.clair, f);
   return (
     // Un étage masqué n'est pas rendu du tout : invisible, il intercepterait encore les clics.
     cache ? null : (
@@ -64,7 +67,7 @@ export function Etage({
           receiveShadow
           castShadow
         >
-          <meshStandardMaterial color={nuance(couleur, 0.55)} roughness={1} />
+          <meshStandardMaterial color={nuance(MONO.base, f)} roughness={1} />
         </RoundedBox>
         <RoundedBox
           args={[largeur - 0.1, 0.12, 0.05]}
@@ -72,7 +75,7 @@ export function Etage({
           position={[0, 0.06, -profondeur / 2 + 0.26]}
           receiveShadow
         >
-          <meshStandardMaterial color={nuance(couleur, 0.25)} roughness={1} />
+          <meshStandardMaterial color={nuance(MONO.fonce, f)} roughness={1} />
         </RoundedBox>
         {children}
         {etiquette && (montrer || (survolable && survol)) && (
@@ -114,7 +117,7 @@ export function Socle({
       castShadow
       receiveShadow
     >
-      <meshStandardMaterial color="#D6C6B2" roughness={1} />
+      <meshStandardMaterial color={MONO.fonce} roughness={1} />
     </RoundedBox>
   );
 }
