@@ -38,6 +38,24 @@ const lire = (el: Element | null): Rect | null => {
 const caseDe = (id: string) =>
   lire(document.querySelector(`[data-produit="${id}"] .eta-vue`));
 const placeDansFenetre = () => lire(document.querySelector('.fp-pack'));
+// Correction du 03/12 : la colonne du milieu défile (et la fiche entière sous 900 px, vol.css). Fenêtre ouverte, le canvas est
+// découpé à la zone visible du conteneur qui fait défiler .fp-pack : l'objet disparaît sous le bord de la colonne comme le
+// reste de son contenu, au lieu de passer par-dessus le titre. Le découpage est relu à chaque image (défilement et
+// redimensionnement compris) ; à l'ouverture et à la fermeture, il est retiré pour ne pas couper le vol.
+const conteneurDefilant = (el: Element | null): Element | null => {
+  for (let p = el?.parentElement; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if (o === 'auto' || o === 'scroll') return p;
+  }
+  return null;
+};
+const decoupe = (largeur: number, hauteur: number): string => {
+  const boite = conteneurDefilant(document.querySelector('.fp-pack'));
+  if (!boite) return '';
+  const r = boite.getBoundingClientRect();
+  const px = (v: number) => `${Math.max(0, Math.round(v))}px`;
+  return `inset(${px(r.top)} ${px(largeur - r.right)} ${px(hauteur - r.bottom)} ${px(r.left)})`;
+};
 const borne = (v: number) => Math.min(1, Math.max(0, v));
 const entreeSortie = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -95,7 +113,12 @@ function Objet({
   rappels: React.RefObject<Rappels>;
 }) {
   const groupe = useRef<Group>(null);
-  const { size } = useThree();
+  const { size, gl } = useThree();
+  // Le découpage du canvas : posé seulement fenêtre ouverte, retiré à tout autre moment et au démontage.
+  const poserDecoupe = (valeur: string) => {
+    const st = gl.domElement.style;
+    if (st.clipPath !== valeur) st.clipPath = valeur;
+  };
   const s = useRef<{
     t0: number;
     tRetour: number;
@@ -134,11 +157,18 @@ function Objet({
         eclosion: -1e9,
       });
     if (phase === 'retour') e.tRetour = performance.now();
+    if (phase !== 'fenetre') gl.domElement.style.clipPath = '';
     e.phase = phase;
-  }, [phase]);
+  }, [phase, gl]);
 
-  // Quoi qu'il arrive (retour au repos forcé, changement de page), le fond est rendu à l'échelle 1.
+  // Quoi qu'il arrive (retour au repos forcé, changement de page), le fond est rendu à l'échelle 1 et le canvas entier.
   useEffect(() => rendreFond, []);
+  useEffect(() => {
+    const canvas = gl.domElement;
+    return () => {
+      canvas.style.clipPath = '';
+    };
+  }, [gl]);
   useFrame(({ clock }) => {
     const g = groupe.current;
     const e = s.current;
@@ -153,6 +183,7 @@ function Objet({
     const a = case_ ?? e.depart ?? fin;
     const b = fin ?? a;
     if (!a || !b) return;
+    poserDecoupe(e.phase === 'fenetre' ? decoupe(size.width, size.height) : '');
     const { r, mv } = rectangle(u, a, b);
     // La vue avance : le fond s'agrandit avec l'avancement du vol (courbe douce), autour du centre de la case de départ.
     if (e.depart) poserZoom(1 + ZOOM_FOND * douce(u), e.depart);

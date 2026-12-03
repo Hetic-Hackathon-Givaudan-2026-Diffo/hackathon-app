@@ -199,7 +199,11 @@ export function FenetreProduit({
           </section>
 
           {/* ---- Le produit ---- */}
-          <section className="fp-centre">
+          <section
+            className="fp-centre"
+            tabIndex={0}
+            aria-label="Le produit, son score et ses tendances (défile)"
+          >
             <div className="fp-pack" aria-hidden="true" />
             <p className="fp-score">
               {p.scoreOpportunite}
