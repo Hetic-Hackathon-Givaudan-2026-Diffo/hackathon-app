@@ -78,7 +78,7 @@ function encreSur(hex: string) {
 }
 
 export default function AppCombinee() {
-  const { l: largeurFenetre, h: hauteurFenetre } = useFenetre();
+  const { l: largeurFenetre } = useFenetre();
   const [lieu, setLieu] = useState<Lieu>('ensemble');
   const [q, setQ] = useState('');
   const [filtre, setFiltre] = useState<Filtre>('tout');
@@ -274,7 +274,7 @@ export default function AppCombinee() {
           gauche: Math.round(0.24 * largeurFenetre),
           droite: Math.round(0.25 * largeurFenetre),
           haut: 170,
-          bas: mesuresEtagere(hauteurFenetre).hauteur - 40,
+          bas: mesuresEtagere().hauteur - 40,
         };
 
   return (
