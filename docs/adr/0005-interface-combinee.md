@@ -1,6 +1,6 @@
 # 0005. Adopter l'interface combinée (2D et 3D) retenue au test utilisateur
 
-- Statut : acceptée
+- Statut : acceptée, complétée par [0009](0009-polices-maquette.md) (trois polices de plus pour l'étagère de la maquette)
 - Date : 2026-12-02
 - Décideurs : l'équipe G18
 

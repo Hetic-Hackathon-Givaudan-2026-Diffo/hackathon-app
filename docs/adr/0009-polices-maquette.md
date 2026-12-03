@@ -1,6 +1,6 @@
 # 0009. Ajouter Barlow et Inter pour la maquette de l'interface
 
-- Statut : proposée
+- Statut : acceptée
 - Date : 2026-12-03
 - Décideurs : l'équipe G18
 - Complète : ADR 0005 (« deux polices sous licence OFL ») et la règle des polices d'AGENTS.md
