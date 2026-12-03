@@ -1,6 +1,6 @@
 # 0007. Afficher les résultats du pipeline Data à la place des données fictives
 
-- Statut : acceptée
+- Statut : acceptée, en partie remplacée par [0008](0008-api-donnees-pipeline.md) (les résultats sont aussi chargés en base et servis par l'API)
 - Date : 2026-12-02
 - Décideurs : l'équipe G18
 - Complète : ADR 0004 (le contexte « données fictives uniquement ») et ADR 0005 (les données intégrées au front)

@@ -1,6 +1,6 @@
 # 0008. Charger les résultats du pipeline en base et les servir par l'API
 
-- Statut : proposée
+- Statut : acceptée
 - Date : 2026-12-03
 - Décideurs : l'équipe G18
 - Revient sur : ADR 0007 (l'option 2, écartée avant la démo du 3 décembre)
