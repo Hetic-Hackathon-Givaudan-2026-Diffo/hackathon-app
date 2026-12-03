@@ -212,6 +212,26 @@
   opacity: 0.8;
 }
 
+/* Retour du jury (03/12) : le bouton qui déplie ou replie les preuves au-delà des 4 premières (version combinée). */
+.fp-voir-preuves {
+  display: block;
+  margin: 8px 0 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  background: var(--papier);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sarcelle);
+}
+.fp-voir-preuves:hover {
+  border-color: var(--sarcelle);
+}
+.fp-voir-preuves:focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: 2px;
+}
+
 .fp-tendances li {
   display: flex;
   align-items: baseline;
