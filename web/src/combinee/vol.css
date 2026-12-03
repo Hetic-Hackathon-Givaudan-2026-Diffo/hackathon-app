@@ -149,6 +149,31 @@
 .fp-voile.fp-3d .fp-volet {
   padding: 8px 0 18px;
   border-radius: 0;
+}
+/* Correction du 03/12 : la colonne du milieu défile aussi, avec les mêmes ombres que les deux autres. Sans cela, son
+   contenu (score, tendances associées, détail du score) dépassait la grille et passait sur la mention de l'IA. Ses
+   enfants ne se tassent pas (colonne flex) : c'est la colonne qui défile. */
+.fp-voile.fp-3d .fp-grille > * {
+  min-height: 0;
+}
+.fp-voile.fp-3d .fp-centre {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding-bottom: 18px;
+}
+.fp-voile.fp-3d .fp-centre > * {
+  flex-shrink: 0;
+}
+.fp-voile.fp-3d .fp-centre:focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: -2px;
+}
+.fp-voile.fp-3d .fp-mention {
+  flex-shrink: 0;
+}
+.fp-voile.fp-3d .fp-volet,
+.fp-voile.fp-3d .fp-centre {
   scrollbar-color: #a9a39a transparent;
   background:
     linear-gradient(var(--papier) 30%, rgba(255, 255, 255, 0)) 0 0 / 100% 26px
@@ -275,4 +300,51 @@
   max-width: 340px;
   margin-inline: auto;
   text-align: left;
+}
+
+/* Correction du 03/12 : les écrans de moins de 900 px de large (téléphone, petite tablette). La fiche prend l'écran, à
+   16 px des bords, et c'est elle qui défile ; une seule colonne : le produit et son score d'abord, puis la courbe et les
+   preuves, puis l'action et la composition. Les colonnes ne défilent plus séparément. La croix reste en haut à droite
+   pendant le défilement. L'objet 3D est découpé à la zone visible de la fiche (VolProduit.tsx). */
+@media (max-width: 899.98px) {
+  .fp-voile.fp-3d .fp {
+    display: block;
+    width: calc(100vw - 32px);
+    max-width: none;
+    height: calc(100dvh - 32px);
+    padding: 20px 16px 16px;
+    border-radius: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .fp-voile.fp-3d .fp-fermer {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1;
+    background: var(--papier);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+  .fp-voile.fp-3d .fp-titre {
+    padding-inline: 48px;
+    font-size: 24px;
+  }
+  .fp-voile.fp-3d .fp-grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .fp-voile.fp-3d .fp-centre {
+    order: -1;
+  }
+  .fp-voile.fp-3d .fp-grille > * {
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 0;
+    scrollbar-gutter: auto;
+    background: none;
+  }
+  .fp-voile.fp-3d .fp-pack {
+    height: 200px;
+  }
 }
