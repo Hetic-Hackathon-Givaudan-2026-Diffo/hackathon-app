@@ -54,6 +54,12 @@ function rayon(y: number): number {
   return 0;
 }
 
+// L'insigne de poitrine : posé sur le corps, à gauche des boutons (le corps se resserre en montant, d'où la légère inclinaison).
+const X_POITRINE = 0.12,
+  Y_POITRINE = 0.6; // en haut de la poitrine : plus bas, l'établi le cache
+// le pied de l'insigne touche le corps à sa hauteur ; l'inclinaison suit le resserrement du corps jusqu'en haut
+const Z_POITRINE = Math.sqrt(rayon(Y_POITRINE) ** 2 - X_POITRINE ** 2);
+
 function Mat({
   couleur,
   rugosite = 0.9,
@@ -138,6 +144,8 @@ export interface PropsPersonnage extends Omit<GroupProps, 'children'> {
   geste?: Geste;
   decalage?: number;
   tete?: ReactNode;
+  /** Un insigne sur la poitrine, à gauche des boutons (03/12 : l'emblème du labo sur la blouse). */
+  poitrine?: ReactNode;
   visage?: ReactNode;
   mainDroite?: ReactNode;
   mainGauche?: ReactNode;
@@ -151,6 +159,7 @@ export function Personnage({
   geste = 'repos',
   decalage = 0,
   tete,
+  poitrine,
   visage,
   mainDroite,
   mainGauche,
@@ -278,6 +287,18 @@ export function Personnage({
           </mesh>
           <DetailsTenue tenue={tenue} couleur={couleur} />
           {dos && <group position={[0, 0.5, -0.36]}>{dos}</group>}
+          {poitrine && (
+            <group
+              position={[-X_POITRINE, Y_POITRINE, Z_POITRINE]}
+              rotation={[
+                -0.3,
+                -Math.asin(X_POITRINE / rayon(Y_POITRINE + 0.1)),
+                0,
+              ]}
+            >
+              {poitrine}
+            </group>
+          )}
         </group>
 
         <group ref={teteRef} position={[0, 1.18, 0]}>

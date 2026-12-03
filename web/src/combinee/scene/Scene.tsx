@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ElementRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
@@ -82,6 +83,8 @@ function emprise(azimut: number, elevation: number) {
     y0 = Infinity,
     y1 = -Infinity;
   const c = new THREE.Vector3();
+  // 03/12 (retour de Flora) : l'enseigne n'est plus dans USINE (plan.ts) : le centrage et la rotation ne tiennent compte que
+  // de l'usine.
   for (const b of USINE)
     for (let i = 0; i < 8; i++) {
       c.set(i & 1 ? b.x1 : b.x0, i & 2 ? b.y1 : b.y0, i & 4 ? b.z1 : b.z0);
@@ -97,6 +100,70 @@ function emprise(azimut: number, elevation: number) {
     .multiplyScalar((x0 + x1) / 2)
     .addScaledVector(haut, (y0 + y1) / 2);
   return { l: x1 - x0, h: y1 - y0, centre };
+}
+// 03/12 : la caméra a une légère perspective et la zone libre est décalée (maquette) : ce qui est proche de la caméra grossit
+// et se décale plus que le reste (vue de dos, la mine sortait de l'écran). Le zoom de départ (emprise, sans perspective) est
+// donc vérifié sur une caméra virtuelle placée exactement comme la vraie (decaler, placer) : on projette les coins de l'usine
+// et on réduit ou agrandit le zoom jusqu'à ce qu'ils tiennent dans la zone libre, à 24 px du bord.
+const CAM_TEST = new THREE.PerspectiveCamera();
+function ajusterZoom(
+  zoom: number,
+  centre: THREE.Vector3,
+  dir: THREE.Vector3,
+  l: number,
+  h: number,
+  m: Marges,
+) {
+  const bord = 24;
+  const gauche = Math.max(0, m.gauche) + bord,
+    droite = l - m.droite - bord,
+    haut = m.haut + bord,
+    bas = h - m.bas;
+  const mx = (m.gauche + l - m.droite) / 2,
+    my = (m.haut + h - m.bas) / 2; // là où decaler pose la cible, à l'écran
+  const c = new THREE.Vector3();
+  for (let k = 0; k < 4; k++) {
+    const t = centre.clone(),
+      p = centre.clone().addScaledVector(dir, DISTANCE_ENSEMBLE);
+    decaler(p, t, zoom, l, h, m);
+    placer(p, t, zoom, h);
+    CAM_TEST.fov = CHAMP;
+    CAM_TEST.aspect = l / h;
+    CAM_TEST.near = 0.5;
+    CAM_TEST.far = 900;
+    CAM_TEST.updateProjectionMatrix();
+    CAM_TEST.position.copy(p);
+    CAM_TEST.lookAt(t);
+    CAM_TEST.updateMatrixWorld();
+    let x0 = Infinity,
+      x1 = -Infinity,
+      y0 = Infinity,
+      y1 = -Infinity;
+    for (const b of USINE)
+      for (let i = 0; i < 8; i++) {
+        c.set(
+          i & 1 ? b.x1 : b.x0,
+          i & 2 ? b.y1 : b.y0,
+          i & 4 ? b.z1 : b.z0,
+        ).project(CAM_TEST);
+        const x = ((c.x + 1) / 2) * l,
+          y = ((1 - c.y) / 2) * h;
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    // Le facteur qui fait tenir le côté le plus juste (l'usine grandit ou rétrécit autour de la cible).
+    const f = Math.min(
+      (mx - gauche) / Math.max(1, mx - x0),
+      (droite - mx) / Math.max(1, x1 - mx),
+      (my - haut) / Math.max(1, my - y0),
+      (bas - my) / Math.max(1, y1 - my),
+    );
+    zoom *= f;
+    if (Math.abs(f - 1) < 0.01) break;
+  }
+  return zoom;
 }
 const SENSIBILITE = 0.35; // degrés par pixel glissé
 const PAS_ROTATION = 45; // un clic sur un bouton : un huitième de tour (retour de Flora, 02/12 : avant, un quart)
@@ -307,6 +374,8 @@ export function Scene({
   marges,
   masquerHtml = false,
   onRepos,
+  onSurvol,
+  survolMenu,
 }: {
   lieu: Lieu;
   setLieu: (l: Lieu) => void;
@@ -320,6 +389,8 @@ export function Scene({
   recherche: boolean;
   eteints: Set<string>;
   marges: Marges;
+  onSurvol?: (id: string | null) => void;
+  survolMenu?: string | null;
   /** Vue labo : aucune étiquette HTML de la scène (postes, noms…) ne doit transparaître à travers le flou. */
   masquerHtml?: boolean;
   /** La caméra est arrivée (fin du déplacement). */
@@ -349,12 +420,19 @@ export function Scene({
       // Retour de Flora (02/12) : l'usine remplit l'écran sous l'angle courant (le zoom suit la rotation, sans à-coup :
       // CameraControls l'amortit). Avant, il valait pour tous les angles à la fois et l'usine paraissait petite.
       const { l, h, centre } = emprise(azimut, elevation);
+      const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
       const largeurUtile = Math.max(
         1,
-        fenetre.l - marges.gauche - marges.droite - 48,
+        fenetre.l - Math.max(0, marges.gauche) - marges.droite - 48,
       );
-      const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
-      const zoom = Math.min(largeurUtile / l, hauteurUtile / h);
+      const zoom = ajusterZoom(
+        Math.min(largeurUtile / l, hauteurUtile / h),
+        centre,
+        dir,
+        fenetre.l,
+        fenetre.h,
+        marges,
+      );
       const t = centre;
       const p = t.clone().addScaledVector(dir, DISTANCE_ENSEMBLE);
       return [p.x, p.y, p.z, t.x, t.y, t.z, zoom];
@@ -373,7 +451,8 @@ export function Scene({
         fenetre.l - marges.gauche - marges.droite,
       );
       const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
-      const zoom = Math.min(largeurUtile / 8.6, hauteurUtile / 5.2);
+      // 03/12 : la salle couvre tout l'écran (elle déborde sur un côté plutôt que de laisser un vide).
+      const zoom = Math.max(largeurUtile / 7.2, hauteurUtile / 4.4);
       const p = t.clone().addScaledVector(dir, 14);
       return [p.x, p.y, p.z, t.x, t.y, t.z, zoom];
     }
@@ -429,19 +508,21 @@ export function Scene({
         <fog attach="fog" args={[DECOR.fond, 320, 700]} />{' '}
         {/* la caméra perspective recule plus loin que l'ancienne */}
         <SoftShadows size={22} samples={10} focus={0.4} />
-        <hemisphereLight args={['#FFFFFF', '#D8D2CB', 0.9]} />
+        {/* Retour de Flora (03/12) : lumières neutres, les teintes chaudes jaunissaient la couleur de base. */}
+        <hemisphereLight args={['#FFFFFF', '#DCDCDC', 0.9]} />
         <directionalLight
           position={[-14, 28, 14]}
           intensity={1.7}
-          color="#FFF8F0"
+          color="#FFFFFF"
           castShadow
           shadow-mapSize={[4096, 4096]}
           shadow-bias={-0.0004}
           shadow-normalBias={0.03}
         >
+          {/* 03/12 : la zone des ombres va jusqu'au T et au R de TREND LAB (avant, leurs ombres étaient coupées) */}
           <orthographicCamera
             attach="shadow-camera"
-            args={[-64, 34, 26, -26, 1, 140]}
+            args={[-100, 34, 34, -34, 1, 160]}
           />
         </directionalLight>
         <directionalLight
@@ -455,7 +536,7 @@ export function Scene({
             intensity={2.2}
             position={[0, 6, -6]}
             scale={[12, 5, 1]}
-            color="#FFF3E2"
+            color="#FFFFFF"
           />
           <Lightformer
             form="rect"
@@ -463,7 +544,7 @@ export function Scene({
             position={[-7, 3, 2]}
             rotation-y={Math.PI / 2}
             scale={[8, 4, 1]}
-            color="#FFE9CC"
+            color="#FFFFFF"
           />
           <Lightformer
             form="rect"
@@ -485,6 +566,8 @@ export function Scene({
           marqueurs={marqueurs}
           recherche={recherche}
           eteints={eteints}
+          onSurvol={onSurvol}
+          survolMenu={survolMenu}
         />
         <Realisateur
           vers={vers}
@@ -495,27 +578,28 @@ export function Scene({
           onRepos={onRepos}
         />
       </Canvas>
-      {pivotable && (
-        <div
-          className="pivot"
-          style={{ right: marges.droite + 16, bottom: marges.bas + 16 }}
-        >
-          <button
-            type="button"
-            aria-label="Tourner la vue d'un huitième de tour vers la gauche"
-            onClick={() => setAzimut((a) => a - PAS_ROTATION)}
-          >
-            ↺
-          </button>
-          <button
-            type="button"
-            aria-label="Tourner la vue d'un huitième de tour vers la droite"
-            onClick={() => setAzimut((a) => a + PAS_ROTATION)}
-          >
-            ↻
-          </button>
-        </div>
-      )}
+      {/* 03/12 : rendus dans <body> (portail) : dans le bloc de la scène, ils passaient sous les cases de l'étagère et ne
+        recevaient plus le clic quand la fenêtre est petite. */}
+      {pivotable &&
+        createPortal(
+          <div className="pivot" style={{ right: 26, bottom: marges.bas + 16 }}>
+            <button
+              type="button"
+              aria-label="Tourner la vue d'un huitième de tour vers la gauche"
+              onClick={() => setAzimut((a) => a - PAS_ROTATION)}
+            >
+              ↺
+            </button>
+            <button
+              type="button"
+              aria-label="Tourner la vue d'un huitième de tour vers la droite"
+              onClick={() => setAzimut((a) => a + PAS_ROTATION)}
+            >
+              ↻
+            </button>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

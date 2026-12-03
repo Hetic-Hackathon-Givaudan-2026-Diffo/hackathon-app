@@ -172,10 +172,10 @@ export function Batiment({
         <planeGeometry args={[400, 400]} />
         <meshStandardMaterial color="#E3D2B9" roughness={1} />
       </mesh>
-      <Mine lieu={lieu} onClic={() => allerA('mine')} cartouches={cartouches} />
+      <Mine lieu={lieu} onClic={() => allerA('mine')} />
       <Wagonnets m={monde} />
       <MonteCharge m={monde} cacheHaut={iActif > 0} />
-      <TourDeTri lieu={lieu} allerA={allerA} cartouches={cartouches} />
+      <TourDeTri lieu={lieu} allerA={allerA} />
       <Benne
         actif={lieu === 'benne'}
         etiquette={lieu === 'ensemble' && cartouches}

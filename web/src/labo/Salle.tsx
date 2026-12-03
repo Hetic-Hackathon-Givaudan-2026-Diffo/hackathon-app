@@ -2,7 +2,11 @@ import { useMemo } from 'react';
 import { Y_ETAGE_LABO } from '../batiment/plan';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { BLOUSES, DECOR, MONO, nuance } from '../style/palette';
+import { DECOR, MONO, nuance } from '../style/palette';
+import type { EmblemeLabo, Produit } from '../donnees/fictives';
+import { EmblemeDeLabo } from '../emblemes/labos';
+import { PastilleEmbleme } from '../emblemes/ressources';
+import { Produit3D } from '../combinee/produits/Produit3D';
 
 // Une pièce de la maquette, vue en coupe : un sol épais et deux murs, comme une maison de poupée.
 // Retour de Flora (02/12) : les murs montent jusqu'au plancher de l'étage du dessus, sans jour entre les étages.
@@ -46,17 +50,28 @@ function useDamier() {
   }, []);
 }
 
-function Flacon({ couleur, x }: { couleur: string; x: number }) {
+// Les miniatures des produits du labo sur une planche, centrées, dans l'ordre du classement.
+// Elles gardent leur score collé dessus ; leurs blancs ne prennent pas la teinte du labo (teinte.ts).
+function Minis({
+  produits,
+  y,
+  pas = 0.8,
+}: {
+  produits: Produit[];
+  y: number;
+  pas?: number;
+}) {
   return (
-    <group position={[x, 0, 0]}>
-      <mesh position={[0, 0.11, 0]} castShadow>
-        <cylinderGeometry args={[0.08, 0.09, 0.22, 20]} />
-        <meshStandardMaterial color={couleur} roughness={0.85} />
-      </mesh>
-      <mesh position={[0, 0.25, 0]} castShadow>
-        <cylinderGeometry args={[0.035, 0.04, 0.07, 14]} />
-        <meshStandardMaterial color={DECOR.sombre} roughness={0.9} />
-      </mesh>
+    <group position={[0, y, 0]} userData={{ sansTeinteNeutre: true }}>
+      {produits.map((p, i) => (
+        <Produit3D
+          key={p.id}
+          produit={p}
+          echelle={0.42}
+          ombre={false}
+          position={[(i - (produits.length - 1) / 2) * pas, 0, 0]}
+        />
+      ))}
     </group>
   );
 }
@@ -64,16 +79,19 @@ function Flacon({ couleur, x }: { couleur: string; x: number }) {
 // etagereMurale : une petite étagère du catalogue sur le mur de gauche, devant la fenêtre, pour le chimiste de l'établi
 // de devant (il y va par le bout gauche de son établi, sans croiser personne). Labos du présent seulement.
 // couleurMur : la couleur du labo (v2) ; ses murs se reconnaissent de loin, dans la vue d'ensemble.
+// embleme : en grand sur le mur de gauche, à la place de l'ancienne fenêtre (03/12).
+// produits : les produits du labo, dans l'ordre du classement ; leurs miniatures remplacent les flacons des étagères (03/12).
 export function Salle({
   etagereMurale = false,
   couleurMur = DECOR.mur,
+  embleme,
+  produits = [],
 }: {
   etagereMurale?: boolean;
   couleurMur?: string;
+  embleme?: EmblemeLabo;
+  produits?: Produit[];
 }) {
-  const flacons = Array.from({ length: 14 }, (_, i) =>
-    nuance(BLOUSES[(i * 3) % BLOUSES.length], -0.18 - (i % 3) * 0.06),
-  );
   const damier = useDamier();
   return (
     <group>
@@ -112,6 +130,15 @@ export function Salle({
       >
         <meshStandardMaterial color={couleurMur} roughness={1} />
       </RoundedBox>
+      {/* l'emblème du labo en grand, au centre du mur de gauche, dans une pastille blanche */}
+      {embleme && (
+        <PastilleEmbleme
+          position={[-L / 2 + 0.26, HM / 2 - 0.1, -0.4]}
+          rotation={[0, Math.PI / 2, 0]}
+        >
+          <EmblemeDeLabo type={embleme} couleur={couleurMur} />
+        </PastilleEmbleme>
+      )}
       {/* plinthe */}
       <RoundedBox
         args={[L - 0.3, 0.16, 0.06]}
@@ -132,11 +159,7 @@ export function Salle({
         >
           <meshStandardMaterial color={DECOR.boisFonce} roughness={0.9} />
         </RoundedBox>
-        <group position={[0, 0.035, 0]}>
-          {flacons.slice(0, 7).map((c, i) => (
-            <Flacon key={i} couleur={c} x={-1.5 + i * 0.5} />
-          ))}
-        </group>
+        <Minis produits={produits} y={0.035} />
         <RoundedBox
           args={[3.6, 0.07, 0.36]}
           radius={0.025}
@@ -146,11 +169,7 @@ export function Salle({
         >
           <meshStandardMaterial color={DECOR.boisFonce} roughness={0.9} />
         </RoundedBox>
-        <group position={[0, 0.655, 0]}>
-          {flacons.slice(7).map((c, i) => (
-            <Flacon key={i} couleur={c} x={-1.5 + i * 0.5} />
-          ))}
-        </group>
+        <Minis produits={produits} y={0.655} />
       </group>
 
       {etagereMurale && (
@@ -166,11 +185,7 @@ export function Salle({
           >
             <meshStandardMaterial color={DECOR.boisFonce} roughness={0.9} />
           </RoundedBox>
-          <group position={[0, 0.035, 0]}>
-            {flacons.slice(2, 5).map((c, i) => (
-              <Flacon key={i} couleur={c} x={-0.5 + i * 0.5} />
-            ))}
-          </group>
+          <Minis produits={produits.slice(0, 2)} y={0.035} pas={0.65} />
         </group>
       )}
     </group>

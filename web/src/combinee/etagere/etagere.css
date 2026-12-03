@@ -1,9 +1,9 @@
-/* L'étagère de l'interface (vague 3, refondue au retour C26 du 01/12). L'ordre d'empilement est décrit dans Etagere.tsx :
-   bois 1, cases 2, canvas 5, plaques 6, flèches 8, en-tête 10. « .etagere-ui » n'a ni z-index, ni transform, ni opacity
-   (sinon le canvas passerait par-dessus ses plaques).
-   Une seule mise en page, pour la vue d'ensemble comme pour la vue labo : toutes les mesures passent par --k (le facteur
-   d'agrandissement, fixé par Etagere.tsx selon la hauteur de la fenêtre). Les classes « ensemble » et « labo » ne changent
-   rien au dessin. */
+/* L'étagère de l'interface (vague 3, refondue au retour C26 du 01/12, puis à la maquette de Flora du 03/12). L'ordre d'empilement
+   est décrit dans Etagere.tsx : bois 1, cases 2, canvas 5, étiquettes 6, flèches 8, en-tête 10. « .etagere-ui » n'a ni z-index,
+   ni transform, ni opacity (sinon le canvas passerait par-dessus ses étiquettes).
+   Maquette du 03/12 (Figma, 1920 × 970), en pixels fixes : le titre, les onglets et les produits flottent sur l'usine (sans la zone
+   crème de la maquette, retirée à la demande de Flora), puis le bois (#E6DFCA) jusqu'en bas ; une colonne de 190 tous les 211 ; l'étiquette de 190 × 73.
+   Les mesures viennent de ETAGERE (Etagere.tsx), passées en variables CSS. */
 .hud .etagere-ui {
   position: absolute;
   box-sizing: border-box;
@@ -18,48 +18,93 @@
   color: inherit;
   cursor: pointer;
 }
-.etagere-ui::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(251, 248, 245, 0), #f3efea 40%);
-}
 
+/* Le titre et les onglets : à 28 du bord, le titre en Barlow Semi Condensed 24, les onglets en pastilles Inter 12. */
 .eta-tete {
   position: relative;
   z-index: 3;
   height: var(--tete);
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 4px 24px 0;
+  flex-direction: column;
+  gap: 19px;
+  padding: 0 28px;
+}
+/* L'en-tête est transparent et recouvre le bas de la vue 3D : il laisse passer la souris vers l'usine (le rez-de-chaussée
+   des labos et les Juges), seuls les onglets la prennent. */
+.etagere-ui > .eta-tete {
+  pointer-events: none;
+}
+.eta-tete button {
+  pointer-events: auto;
 }
 .etagere-ui .bas-titre {
-  font-size: calc(var(--k) * 20px);
+  margin: 0;
+  font:
+    700 24px/30px 'Barlow Semi Condensed',
+    var(--titre);
+  color: #000;
+}
+.eta-ligne {
+  display: flex;
+  align-items: center;
+}
+.etagere-ui .onglets-bas {
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 .etagere-ui .onglets-bas button {
-  font-size: calc(var(--k) * 14.5px);
-  padding: calc(var(--k) * 7px) calc(var(--k) * 14px);
+  height: 31px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 25px;
+  background: rgba(230, 223, 202, 0.5);
+  font:
+    400 12px/15px 'Inter',
+    var(--texte);
+  color: rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  box-shadow: none;
 }
-.etagere-ui .bas-compte {
-  font-size: calc(var(--k) * 13.5px);
+.etagere-ui .onglets-bas button[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  box-shadow: 0 3px 14px rgba(67, 52, 37, 0.1);
 }
-/* Le compteur se place à côté des onglets, sur la même ligne : la ligne s'efface. */
-.eta-ligne {
-  display: contents;
+.etagere-ui .onglets-bas button:hover:not([aria-selected='true']) {
+  background: rgba(230, 223, 202, 0.8);
+}
+/* 03/12 : les filtres en verre liquide, comme les boutons (scene.css), sans changer leur taille : le liseré est une ombre
+   intérieure plutôt qu'une bordure. L'onglet actif est plus blanc. */
+.etagere-ui .onglets-bas button {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 4px 14px rgba(40, 40, 40, 0.1);
+}
+.etagere-ui .onglets-bas button[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.85);
+}
+.etagere-ui .onglets-bas button:hover:not([aria-selected='true']) {
+  background: rgba(255, 255, 255, 0.7);
 }
 
+/* La bande qui défile : les produits sont posés sur le bois, sans fond derrière eux (retour de Flora, 03/12 : l'usine se voit). */
 .eta-bande {
   position: relative;
   box-sizing: border-box;
+  height: var(--bande);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   cursor: grab;
-  padding: 10px 0 calc(var(--k) * 22px);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -73,50 +118,43 @@
   align-items: flex-start;
   gap: var(--ecart);
   box-sizing: border-box;
-  height: calc(var(--vh) + var(--k) * 63px);
+  height: 100%;
   min-width: 100%;
   width: max-content;
-  padding: 0 24px;
+  padding: 0 21px;
   justify-content: safe center;
 }
-/* De la place après le dernier produit, pour le dégager de la flèche de droite : seulement quand la liste déborde. */
 .etagere-ui.deborde .eta-piste::after {
   content: '';
   flex: none;
-  width: calc(var(--k) * 52px);
+  width: 1px;
 }
 
-/* Le bois : le dessus (clair) puis la tranche, sous les cases ; les plaques reposent sur la tranche. */
+/* Le bois : du haut du bois jusqu'en bas de la fenêtre. */
 .eta-planche {
   position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
-  bottom: calc(var(--k) * -8px);
-  height: calc(var(--k) * 74px);
-  border-radius: 6px;
+  top: var(--dessus-bois);
+  bottom: 0;
+  background: #fff;
   pointer-events: none;
-  background: linear-gradient(
-    #ebd3af 0 calc(var(--k) * 22px),
-    #c99e74 calc(var(--k) * 22px) 100%
-  );
-  box-shadow:
-    0 10px 14px -6px rgba(110, 80, 50, 0.35),
-    inset 0 calc(var(--k) * 22px) 0 calc(var(--k) * -21px)
-      rgba(255, 255, 255, 0.5);
-}
+} /* 03/12 : l'étagère en blanc */
 
 .eta-case {
   position: relative;
+  z-index: 2;
   flex: none;
-  display: flex;
-  flex-direction: column;
   width: var(--cw);
+  height: 100%;
 }
 .eta-objet {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--haut-vue);
   height: var(--vh);
-  margin-bottom: calc(var(--k) * -30px);
   cursor: pointer;
   outline: none;
   border-radius: 12px;
@@ -129,56 +167,82 @@
   position: absolute;
   inset: 0;
 }
-.eta-case .plaque-nom {
-  box-sizing: border-box;
-  max-width: calc(100% - var(--k) * 36px);
-  padding: calc(var(--k) * 4px) calc(var(--k) * 8px);
-  font-size: calc(var(--k) * 11px);
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-.eta-case .plaque-produit {
-  position: relative;
-  z-index: 6;
-  height: calc(var(--k) * 40px);
-  margin-top: calc(var(--k) * 54px);
-  gap: calc(var(--k) * 8px);
-}
-.eta-case .plaque-picto {
-  width: calc(var(--k) * 28px);
-  height: calc(var(--k) * 28px);
-}
-.eta-case .plaque-picto svg {
-  width: calc(var(--k) * 15px);
-  height: calc(var(--k) * 15px);
-}
-.eta-case:hover .plaque-produit {
-  z-index: 7;
-}
-.eta-rang {
+
+/* L'étiquette, de taille fixe (190 × 73) : la pastille du rang à cheval sur son bord haut, le nom, l'état des arômes. */
+.eta-etiquette {
   position: absolute;
   z-index: 6;
-  left: 8px;
-  top: 2px;
-  font: 700 calc(var(--k) * 12px)/1 var(--texte);
-  color: #8a7b66;
-  pointer-events: none;
+  left: 0;
+  top: var(--haut-etiquette);
+  box-sizing: border-box;
+  width: 190px;
+  height: 73px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px 0;
+  gap: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+} /* 03/12 : sans fond, posée sur l'étagère blanche */
+.eta-rang {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  margin-left: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  font:
+    700 12px/1 'Barlow Condensed',
+    var(--titre);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
-.eta-rang.premier {
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(10, 55, 58, 0.1);
-  color: var(--sarcelle);
+.eta-nom {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  text-transform: uppercase;
+  font:
+    500 16px/19px 'Barlow Condensed',
+    var(--titre);
+  color: #000;
 }
-.eta-case.en-avant .plaque-nom {
-  border-color: var(--sarcelle);
-  box-shadow: 0 0 0 3px rgba(10, 55, 58, 0.22);
+.eta-pastille {
+  padding: 4px 10px;
+  border-radius: 30px;
+  white-space: nowrap;
+  font:
+    500 11px/13px 'Inter',
+    var(--texte);
 }
-.eta-case.ouvert .plaque-nom {
-  border-color: var(--sarcelle);
+.eta-pastille.etagere {
+  background: #e8ffdf;
+  color: #116d06;
+}
+.eta-pastille.nouvel-arome {
+  background: #efefef;
+  color: #4a4a4a;
+} /* 03/12 : en niveaux de gris */
+.eta-case:hover .eta-etiquette {
+  z-index: 7;
+}
+.eta-case.en-avant .eta-etiquette,
+.eta-case.ouvert .eta-etiquette {
+  box-shadow:
+    0 0 0 2px var(--sarcelle),
+    0 1px 4px rgba(0, 0, 0, 0.1);
 }
 .eta-vide {
-  margin: 30px auto 0;
+  position: relative;
+  z-index: 3;
+  margin: 90px auto 0;
   color: var(--encre2);
   font-size: 14px;
 }
@@ -186,7 +250,7 @@
 .eta-fleche {
   position: absolute;
   z-index: 8;
-  top: calc(var(--tete) + 10px + var(--vh) / 2 - 20px);
+  top: calc(var(--tete) + var(--haut-vue) + var(--vh) / 2 - 20px);
   width: 40px;
   height: 40px;
   border: 0;

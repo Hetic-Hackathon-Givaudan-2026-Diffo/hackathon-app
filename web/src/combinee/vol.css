@@ -118,3 +118,161 @@
   outline: 2px solid var(--sarcelle);
   outline-offset: -2px;
 }
+
+/* 03/12 : un vignettage sur la vue 3D, les bords s'assombrissent doucement. Sous les étiquettes de la scène et l'interface. */
+.fond-zoom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 45%,
+    transparent 55%,
+    rgba(30, 30, 30, 0.22) 100%
+  );
+}
+
+/* 03/12 (retour de Flora) : la fenêtre prend presque tout l'écran ; les deux colonnes perdent leur fond et leur marge
+   intérieure, pour que leur texte parte du même bord que le nom du produit (aligné à gauche). Les ombres de défilement
+   reprennent le blanc de la fenêtre. */
+.fp-voile.fp-3d .fp {
+  width: calc(100vw - 96px);
+  max-width: 1680px;
+  height: calc(100vh - 64px);
+  padding-inline: 88px;
+}
+.fp-voile.fp-3d .fp-grille {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+.fp-voile.fp-3d .fp-volet {
+  padding: 8px 0 18px;
+  border-radius: 0;
+  scrollbar-color: #a9a39a transparent;
+  background:
+    linear-gradient(var(--papier) 30%, rgba(255, 255, 255, 0)) 0 0 / 100% 26px
+      no-repeat local,
+    linear-gradient(rgba(255, 255, 255, 0), var(--papier) 70%) 0 100% / 100%
+      26px no-repeat local,
+    radial-gradient(
+        farthest-side at 50% 0,
+        rgba(20, 32, 30, 0.16),
+        rgba(20, 32, 30, 0)
+      )
+      0 0 / 100% 9px no-repeat scroll,
+    radial-gradient(
+        farthest-side at 50% 100%,
+        rgba(20, 32, 30, 0.16),
+        rgba(20, 32, 30, 0)
+      )
+      0 100% / 100% 9px no-repeat scroll,
+    var(--papier);
+}
+/* 03/12 : la courbe en tête de la colonne des preuves, en grand ; les preuves seront cliquables (survol déjà là,
+   le clic viendra) ; le détail du score en bas de la colonne du milieu. */
+.fp-voile.fp-3d .courbe svg {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+}
+.fp-voile.fp-3d .courbe + h3 {
+  margin-top: 32px;
+}
+.fp-voile.fp-3d .fp-preuves li {
+  display: block;
+  padding: 0;
+}
+.fp-voile.fp-3d .fp-preuves li > * {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 9px 10px;
+  margin-inline: -10px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.fp-voile.fp-3d .fp-preuves a {
+  transition: background 0.15s;
+}
+.fp-voile.fp-3d .fp-preuves a:hover {
+  background: #f3f1ee;
+}
+.fp-voile.fp-3d .fp-preuves a:focus-visible {
+  outline: 2px solid var(--sarcelle);
+  outline-offset: -2px;
+}
+.fp-voile.fp-3d .fp-preuves li:has(a:hover),
+.fp-voile.fp-3d .fp-preuves li:has(a:hover) + li {
+  border-top-color: transparent;
+}
+.fp-voile.fp-3d .fp-detail-score {
+  margin-top: 32px;
+  width: 100%;
+  padding-bottom: 18px;
+}
+.fp-voile.fp-3d .fp-detail-score h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--encre2);
+}
+.fp-voile.fp-3d .fp-detail-score ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 03/12 : la puce de l'étiquette reprend celle de l'étagère (libellé et couleurs), avec son picto ; les tendances associées
+   passent au centre, leur verdict dans la même forme de puce (durable en vert comme « Arômes prêts », à confirmer en gris,
+   buzz en orange clair) ; les barres du score prennent la couleur de leur palier (COULEUR_PALIER). */
+.fp-voile.fp-3d .fp-etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 12px 0 0;
+}
+.fp-voile.fp-3d .fp-associees {
+  width: 100%;
+  margin-top: 32px;
+}
+.fp-voile.fp-3d .fp-associees h4,
+.fp-voile.fp-3d .fp-detail-score h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--encre2);
+}
+.fp-voile.fp-3d .fp-associees ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fp-voile.fp-3d .fp-tendances li {
+  align-items: center;
+  justify-content: center;
+}
+.eta-pastille.verdict-durable {
+  background: #e8ffdf;
+  color: #116d06;
+}
+.eta-pastille.verdict-a-confirmer {
+  background: #efefef;
+  color: #4a4a4a;
+}
+.eta-pastille.verdict-buzz {
+  background: #ffede0;
+  color: #9a4510;
+}
+
+/* 03/12 : le nom revient au centre ; plus d'air entre les sections ; au centre, tout est centré et le détail du score suit
+   les tendances (il n'est plus collé en bas), sa liste en bloc centré de largeur fixe. */
+.fp-voile.fp-3d .fp-volet h4 {
+  margin-top: 32px;
+}
+.fp-voile.fp-3d .fp-detail-score ul {
+  max-width: 340px;
+  margin-inline: auto;
+  text-align: left;
+}

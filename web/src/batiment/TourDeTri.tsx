@@ -1,12 +1,17 @@
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { ETAGES, type IdEtage } from '../donnees/fictives';
+import { type IdEtage } from '../donnees/fictives';
 import { METIERS, MONO, nuance } from '../style/palette';
 import { Chute } from './Conduit';
 import { Etage, Socle } from './Etage';
 import { MurDesDossiers } from './MurDesDossiers';
 import { RepereTour } from './RepereTour';
-import { TOUR_Z, type IdEtageTri, type Lieu } from './plan';
+import {
+  EmblemeDeRessource,
+  PastilleEmbleme,
+  type EmblemeRessource,
+} from '../emblemes/ressources';
+import { H_ETAGE, TOUR_Z, type IdEtageTri, type Lieu } from './plan';
 import { Tuyau } from '../chaine/Rendu';
 import { LABOS } from '../donnees/fictives';
 
@@ -69,6 +74,30 @@ function Entonnoir({ position }: { position: THREE.Vector3 }) {
   );
 }
 
+// L'emblème d'un étage (03/12) : dans une pastille blanche, en haut du mur du fond, vers la gauche (au-dessus des machines).
+function PastilleTour({
+  type,
+  largeur,
+  profondeur,
+}: {
+  type: EmblemeRessource;
+  largeur: number;
+  profondeur: number;
+}) {
+  return (
+    <PastilleEmbleme
+      rayon={0.8}
+      position={[
+        -largeur / 2 + 1.3,
+        (H_ETAGE - 0.26) * 0.68,
+        -profondeur / 2 + 0.24,
+      ]}
+    >
+      <EmblemeDeRessource type={type} />
+    </PastilleEmbleme>
+  );
+}
+
 // Un point de la tour exprimé dans le repère d'un étage (l'étage est posé en y, centré en TOUR_Z).
 const local = (x: number, z: number): [number, number, number] => [
   x,
@@ -79,29 +108,15 @@ const local = (x: number, z: number): [number, number, number] => [
 export function TourDeTri({
   lieu,
   allerA,
-  cartouches = false,
+  onSurvol,
 }: {
   lieu: Lieu;
   allerA: (l: Lieu) => void;
-  cartouches?: boolean;
+  onSurvol?: (id: IdEtage) => (b: boolean) => void;
 }) {
-  const ensemble = lieu === 'ensemble' && cartouches;
   // Quand on visite un étage, ceux du dessus s'effacent, comme on soulève l'étage d'une maquette.
   const iActif = ORDRE.indexOf(lieu as IdEtageTri);
   const cache = (id: IdEtageTri) => iActif > 0 && ORDRE.indexOf(id) < iActif;
-  // Test du 01/12 : l'étiquette dit l'étape (les signaux, le tri, l'analyse), ce qu'elle fait et ses chiffres du jour ;
-  // masquée par défaut, elle apparaît au survol de l'étage, en vue d'ensemble.
-  const etiquette = (id: IdEtage) => {
-    const e = ETAGES.find((x) => x.id === id)!;
-    const n = id === 'juges' ? 3 : 2;
-    return lieu === 'ensemble'
-      ? {
-          titre: `${n} · ${e.equipe}`,
-          detail: `${e.entrees.toLocaleString('fr-FR')} → ${e.sorties.toLocaleString('fr-FR')} par jour`,
-          phrase: e.methode,
-        }
-      : null;
-  };
 
   return (
     <group>
@@ -118,10 +133,13 @@ export function TourDeTri({
           actif={lieu === 'sentinelles'}
           cache={cache('sentinelles')}
           onClick={() => allerA('sentinelles')}
-          etiquette={etiquette('sentinelles')}
-          montrer={ensemble}
-          survolable
+          onSurvol={onSurvol?.('sentinelles')}
         >
+          <PastilleTour
+            type="etiquette"
+            largeur={D.S.largeur}
+            profondeur={D.S.profondeur}
+          />
           {D.BUREAUX_S.map((x) => (
             <Bureau
               key={x}
@@ -138,10 +156,13 @@ export function TourDeTri({
           actif={lieu === 'garde-fous'}
           cache={cache('garde-fous')}
           onClick={() => allerA('garde-fous')}
-          etiquette={etiquette('garde-fous')}
-          montrer={ensemble}
-          survolable
+          onSurvol={onSurvol?.('garde-fous')}
         >
+          <PastilleTour
+            type="entonnoir"
+            largeur={D.G.largeur}
+            profondeur={D.G.profondeur}
+          />
           {/* le tapis roulant */}
           <RoundedBox
             args={[D.TAPIS.x1 - D.TAPIS.x0 + 0.6, 0.42, 0.62]}
@@ -217,10 +238,13 @@ export function TourDeTri({
           couleur={COULEUR.juges}
           actif={lieu === 'juges'}
           onClick={() => allerA('juges')}
-          etiquette={etiquette('juges')}
-          montrer={ensemble}
-          survolable
+          onSurvol={onSurvol?.('juges')}
         >
+          <PastilleTour
+            type="loupe"
+            largeur={D.J.largeur}
+            profondeur={D.J.profondeur}
+          />
           <Bureau
             x={D.TRIBUNE.x}
             z={D.TRIBUNE.z - TOUR_Z}

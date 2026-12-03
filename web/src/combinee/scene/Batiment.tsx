@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { etatLabo } from './teinte';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { DECOR, ENCRE } from '../../style/palette';
+import { ENCRE } from '../../style/palette';
 import { LABOS, PRODUITS, type IdLaboPresent } from '../../donnees/fictives';
 import { Benne } from '../../batiment/Benne';
 import { LaboPresent } from './Labos';
@@ -78,6 +78,8 @@ export function Batiment({
   marqueurs,
   recherche = false,
   eteints = AUCUN,
+  onSurvol,
+  survolMenu = null,
 }: {
   lieu: Lieu;
   allerA: (l: Lieu) => void;
@@ -89,6 +91,10 @@ export function Batiment({
   marqueurs: Partial<Record<IdLaboPresent, number>>;
   recherche?: boolean;
   eteints?: Set<string>;
+  /** Le labo, l'étage de la tour ou la mine survolé, pour que l'interface affiche son nom en haut au centre (maquette du 03/12). */
+  onSurvol?: (id: string | null) => void;
+  /** Le labo survolé dans le menu déroulant : il s'allume comme au survol dans la 3D (03/12). */
+  survolMenu?: string | null;
 }) {
   // La chaîne tourne en continu, par petits pas (1/20 de seconde au plus) ; une image trop longue (onglet en
   // arrière-plan) est plafonnée à un quart de seconde. En enregistrement accéléré, une image vaut plusieurs pas.
@@ -103,6 +109,12 @@ export function Batiment({
   const [survole, setSurvole] = useState<string | null>(null);
   const survoler = (id: string) => (b: boolean) =>
     setSurvole((v) => (b ? id : v === id ? null : v));
+  useEffect(() => {
+    onSurvol?.(survole);
+  }, [survole, onSurvol]);
+  // Ce qui est visé, par la souris dans la 3D (un labo, un étage de la tour, la mine) ou dans le menu :
+  // les labos qui ne sont pas visés s'atténuent à 50 % (03/12).
+  const vise = survolMenu ?? survole;
 
   // Vue labo (vague 3, C15) : les labos voisins ne se voient plus. Pendant le vol vers le labo (depuis la vue d'ensemble ou
   // depuis un autre labo), on garde tout visible un instant, le temps que la caméra arrive ; ensuite seul le labo ouvert reste.
@@ -142,19 +154,24 @@ export function Batiment({
     <group>
       {/* Retour de Flora (02/12) : plus de socle ni de trottoir, le fond fait office de sol, au niveau du sol des salles. */}
       {/* v2 : plus de mer ; la maquette est posée sur une grande table, et toute la donnée sort de la mine */}
+      {/* Retour de Flora (03/12) : le sol éclairé jaunissait le fond ; il ne garde que les ombres, sur le fond exact (#FBF8F5). */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, D.SOL - 0.002, -4]}
         receiveShadow
       >
         <planeGeometry args={[400, 400]} />
-        <meshStandardMaterial color={DECOR.fond} roughness={1} />
+        <shadowMaterial opacity={0.14} />
       </mesh>
       <Enseigne />
-      <Mine lieu={lieu} onClic={() => allerA('mine')} cartouches={cartouches} />
+      <Mine
+        lieu={lieu}
+        onClic={() => allerA('mine')}
+        onSurvol={survoler('mine')}
+      />
       <Wagonnets m={monde} />
       <MonteCharge m={monde} cacheHaut={iActif > 0} />
-      <TourDeTri lieu={lieu} allerA={allerA} cartouches={cartouches} />
+      <TourDeTri lieu={lieu} allerA={allerA} onSurvol={survoler} />
       <Benne
         actif={lieu === 'benne'}
         etiquette={lieu === 'ensemble' && cartouches}
@@ -173,7 +190,8 @@ export function Batiment({
           marqueur={marqueurs[l.id] ?? 0}
           recherche={recherche}
           eteint={eteints.has(l.id)}
-          survol={survole === l.id}
+          survol={vise === l.id}
+          attenue={!!vise && vise !== l.id}
           onSurvol={survoler(l.id)}
         />
       ))}
@@ -187,9 +205,9 @@ export function Batiment({
           etatLabo({
             lieu,
             suivi,
-            marqueur: marqueurs[id] ?? 0,
             eteint: eteints.has(id),
-            survol: survole === id,
+            survol: vise === id,
+            attenue: !!vise && vise !== id,
           })
         }
       />
