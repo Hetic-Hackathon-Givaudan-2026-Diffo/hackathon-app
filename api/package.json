@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "migrate": "tsx src/scripts/migrate.ts",
+    "load-pipeline": "tsx src/scripts/loadPipeline.ts",
+    "start": "node dist/scripts/migrate.js; node dist/scripts/loadPipeline.js; node dist/index.js"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

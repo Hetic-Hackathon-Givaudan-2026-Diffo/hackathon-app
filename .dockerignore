@@ -11,9 +11,10 @@ node_modules
 dist
 **/dist
 
-# Base locale : données et scripts d'initialisation
+# Base locale : données et scripts d'initialisation. Seules les migrations entrent dans l'image (ADR 0008).
 db/data
 db
+!db/migrations
 
 # Hors de l'image : dépôt, outillage, service ia, documentation
 .git
