@@ -96,17 +96,19 @@ export const USINE: Boite[] = [
     y0: -0.3,
     y1: 2 * Y_ETAGE_LABO + H_ETAGE,
     z0: TOUR_Z - LARGEUR_TOUR / 2 - 3.4,
-    z1: TOUR_Z + LARGEUR_TOUR / 2,
+    z1: TOUR_Z + LARGEUR_TOUR / 2 + 2.1,
   },
   {
-    x0: MINE_X - 4.7,
+    x0: MINE_X - 5.8,
     x1: MINE_X + 2.6,
     y0: -0.3,
-    y1: 3.8,
-    z0: MINE_Z - 5.2,
+    y1: 4.4,
+    z0: MINE_Z - 5.7,
     z1: MINE_Z + 5.2,
   },
 ];
+// 03/12 : boîtes recalées sur l'emprise réelle du bâtiment dessiné (mesurée dans la scène) : la mine et l'avant de la tour
+// dépassaient d'une à deux unités, et l'usine sortait de l'écran sous certains angles.
 // L'enseigne « Trend Lab » (retours de Flora, 02/12) : debout au sol, à l'écart à gauche des labos, dans le sens de la tour.
 // Deux mots parallèles sur deux plans : « TREND » plus loin de l'usine, « LAB » décalé devant, plus près (comme « Freshly cut »).
 const TAILLE_ENSEIGNE = 4;
@@ -121,15 +123,6 @@ export const ENSEIGNE = {
   espace: 0.16 * TAILLE_ENSEIGNE, // entre deux lettres (retour de Flora, 02/12 : elles se touchaient)
   lab: [4.2 * TAILLE_ENSEIGNE, 0, 1.1 * TAILLE_ENSEIGNE] as V3, // le départ de « LAB » par rapport à celui de « TREND »
 };
-const DEMI = 3.3 * TAILLE_ENSEIGNE; // demi-emprise des deux mots, avec de la marge
-USINE.push({
-  x0: ENSEIGNE.x - DEMI,
-  x1: ENSEIGNE.x + DEMI,
-  y0: -0.3,
-  y1: TAILLE_ENSEIGNE * 1.15,
-  z0: ENSEIGNE.z - DEMI,
-  z1: ENSEIGNE.z + DEMI,
-});
 export const BENNE: V3 = [-2.6, -0.33, -13.7]; // derrière la tour, au pied des sorties des rejets
 
 export type Lieu =

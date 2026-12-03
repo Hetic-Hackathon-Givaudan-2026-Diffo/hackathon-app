@@ -143,7 +143,7 @@ export const LABOS: (Labo & { id: IdLaboPresent })[] = [
   },
   {
     id: 'labo-laitiers',
-    titre: 'Produits laitiers et fromages',
+    titre: 'Produits laitiers',
     court: 'produits laitiers',
     couleur: '#5BA6FF',
     embleme: 'cornet',
@@ -213,8 +213,8 @@ export const LABOS: (Labo & { id: IdLaboPresent })[] = [
   },
   {
     id: 'labo-complements',
-    titre: 'Compléments et nutraceutiques',
-    court: 'compléments',
+    titre: 'Nutrition et santé',
+    court: 'nutrition et santé',
     couleur: '#50CFBE',
     embleme: 'gelule',
     emballage: 'pot',
@@ -303,7 +303,7 @@ export const TENDANCES_FICTIVES: Tendance[] = [
     confiance: 0.52,
     phase: 'emergence',
   },
-  // Produits laitiers et fromages
+  // Produits laitiers
   {
     id: 'skyr',
     nom: 'Skyr',
@@ -440,7 +440,7 @@ export const TENDANCES_FICTIVES: Tendance[] = [
     confiance: 0.55,
     phase: 'croissance',
   },
-  // Compléments et nutraceutiques
+  // Nutrition et santé
   {
     id: 'plantes-apaisantes',
     nom: 'Plantes apaisantes',
@@ -810,7 +810,7 @@ const BRUTS: Brut[] = [
       'Revoir le score dans trois mois avant d’ouvrir un brief',
     ],
   },
-  // ---- Produits laitiers et fromages ----
+  // ---- Produits laitiers ----
   {
     id: 'skyr-fraise',
     nom: 'Skyr à la fraise, peu sucré',
@@ -1515,7 +1515,7 @@ const BRUTS: Brut[] = [
     ],
     actions: ['Garder en veille et relire le score chaque mois'],
   },
-  // ---- Compléments et nutraceutiques ----
+  // ---- Nutrition et santé ----
   {
     id: 'shot-gingembre-curcuma',
     nom: 'Shot digestion gingembre et curcuma',

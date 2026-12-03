@@ -7,10 +7,12 @@ import {
 } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PerspectiveCamera, View } from '@react-three/drei';
-import type { Etiquette, Produit } from '../../donnees/fictives';
-import { IconeEtiquette } from '../../commun/Pack';
+import {
+  etiquette,
+  type Etiquette,
+  type Produit,
+} from '../../donnees/fictives';
 import { Produit3D } from '../produits/Produit3D';
-import { PlaqueProduit } from '../produits/PlaqueProduit';
 import '../produits/produits.css';
 import './etagere.css';
 
@@ -35,24 +37,33 @@ import './etagere.css';
 
 export type ModeEtagere = 'ensemble' | 'labo';
 export type Filtre = 'tout' | Etiquette;
-// Les mesures de l'étagère (retour C26 : agrandie d'environ 1,35 fois par rapport à la première version). Elles ne dépendent que
-// de la taille de la fenêtre, jamais de la vue : la scène s'en sert aussi pour garder ses marges (AppCombinee).
-// `k` est le facteur d'échelle de tout ce qui n'est pas l'objet (plaques, pictos, bois, texte), transmis au CSS (--k).
-export function mesuresEtagere(H: number) {
-  const k = H >= 800 ? 1.35 : 1.32;
-  const vh = Math.round((H >= 800 ? 150 : 128) * k);
-  const cw = Math.round(vh * (H >= 800 ? 1.5 : 1.8)); // cases plus larges que hautes : le nom se lit en entier sur deux lignes
-  const ecart = Math.round(10 * k);
-  const tete = Math.round(54 * k);
-  const hauteur = tete + 10 + Math.round(vh + 63 * k) + Math.round(22 * k);
-  return { k, vh, cw, ecart, tete, hauteur };
+// Les mesures de l'étagère, reprises de la maquette de Flora du 03/12 (Figma, 1920 × 970), en pixels fixes : une colonne de
+// 190 de large tous les 211, l'objet dans une vue de 190 × 150, l'étiquette de 190 × 73. Elles ne dépendent pas de la vue :
+// la scène s'en sert aussi pour garder ses marges (AppCombinee). `hauteur` va du haut du titre au bas de la fenêtre.
+export const ETAGERE = {
+  tete: 80, // le titre (30) et les onglets (31), 19 entre les deux
+  bande: 282, // 03/12 : 16 de moins, l'en-tête descend vers les produits, qui ne bougent pas ; sous les onglets : les produits (sans fond derrière eux), puis le bois (155) jusqu'en bas
+  colonne: 190,
+  ecart: 21,
+  vue: 150,
+  hautVue: 24, // la vue de l'objet, posée 24 sous le haut de la bande
+  dessusBois: 127, // le haut du bois, depuis le haut de la bande
+  hautEtiquette: 189, // le haut de l'étiquette, depuis le haut de la bande
+};
+export function mesuresEtagere() {
+  return { hauteur: ETAGERE.tete + ETAGERE.bande };
 }
 
+// Onglets renommés (maquette du 03/12) : « Arômes prêts » pour les produits dont les arômes sont au catalogue.
 const ONGLETS: { f: Filtre; mot: string }[] = [
-  { f: 'tout', mot: 'Tout' },
-  { f: 'etagere', mot: 'Sur étagère' },
-  { f: 'nouvel-arome', mot: 'Nouvel arôme' },
+  { f: 'tout', mot: 'Toutes les opportunités' },
+  { f: 'etagere', mot: 'Arômes prêts' },
+  { f: 'nouvel-arome', mot: 'Nouveaux arômes' },
 ];
+export const PASTILLE: Record<Etiquette, string> = {
+  etagere: 'Arômes prêts',
+  'nouvel-arome': 'Nouveaux arômes',
+};
 
 function useFenetre() {
   const [t, setT] = useState({ l: window.innerWidth, h: window.innerHeight });
@@ -108,9 +119,6 @@ function Case({
           }
         }}
       >
-        <span className={`eta-rang${rang === 1 ? ' premier' : ''}`}>
-          {rang === 1 ? 'N° 1' : rang}
-        </span>
         <View className="eta-vue">
           <PerspectiveCamera
             makeDefault
@@ -130,7 +138,16 @@ function Case({
           )}
         </View>
       </div>
-      <PlaqueProduit produit={p} infobulle="haut" />
+      {/* L'étiquette (maquette du 03/12), de taille fixe : le rang dans une pastille noire, le nom, l'état des arômes. */}
+      <div className="eta-etiquette" onClick={choisir}>
+        <span className="eta-rang">{rang}</span>
+        <span className="eta-nom" title={p.nom}>
+          {p.nom}
+        </span>
+        <span className={`eta-pastille ${etiquette(p)}`}>
+          {PASTILLE[etiquette(p)]}
+        </span>
+      </div>
     </div>
   );
 }
@@ -141,7 +158,6 @@ export function Etagere({
   liste,
   filtre,
   onFiltre,
-  compte,
   enAvant,
   ouvertId,
   voleId,
@@ -152,7 +168,6 @@ export function Etagere({
   liste: Produit[];
   filtre: Filtre;
   onFiltre: (f: Filtre) => void;
-  compte: string;
   /** Le produit mis en évidence (clic depuis la vue d'ensemble : on passe par son labo avant d'ouvrir la fenêtre). */
   enAvant: string | null;
   ouvertId: string | null;
@@ -162,17 +177,21 @@ export function Etagere({
 }) {
   const { l: W, h: H } = useFenetre();
   const lab = mode === 'labo';
-  const { k, vh, cw, ecart, tete, hauteur } = mesuresEtagere(H);
+  const { hauteur } = mesuresEtagere();
+  const E = ETAGERE;
   const style = {
     left: 0,
     width: W,
     height: hauteur,
     top: H - hauteur,
-    '--k': k,
-    '--cw': `${cw}px`,
-    '--vh': `${vh}px`,
-    '--ecart': `${ecart}px`,
-    '--tete': `${tete}px`,
+    '--tete': `${E.tete}px`,
+    '--bande': `${E.bande}px`,
+    '--cw': `${E.colonne}px`,
+    '--ecart': `${E.ecart}px`,
+    '--vh': `${E.vue}px`,
+    '--haut-vue': `${E.hautVue}px`,
+    '--dessus-bois': `${E.dessusBois}px`,
+    '--haut-etiquette': `${E.hautEtiquette}px`,
   } as CSSProperties;
 
   // Défilement horizontal (vue d'ensemble) : molette, glisser, flèches.
@@ -235,12 +254,10 @@ export function Etagere({
                   aria-selected={filtre === f}
                   onClick={() => onFiltre(f)}
                 >
-                  {f !== 'tout' && <IconeEtiquette e={f} taille={13} />}
                   {mot}
                 </button>
               ))}
             </div>
-            <span className="bas-compte">{compte}</span>
           </div>
         </div>
         <div

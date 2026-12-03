@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTeinte, type Etat } from '../combinee/scene/teinte';
-import type { IdLaboPresent } from '../donnees/fictives';
+import { labo, type IdLaboPresent } from '../donnees/fictives';
 import { RepereTour } from '../batiment/RepereTour';
 import { useFrame } from '@react-three/fiber';
 import { Html, RoundedBox, useCursor } from '@react-three/drei';
@@ -112,7 +112,11 @@ export function Signaux({
 // Un chimiste prend la teinte de son labo (02/12) : couleur de base quand le labo est vide, à moitié au survol.
 function ChimisteTeinte({ o, etat }: { o: Ouvrier; etat: Etat }) {
   const ref = useRef<THREE.Group>(null);
-  useTeinte(ref, etat);
+  useTeinte(
+    ref,
+    etat,
+    o.labo && o.labo !== 'futur' ? labo(o.labo).couleur : undefined,
+  );
   return (
     <group ref={ref}>
       <Chimiste labo={o.labo!} pilote={o} />

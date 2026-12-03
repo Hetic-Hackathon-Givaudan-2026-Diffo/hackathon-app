@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Html, RoundedBox, useCursor } from '@react-three/drei';
-import { MONO, nuance } from '../style/palette';
+import { RoundedBox, useCursor } from '@react-three/drei';
+import { auSurvol, MONO } from '../style/palette';
 import { H_ETAGE, TOUR_Z } from './plan';
 
 // Un étage de la tour de tri, vu en coupe : un plancher et un mur du fond à la couleur de l'équipe.
@@ -12,9 +12,7 @@ export function Etage({
   actif,
   cache = false,
   onClick,
-  etiquette,
-  montrer = true,
-  survolable = false,
+  onSurvol,
   children,
 }: {
   y: number;
@@ -24,18 +22,16 @@ export function Etage({
   actif: boolean;
   cache?: boolean;
   onClick: () => void;
-  etiquette?: { titre: string; detail: string; phrase?: string } | null;
-  montrer?: boolean; // l'étiquette est visible sans survol
-  survolable?: boolean; // sinon, elle apparaît au survol (retours de Flora : « cartouches masquées par défaut »)
+  onSurvol?: (b: boolean) => void; // le nom de l'étage s'affiche en haut au centre, comme pour les labos (03/12)
   children?: ReactNode;
 }) {
   const [survol, setSurvol] = useState(false);
   useCursor(survol && !actif);
   const hMur = H_ETAGE - 0.26;
-  // couleur : gardée dans la signature, l'étage est maintenant monochrome (02/12) et fonce au survol.
+  // couleur : gardée dans la signature, l'étage est maintenant monochrome (02/12) et prend une teinte beige au survol (03/12).
   void couleur;
-  const f = survol && !actif ? MONO.survol : 0;
-  const sol = nuance(MONO.clair, f);
+  const f = survol && !actif;
+  const sol = auSurvol(MONO.clair, f);
   return (
     // Un étage masqué n'est pas rendu du tout : invisible, il intercepterait encore les clics.
     cache ? null : (
@@ -44,8 +40,12 @@ export function Etage({
         onPointerOver={(e) => {
           e.stopPropagation();
           setSurvol(true);
+          onSurvol?.(true);
         }}
-        onPointerOut={() => setSurvol(false)}
+        onPointerOut={() => {
+          setSurvol(false);
+          onSurvol?.(false);
+        }}
         onClick={(e) => {
           e.stopPropagation();
           onClick();
@@ -67,7 +67,7 @@ export function Etage({
           receiveShadow
           castShadow
         >
-          <meshStandardMaterial color={nuance(MONO.base, f)} roughness={1} />
+          <meshStandardMaterial color={auSurvol(MONO.base, f)} roughness={1} />
         </RoundedBox>
         <RoundedBox
           args={[largeur - 0.1, 0.12, 0.05]}
@@ -75,25 +75,9 @@ export function Etage({
           position={[0, 0.06, -profondeur / 2 + 0.26]}
           receiveShadow
         >
-          <meshStandardMaterial color={nuance(MONO.fonce, f)} roughness={1} />
+          <meshStandardMaterial color={auSurvol(MONO.fonce, f)} roughness={1} />
         </RoundedBox>
         {children}
-        {etiquette && (montrer || (survolable && survol)) && (
-          <Html
-            position={[-largeur / 2 - 2.4, 0.5, profondeur / 2 - 0.3]}
-            className="etiquette-etage"
-            zIndexRange={[10, 0]}
-          >
-            <span className="pastille" style={{ background: couleur }} />
-            <span>
-              <strong>{etiquette.titre}</strong>
-              <span>{etiquette.detail}</span>
-              {etiquette.phrase && (
-                <span className="phrase-etape">{etiquette.phrase}</span>
-              )}
-            </span>
-          </Html>
-        )}
       </group>
     )
   );

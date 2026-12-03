@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, RoundedBox, useCursor } from '@react-three/drei';
+import { EmblemeDeRessource, PastilleEmbleme } from '../emblemes/ressources';
 import * as THREE from 'three';
 import { formeDe } from '../donnees/fictives';
 import { GEOMETRIES } from '../chaine/formes';
 import { hasard, type Monde } from '../chaine/sim';
 import * as D from '../chaine/disposition';
-import { ENCRE, METIERS, MONO, nuance } from '../style/palette';
+import { auSurvol, ENCRE, METIERS, MONO, nuance } from '../style/palette';
 import type { Lieu } from './plan';
 
 // La mine des données (v2, retours de l'équipe du 13/11) : une seule source visible, d'où sort toute la donnée.
@@ -36,7 +37,7 @@ function Veine({
   court: string;
   graine: number;
   etiquette: boolean;
-  f: number;
+  f: boolean;
 }) {
   const forme = formeDe(court);
   const incrustes = useMemo(() => {
@@ -59,7 +60,7 @@ function Veine({
         position={[x, D.SOL + 0.98, D.MINE.zFond + 0.03]}
         receiveShadow
       >
-        <meshStandardMaterial color={nuance(ROCHE_SOMBRE, f)} roughness={1} />
+        <meshStandardMaterial color={auSurvol(ROCHE_SOMBRE, f)} roughness={1} />
       </RoundedBox>
       {incrustes.map((c, i) => (
         <mesh
@@ -220,11 +221,11 @@ export function Wagonnets({ m }: { m: Monde }) {
 export function Mine({
   lieu,
   onClic,
-  cartouches = false,
+  onSurvol,
 }: {
   lieu: Lieu;
   onClic: () => void;
-  cartouches?: boolean;
+  onSurvol?: (b: boolean) => void;
 }) {
   const [survol, setSurvol] = useState(false);
   useCursor(survol && lieu !== 'mine');
@@ -232,15 +233,19 @@ export function Mine({
   const zPortail = D.PORTAIL.z;
   const zMurs = (D.MINE.zFond + D.MINE.zAvant) / 2;
   const hMur = 2.4;
-  const f = survol && lieu !== 'mine' ? MONO.survol : 0;
-  const t = (c: string) => nuance(c, f);
+  const f = survol && lieu !== 'mine';
+  const t = (c: string) => auSurvol(c, f);
   return (
     <group
       onPointerOver={(e) => {
         e.stopPropagation();
         setSurvol(true);
+        onSurvol?.(true);
       }}
-      onPointerOut={() => setSurvol(false)}
+      onPointerOut={() => {
+        setSurvol(false);
+        onSurvol?.(false);
+      }}
       onClick={(e) => {
         e.stopPropagation();
         if (lieu !== 'mine') onClic();
@@ -355,6 +360,14 @@ export function Mine({
           >
             <meshStandardMaterial color={t(ROCHE)} roughness={1} />
           </RoundedBox>
+          {/* l'emblème des signaux (03/12) : une pastille blanche sur la face intérieure du mur de droite */}
+          <PastilleEmbleme
+            rayon={0.85}
+            position={[D.MINE.x1 - 0.36, D.SOL + hMur / 2, zMurs]}
+            rotation={[0, -Math.PI / 2, 0]}
+          >
+            <EmblemeDeRessource type="pioche" />
+          </PastilleEmbleme>
           {/* le boisage de la galerie : des poteaux entre les veines, une poutre au-dessus */}
           {[
             ...D.VEINES.map((b) => b.x - 0.65),
@@ -421,22 +434,6 @@ export function Mine({
               </Html>
             )}
           </group>
-          {lieu === 'ensemble' && cartouches && (
-            <Html
-              position={[cx, 0, D.MINE.zAvant + 0.9]}
-              className="etiquette-etage centre"
-              zIndexRange={[10, 0]}
-            >
-              <span
-                className="pastille"
-                style={{ background: METIERS.collecteur }}
-              />
-              <span>
-                <strong>1 · Les signaux</strong>
-                <span>12 400 par jour</span>
-              </span>
-            </Html>
-          )}
         </group>
       </group>
       <Rails />

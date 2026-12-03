@@ -15,14 +15,22 @@ import { etatParcours, etapeDeLieu, NB_ETAPES } from '../parcours';
 // du parcours (le panneau RecitEtapes disparaît).
 
 // ---------- Le choix du labo (retours de Flora : « filtre déroulant ; à la sélection, focus sur le segment ») ----------
+// onSurvol : le labo survolé dans la liste, pour l'allumer dans la 3D (03/12).
 export function ChoixLabo({
   lieu,
   onChoisir,
+  onSurvol,
 }: {
   lieu: Lieu;
   onChoisir: (l: Lieu) => void;
+  onSurvol?: (id: string | null) => void;
 }) {
   const [ouvert, setOuvert] = useState(false);
+  // La liste fermée, plus aucun labo n'est survolé. onSurvol doit être stable (chez le parent, c'est le setter d'un
+  // useState) : l'effet ne rejoue qu'à l'ouverture ou à la fermeture.
+  useEffect(() => {
+    if (!ouvert) onSurvol?.(null);
+  }, [ouvert, onSurvol]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!ouvert) return;
@@ -32,7 +40,7 @@ export function ChoixLabo({
     window.addEventListener('mousedown', dehors);
     return () => window.removeEventListener('mousedown', dehors);
   }, [ouvert]);
-  const titre = estLaboPresent(lieu) ? labo(lieu).titre : 'Tous les labos';
+  const titre = estLaboPresent(lieu) ? labo(lieu).titre : 'Vue d’ensemble';
   return (
     <div className="choix-labo" ref={ref}>
       <button
@@ -45,18 +53,20 @@ export function ChoixLabo({
           <i style={{ background: labo(lieu).couleur }} />
         )}
         <span>{titre}</span>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <span className="choix-chevron" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
       </button>
       {ouvert && (
         <ul className="choix-liste" role="listbox">
@@ -69,7 +79,7 @@ export function ChoixLabo({
                 setOuvert(false);
               }}
             >
-              Tous les labos
+              Vue d’ensemble
             </button>
           </li>
           {LABOS.map((l) => (
@@ -81,6 +91,10 @@ export function ChoixLabo({
                   onChoisir(l.id);
                   setOuvert(false);
                 }}
+                onMouseEnter={() => onSurvol?.(l.id)}
+                onMouseLeave={() => onSurvol?.(null)}
+                onFocus={() => onSurvol?.(l.id)}
+                onBlur={() => onSurvol?.(null)}
               >
                 <i style={{ background: l.couleur }} />
                 {l.titre}
@@ -108,30 +122,17 @@ export function Recherche({
 }) {
   return (
     <div className="recherche">
-      <svg
-        width="17"
-        height="17"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <path d="M20 20l-4-4" />
-      </svg>
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Rechercher un arôme ou un produit"
+        placeholder="Recherche"
         aria-label="Rechercher un arôme ou un produit"
         onKeyDown={(e) => {
           if (e.key === 'Enter') onValider?.();
           if (e.key === 'Escape') setQ('');
         }}
       />
-      {q && (
+      {q ? (
         <button
           className="recherche-x"
           onClick={() => setQ('')}
@@ -149,6 +150,20 @@ export function Recherche({
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
+      ) : (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M20 20l-4.8-4.8" />
+        </svg>
       )}
     </div>
   );

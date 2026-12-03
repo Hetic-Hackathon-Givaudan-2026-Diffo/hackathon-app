@@ -77,3 +77,9 @@ export function nuance(hexa: string, f: number): string {
   c.lerp(new Color(f > 0 ? '#ffffff' : '#000000'), Math.abs(f));
   return `#${c.getHexString()}`;
 }
+
+// Retour de Flora (03/12) : au survol, la tour et la mine prennent une légère teinte beige (au lieu de foncer).
+const BEIGE = new Color('#E2C49A');
+export function auSurvol(hexa: string, survol: boolean): string {
+  return survol ? `#${new Color(hexa).lerp(BEIGE, 0.4).getHexString()}` : hexa;
+}
