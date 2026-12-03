@@ -142,12 +142,8 @@
   height: calc(100vh - 64px);
   padding-inline: 88px;
 }
-.fp-voile.fp-3d .fp-titre,
-.fp-voile.fp-3d .fp-segment {
-  text-align: left;
-}
 .fp-voile.fp-3d .fp-grille {
-  grid-template-columns: 1fr 320px 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 56px;
 }
 .fp-voile.fp-3d .fp-volet {
@@ -181,7 +177,7 @@
   max-height: 240px;
 }
 .fp-voile.fp-3d .courbe + h3 {
-  margin-top: 22px;
+  margin-top: 32px;
 }
 .fp-voile.fp-3d .fp-preuves li {
   display: block;
@@ -212,9 +208,8 @@
   border-top-color: transparent;
 }
 .fp-voile.fp-3d .fp-detail-score {
-  margin-top: auto;
+  margin-top: 32px;
   width: 100%;
-  text-align: left;
   padding-bottom: 18px;
 }
 .fp-voile.fp-3d .fp-detail-score h4 {
@@ -227,4 +222,57 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 03/12 : la puce de l'étiquette reprend celle de l'étagère (libellé et couleurs), avec son picto ; les tendances associées
+   passent au centre, leur verdict dans la même forme de puce (durable en vert comme « Arômes prêts », à confirmer en gris,
+   buzz en orange clair) ; les barres du score prennent la couleur de leur palier (COULEUR_PALIER). */
+.fp-voile.fp-3d .fp-etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 12px 0 0;
+}
+.fp-voile.fp-3d .fp-associees {
+  width: 100%;
+  margin-top: 32px;
+}
+.fp-voile.fp-3d .fp-associees h4,
+.fp-voile.fp-3d .fp-detail-score h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--encre2);
+}
+.fp-voile.fp-3d .fp-associees ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fp-voile.fp-3d .fp-tendances li {
+  align-items: center;
+  justify-content: center;
+}
+.eta-pastille.verdict-durable {
+  background: #e8ffdf;
+  color: #116d06;
+}
+.eta-pastille.verdict-a-confirmer {
+  background: #efefef;
+  color: #4a4a4a;
+}
+.eta-pastille.verdict-buzz {
+  background: #ffede0;
+  color: #9a4510;
+}
+
+/* 03/12 : le nom revient au centre ; plus d'air entre les sections ; au centre, tout est centré et le détail du score suit
+   les tendances (il n'est plus collé en bas), sa liste en bloc centré de largeur fixe. */
+.fp-voile.fp-3d .fp-volet h4 {
+  margin-top: 32px;
+}
+.fp-voile.fp-3d .fp-detail-score ul {
+  max-width: 340px;
+  margin-inline: auto;
+  text-align: left;
 }

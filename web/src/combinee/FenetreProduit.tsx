@@ -9,6 +9,7 @@ import {
   type Produit,
 } from '../donnees/fictives';
 import {
+  COULEUR_PALIER,
   dateClaire,
   palier,
   rang,
@@ -18,6 +19,7 @@ import {
 import { MOT_VERDICT } from '../ui/mots';
 import { Courbe } from '../commun/Courbe';
 import { IconeEtiquette } from '../commun/Pack';
+import { PASTILLE } from './etagere/Etagere';
 import './vol.css';
 
 // Le lien d'une preuve (03/12) : son lien si la Data le livre (champ « lien » du pipeline) ; sinon une recherche des
@@ -46,9 +48,9 @@ const lienPreuve = (x: Preuve, q: string[]) =>
 // Copie pour la combinée (refonte du 01/12) de src/commun/FenetreProduit.tsx : sans « Retenir » (C3) et sans « Données
 // fictives » (C1) ; la 2D garde l'original. La vague 4 y mettra l'objet 3D du produit.
 // La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit », revue le 03/12) : à gauche la courbe
-// de l'intérêt en tête, puis les preuves et la tendance qui le porte ; au centre le produit, son score, la
-// recommandation et le détail du score ; à droite l'action et la composition. Les flèches passent au produit voisin
-// dans la liste en cours (le classement filtré). Échap ou la croix ferment.
+// de l'intérêt en tête, puis les preuves ; au centre le produit, son score, ses tendances et le détail du score ; à
+// droite l'action et la composition. Échap ou la croix ferment ; plus de navigation d'un produit à l'autre (retour de
+// Flora, 03/12 : ni flèches, ni ← →).
 // Retour du jury (03/12) : 4 preuves au plus (les « Retenu » d'abord, puis par fiabilité), et un bouton déplie les
 // autres. La liste revient repliée quand on passe à un autre produit.
 // Données du pipeline (02/12) : chaque preuve est une carte cliquable qui ouvre sa source dans un nouvel onglet ;
@@ -63,30 +65,20 @@ const CACHE_IA = { modele: 'qwen3:8b', date: '2 décembre 2026' };
 const PREUVES_VISIBLES = 4;
 export function FenetreProduit({
   p,
-  liste,
-  onChoisir,
   onFermer,
   etat = 'visible',
 }: {
   p: Produit;
-  liste: Produit[];
-  onChoisir: (id: string) => void;
   onFermer: () => void;
   etat?: 'attente' | 'visible' | 'sortie';
 }) {
-  const ordre = liste.length ? liste : CLASSEMENT;
-  const i = ordre.findIndex((x) => x.id === p.id);
-  const precedent = i > 0 ? ordre[i - 1] : undefined;
-  const suivant = i >= 0 && i < ordre.length - 1 ? ordre[i + 1] : undefined;
   useEffect(() => {
     const touche = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onFermer();
-      if (e.key === 'ArrowLeft' && precedent) onChoisir(precedent.id);
-      if (e.key === 'ArrowRight' && suivant) onChoisir(suivant.id);
     };
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
-  }, [precedent, suivant, onChoisir, onFermer]);
+  }, [onFermer]);
 
   const l = labo(p.labo);
   const pal = palier(p.scoreOpportunite);
@@ -99,7 +91,7 @@ export function FenetreProduit({
       Number(b.statut === 'Retenu') - Number(a.statut === 'Retenu') ||
       b.fiabilite - a.fiabilite,
   );
-  // La liste dépliée vaut pour un produit : passer au voisin la remet repliée.
+  // La liste dépliée vaut pour un produit : en ouvrir un autre la remet repliée.
   const [deplieePour, setDeplieePour] = useState<string | null>(null);
   const depliee = deplieePour === p.id;
   const autres = Math.max(0, preuvesTriees.length - PREUVES_VISIBLES);
@@ -130,44 +122,6 @@ export function FenetreProduit({
             strokeLinecap="round"
           >
             <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-        <button
-          className="fp-fleche gauche"
-          disabled={!precedent}
-          onClick={() => precedent && onChoisir(precedent.id)}
-          aria-label="Produit précédent"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M19 12H5M11 6l-6 6 6 6" />
-          </svg>
-        </button>
-        <button
-          className="fp-fleche droite"
-          disabled={!suivant}
-          onClick={() => suivant && onChoisir(suivant.id)}
-          aria-label="Produit suivant"
-        >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
 
@@ -240,20 +194,6 @@ export function FenetreProduit({
                     : `Voir les ${autres} autres preuves`}
               </button>
             )}
-            <h4>La tendance qui le porte</h4>
-            <ul className="fp-tendances">
-              {tendancesDe(p).map((t) => (
-                <li key={t.id}>
-                  <span className={`verdict ${t.verdict}`}>
-                    {MOT_VERDICT[t.verdict]}
-                  </span>
-                  <span>
-                    {t.nom}
-                    <small>confiance {Math.round(t.confiance * 100)} %</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </section>
 
           {/* ---- Le produit ---- */}
@@ -264,10 +204,26 @@ export function FenetreProduit({
               <small>/100</small>
             </p>
             <p className={`fp-reco ${pal.ton}`}>{pal.reco}</p>
-            <p className={`fp-etiquette ${e}`}>
-              <IconeEtiquette e={e} />
-              {e === 'etagere' ? 'Sur étagère' : 'Nouvel arôme'}
+            <p className={`eta-pastille fp-etiquette ${e}`}>
+              <IconeEtiquette e={e} taille={12} />
+              {PASTILLE[e]}
             </p>
+            <div className="fp-associees">
+              <h4>Tendances associées</h4>
+              <ul className="fp-tendances">
+                {tendancesDe(p).map((t) => (
+                  <li key={t.id}>
+                    <span className={`eta-pastille verdict-${t.verdict}`}>
+                      {MOT_VERDICT[t.verdict]}
+                    </span>
+                    <span>
+                      {t.nom}
+                      <small>confiance {Math.round(t.confiance * 100)} %</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="fp-detail-score">
               <h4>Le score, critère par critère</h4>
               <ul className="fp-criteres">
@@ -278,7 +234,12 @@ export function FenetreProduit({
                       <small>{Math.round(c.poids * 100)} %</small>
                     </span>
                     <span className="b">
-                      <i style={{ width: `${p.criteres[k]}%` }} />
+                      <i
+                        style={{
+                          width: `${p.criteres[k]}%`,
+                          background: COULEUR_PALIER[palier(p.criteres[k]).ton],
+                        }}
+                      />
                     </span>
                     <span className="s">{p.criteres[k]}</span>
                   </li>

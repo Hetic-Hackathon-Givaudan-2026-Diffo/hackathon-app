@@ -202,13 +202,6 @@ export default function AppCombinee() {
     if (vol?.phase === 'montee') fermetureDemandee.current = true;
     setVol((v) => (v && v.phase === 'fenetre' ? { ...v, phase: 'retour' } : v));
   };
-  const choisirDansFenetre = (id: string) => {
-    if (vol?.phase !== 'fenetre') return;
-    setOuvert(id);
-    setVol({ ...vol, id });
-    const x = CLASSEMENT.find((y) => y.id === id);
-    if (x && estLaboPresent(lieu) && x.labo !== lieu) setLieu(x.labo);
-  };
   // Un clic sur un produit de l'étagère (retour de Flora, 03/12) : la fenêtre s'ouvre sur place, depuis la vue labo comme
   // depuis la vue d'ensemble, sans passer par le labo ; à la fermeture on retrouve la même vue.
   const choisirProduit = (id: string) => {
@@ -452,9 +445,7 @@ export default function AppCombinee() {
       {pOuvert && (
         <FenetreProduit
           p={pOuvert}
-          liste={liste.length ? liste : CLASSEMENT}
           onFermer={fermerFenetre}
-          onChoisir={choisirDansFenetre}
           etat={
             vol?.phase === 'retour' ? 'sortie' : revele ? 'visible' : 'attente'
           }

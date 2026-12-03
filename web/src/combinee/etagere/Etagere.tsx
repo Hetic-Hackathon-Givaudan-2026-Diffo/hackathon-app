@@ -50,7 +50,7 @@ export const ETAGERE = {
   dessusBois: 127, // le haut du bois, depuis le haut de la bande
   hautEtiquette: 189, // le haut de l'étiquette, depuis le haut de la bande
 };
-export function mesuresEtagere(_H: number) {
+export function mesuresEtagere() {
   return { hauteur: ETAGERE.tete + ETAGERE.bande };
 }
 
@@ -60,7 +60,7 @@ const ONGLETS: { f: Filtre; mot: string }[] = [
   { f: 'etagere', mot: 'Arômes prêts' },
   { f: 'nouvel-arome', mot: 'Nouveaux arômes' },
 ];
-const PASTILLE: Record<Etiquette, string> = {
+export const PASTILLE: Record<Etiquette, string> = {
   etagere: 'Arômes prêts',
   'nouvel-arome': 'Nouveaux arômes',
 };
@@ -177,7 +177,7 @@ export function Etagere({
 }) {
   const { l: W, h: H } = useFenetre();
   const lab = mode === 'labo';
-  const { hauteur } = mesuresEtagere(H);
+  const { hauteur } = mesuresEtagere();
   const E = ETAGERE;
   const style = {
     left: 0,
