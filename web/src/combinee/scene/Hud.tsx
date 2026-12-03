@@ -26,9 +26,11 @@ export function ChoixLabo({
   onSurvol?: (id: string | null) => void;
 }) {
   const [ouvert, setOuvert] = useState(false);
+  // La liste fermée, plus aucun labo n'est survolé. onSurvol doit être stable (chez le parent, c'est le setter d'un
+  // useState) : l'effet ne rejoue qu'à l'ouverture ou à la fermeture.
   useEffect(() => {
     if (!ouvert) onSurvol?.(null);
-  }, [ouvert]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ouvert, onSurvol]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!ouvert) return;
