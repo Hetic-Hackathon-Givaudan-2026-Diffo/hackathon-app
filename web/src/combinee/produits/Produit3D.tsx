@@ -1,17 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFrame, type ThreeElements } from '@react-three/fiber';
-import { RoundedBox } from '@react-three/drei';
 import {
   BoxGeometry,
   CanvasTexture,
   Color,
   CylinderGeometry,
   DoubleSide,
+  EquirectangularReflectionMapping,
   MathUtils,
   QuadraticBezierCurve,
   SRGBColorSpace,
   Vector2,
   type Group,
+  type Texture,
 } from 'three';
 import { labo, type Pack, type Produit } from '../../donnees/fictives';
 import { COULEUR_PALIER, palier } from '../../donnees/opportunites';
@@ -115,7 +116,11 @@ type Bandeau = { y: number; h: number; w: number } & (
 
 // Le bandeau du score : à plat sur une face (`plan` = profondeur de la face) ou enroulé sur un corps rond
 // (rayons en bas et en haut, pour suivre un pot qui s'évase).
-function EtiquetteScore({ score, b }: { score: number; b: Bandeau }) {
+// Sans score (null : les miniatures décoratives des labos, 03/12), pas d'étiquette.
+function EtiquetteScore({ score, b }: { score: number | null; b: Bandeau }) {
+  return score === null ? null : <Bandeau3D score={score} b={b} />;
+}
+function Bandeau3D({ score, b }: { score: number; b: Bandeau }) {
   const pret = usePolice();
   const ton = palier(score).ton;
   const l = Math.round(b.w * PX_PAR_UNITE);
@@ -188,53 +193,162 @@ const bez = (
   ).getPoints(n);
 const V = (x: number, y: number) => new Vector2(x, y);
 
-function Tour({ profil, couleur }: { profil: Vector2[]; couleur: Color }) {
-  return (
-    <mesh castShadow>
-      <latheGeometry args={[profil, 64]} />
-      <meshStandardMaterial
-        color={couleur}
-        roughness={0.85}
-        side={DoubleSide}
-      />
-    </mesh>
-  );
+// ---------- Les matières (03/12) : mat par défaut, et de légers effets de métal, de verre et de vernis ----------
+// L'étagère et la fenêtre produit n'ont pas d'environnement de reflets : chaque matière brillante reçoit le sien, un
+// petit studio peint (ciel clair, sol sombre, deux boîtes à lumière), le même dans toutes les scènes.
+let studio: Texture | null = null;
+function reflets() {
+  if (studio) return studio;
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  const x = c.getContext('2d')!;
+  const g = x.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, '#FFFFFF');
+  g.addColorStop(0.5, '#D9D4CC');
+  g.addColorStop(1, '#5F5A55');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 256, 128);
+  x.fillStyle = '#FFFFFF';
+  x.fillRect(36, 18, 34, 46);
+  x.fillRect(150, 26, 56, 22);
+  studio = new CanvasTexture(c);
+  studio.mapping = EquirectangularReflectionMapping;
+  studio.colorSpace = SRGBColorSpace;
+  return studio;
 }
 
 function Mat({ c, r = 0.85 }: { c: Color | string; r?: number }) {
   return <meshStandardMaterial color={c} roughness={r} />;
 }
+function Metal({ c, r = 0.32 }: { c: Color | string; r?: number }) {
+  return (
+    <meshStandardMaterial
+      color={c}
+      roughness={r}
+      metalness={0.75}
+      envMap={reflets()}
+    />
+  );
+}
+function Vernis({ c, r = 0.45 }: { c: Color | string; r?: number }) {
+  return (
+    <meshPhysicalMaterial
+      color={c}
+      roughness={r}
+      clearcoat={1}
+      clearcoatRoughness={0.15}
+      envMap={reflets()}
+      envMapIntensity={0.6}
+    />
+  );
+}
+function Verre() {
+  return (
+    <meshPhysicalMaterial
+      color="#F2F8FF"
+      roughness={0.05}
+      transparent
+      opacity={0.3}
+      depthWrite={false}
+      side={DoubleSide}
+      envMap={reflets()}
+      envMapIntensity={1.4}
+    />
+  );
+}
 
-// Un cylindre strié (couvercle de bocal, bouchon de flacon) : le rayon ondule autour de l'axe.
+function Tour({
+  profil,
+  children,
+  ombre = true,
+}: {
+  profil: Vector2[];
+  children: ReactNode;
+  ombre?: boolean;
+}) {
+  return (
+    <mesh castShadow={ombre}>
+      <latheGeometry args={[profil, 64]} />
+      {children}
+    </mesh>
+  );
+}
+
+// Un cylindre strié (caissette de cupcake, couvercle de bocal, bouchon) : le rayon ondule autour de l'axe.
 function CylindreStrie({
   r,
+  rBas = r,
   h,
   y,
   nb,
-  couleur,
+  amp = 0.045,
+  children,
 }: {
   r: number;
+  rBas?: number;
   h: number;
   y: number;
   nb: number;
-  couleur: Color | string;
+  amp?: number;
+  children: ReactNode;
 }) {
   const g = useMemo(() => {
-    const g = new CylinderGeometry(r, r, h, 96, 1);
+    const g = new CylinderGeometry(r, rBas, h, 96, 1);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i),
         z = p.getZ(i);
-      const f = 1 + 0.045 * Math.cos(nb * Math.atan2(x, z));
+      const f = 1 + amp * Math.cos(nb * Math.atan2(x, z));
       p.setXYZ(i, x * f, p.getY(i), z * f);
     }
     g.computeVertexNormals();
     return g;
-  }, [r, h, nb]);
+  }, [r, rBas, h, nb, amp]);
   useEffect(() => () => g.dispose(), [g]);
   return (
     <mesh geometry={g} position={[0, y, 0]} castShadow>
-      <Mat c={couleur} />
+      {children}
+    </mesh>
+  );
+}
+
+// Un sachet gonflé : une boîte dont l'épaisseur retombe vers les bords (pincés comme une soudure).
+// `mini` garde une épaisseur aux bords (un sac à soufflets) ; `fondPlat` laisse le bas carré (le sac tient debout).
+function Coussin({
+  l,
+  h,
+  p,
+  y,
+  mini = 0.05,
+  fondPlat = false,
+  children,
+}: {
+  l: number;
+  h: number;
+  p: number;
+  y: number;
+  mini?: number;
+  fondPlat?: boolean;
+  children: ReactNode;
+}) {
+  const g = useMemo(() => {
+    const g = new BoxGeometry(l, h, p, 32, 32, 1);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const nx = pos.getX(i) / (l / 2),
+        ny = pos.getY(i) / (h / 2);
+      const fx = Math.min(1, 1.6 * Math.sqrt(Math.max(0, 1 - nx * nx)));
+      const fy = fondPlat && ny < 0 ? 1 : Math.min(1, 1.6 * (1 - ny ** 8));
+      pos.setZ(i, pos.getZ(i) * (mini + (1 - mini) * fx * fy));
+    }
+    g.computeVertexNormals();
+    return g;
+  }, [l, h, p, mini, fondPlat]);
+  useEffect(() => () => g.dispose(), [g]);
+  return (
+    <mesh geometry={g} position={[0, y, 0]} castShadow>
+      {children}
     </mesh>
   );
 }
@@ -245,13 +359,13 @@ function Soudure({
   h,
   p,
   y,
-  couleur,
+  children,
 }: {
   l: number;
   h: number;
   p: number;
   y: number;
-  couleur: Color;
+  children: ReactNode;
 }) {
   const g = useMemo(() => {
     const g = new BoxGeometry(l, h, p, 70, 1, 1);
@@ -267,40 +381,84 @@ function Soudure({
   useEffect(() => () => g.dispose(), [g]);
   return (
     <mesh geometry={g} position={[0, y, 0]}>
-      <Mat c={couleur} />
+      {children}
     </mesh>
   );
 }
 
-type Entree = { corps: Color; sombre: Color; score: number };
+// Une étiquette enroulée (papier) autour d'un corps rond.
+function Manchon({
+  r,
+  y,
+  h,
+  c,
+}: {
+  r: number;
+  y: number;
+  h: number;
+  c: Color | string;
+}) {
+  return (
+    <mesh position={[0, y, 0]}>
+      <cylinderGeometry args={[r, r, h, 48, 1, true]} />
+      <meshStandardMaterial color={c} roughness={0.7} side={DoubleSide} />
+    </mesh>
+  );
+}
 
+type Entree = { corps: Color; sombre: Color; score: number | null };
+
+// Boissons : une bouteille de soda en verre, taille marquée, liquide à la couleur du labo, capsule en métal.
 function Bouteille({ corps, sombre, score }: Entree) {
-  const profil = [
+  const verre = [
     V(0, 0),
-    ...arc(0.2, 0.06, 0.06, -Math.PI / 2, 0),
-    V(0.26, 0.58),
-    ...bez([0.26, 0.58], [0.26, 0.79], [0.09, 0.83]),
-    V(0.09, 0.9),
+    ...arc(0.17, 0.05, 0.05, -Math.PI / 2, 0),
+    V(0.225, 0.36),
+    V(0.19, 0.43),
+    V(0.225, 0.5),
+    V(0.225, 0.6),
+    ...bez([0.225, 0.6], [0.225, 0.8], [0.085, 0.84]),
+    V(0.085, 0.92),
+  ];
+  const liquide = [
+    V(0, 0.012),
+    V(0.2, 0.012),
+    V(0.207, 0.36),
+    V(0.173, 0.43),
+    V(0.207, 0.5),
+    V(0.207, 0.6),
+    ...bez([0.207, 0.6], [0.207, 0.71], [0.15, 0.74]),
+    V(0, 0.74),
   ];
   return (
     <>
-      <Tour profil={profil} couleur={corps} />
-      <mesh position={[0, 0.93, 0]}>
-        <cylinderGeometry args={[0.115, 0.115, 0.11, 32]} />
-        <Mat c={sombre} />
+      <Tour profil={liquide}>
+        <Vernis c={corps.clone().multiplyScalar(0.7)} r={0.2} />
+      </Tour>
+      <Tour profil={verre} ombre={false}>
+        <Verre />
+      </Tour>
+      <Manchon r={0.229} y={0.22} h={0.24} c={corps} />
+      <mesh position={[0, 0.885, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.088, 0.012, 8, 32]} />
+        <Verre />
       </mesh>
+      <CylindreStrie r={0.1} h={0.08} y={0.955} nb={21}>
+        <Metal c={sombre} />
+      </CylindreStrie>
       <EtiquetteScore
         score={score}
-        b={{ y: 0.3, h: 0.3, w: 0.44, rBas: 0.264, rHaut: 0.264 }}
+        b={{ y: 0.22, h: 0.19, w: 0.36, rBas: 0.232, rHaut: 0.232 }}
       />
     </>
   );
 }
 
+// Produits laitiers : un pot de yaourt évasé, opercule en aluminium avec sa languette.
 function Pot({ corps, sombre, score }: Entree) {
   const rBas = 0.24,
     rHaut = 0.33,
-    H = 0.58;
+    H = 0.6;
   const r = (y: number) => rBas + ((rHaut - rBas) * y) / H;
   const profil = [
     V(0, 0),
@@ -310,18 +468,20 @@ function Pot({ corps, sombre, score }: Entree) {
   ];
   return (
     <>
-      <Tour profil={profil} couleur={corps} />
+      <Tour profil={profil}>
+        <Vernis c={corps} r={0.5} />
+      </Tour>
       <mesh position={[0, H + 0.005, 0]}>
-        <cylinderGeometry args={[0.35, 0.35, 0.05, 48]} />
-        <Mat c={sombre} />
+        <cylinderGeometry args={[0.35, 0.35, 0.04, 48]} />
+        <Mat c={sombre} r={0.6} />
       </mesh>
-      <mesh position={[0, H + 0.04, 0]}>
-        <cylinderGeometry args={[0.335, 0.335, 0.03, 48]} />
-        <Mat c={FEUILLE} r={0.6} />
+      <mesh position={[0, H + 0.03, 0]}>
+        <cylinderGeometry args={[0.345, 0.345, 0.012, 48]} />
+        <Metal c={FEUILLE} r={0.38} />
       </mesh>
-      <mesh position={[0.3, H + 0.058, 0]} rotation={[0, 0, 0.08]}>
-        <boxGeometry args={[0.13, 0.012, 0.07]} />
-        <Mat c={FEUILLE} r={0.6} />
+      <mesh position={[0.31, H + 0.04, 0.04]} rotation={[0, -0.3, 0.12]}>
+        <boxGeometry args={[0.14, 0.008, 0.09]} />
+        <Metal c={FEUILLE} r={0.38} />
       </mesh>
       <EtiquetteScore
         score={score}
@@ -337,85 +497,116 @@ function Pot({ corps, sombre, score }: Entree) {
   );
 }
 
-function Boite({ corps, sombre, score }: Entree) {
+// Sucré : un cupcake, caissette plissée à la couleur du labo, crème en spirale et une cerise vernie.
+function Cupcake({ corps, score }: Entree) {
+  const r = (y: number) => 0.25 + (0.08 * y) / 0.38;
   return (
     <>
-      <RoundedBox
-        args={[0.74, 0.4, 0.56]}
-        radius={0.03}
-        smoothness={4}
-        position={[0, 0.2, 0]}
-        castShadow
-      >
-        <Mat c={corps} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.78, 0.14, 0.6]}
-        radius={0.03}
-        smoothness={4}
-        position={[0, 0.47, 0]}
-        castShadow
-      >
-        <Mat c={sombre} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.1, 0.152, 0.62]}
-        radius={0.015}
-        smoothness={3}
-        position={[0, 0.47, 0]}
-      >
-        <Mat c={CREME} />
-      </RoundedBox>
+      <CylindreStrie r={0.33} rBas={0.25} h={0.38} y={0.19} nb={28} amp={0.06}>
+        <Mat c={corps} r={0.7} />
+      </CylindreStrie>
+      {(
+        [
+          [0.27, 0.1, 0.44],
+          [0.19, 0.09, 0.55],
+          [0.1, 0.08, 0.65],
+        ] as const
+      ).map(([R, t, y]) => (
+        <mesh
+          key={y}
+          position={[0, y, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          castShadow
+        >
+          <torusGeometry args={[R, t, 16, 40]} />
+          <Vernis c={CREME} r={0.6} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.72, 0]}>
+        <sphereGeometry args={[0.075, 20, 14]} />
+        <Vernis c={CREME} r={0.6} />
+      </mesh>
+      <mesh position={[0, 0.85, 0]} castShadow>
+        <sphereGeometry args={[0.075, 24, 16]} />
+        <Vernis c="#D23A3A" r={0.18} />
+      </mesh>
+      <mesh position={[0.03, 0.95, 0]} rotation={[0, 0, -0.35]}>
+        <cylinderGeometry args={[0.008, 0.008, 0.12, 6]} />
+        <Mat c="#5E4A2E" />
+      </mesh>
       <EtiquetteScore
         score={score}
-        b={{ y: 0.2, h: 0.26, w: 0.5, plan: 0.284 }}
+        b={{
+          y: 0.2,
+          h: 0.22,
+          w: 0.42,
+          rBas: r(0.09) * 1.065,
+          rHaut: r(0.31) * 1.065,
+        }}
       />
     </>
   );
 }
 
-function Bocal({ corps, sombre, score }: Entree) {
-  const profil = [
-    V(0, 0),
-    ...arc(0.24, 0.06, 0.06, -Math.PI / 2, 0),
-    V(0.3, 0.52),
-    ...arc(0.25, 0.52, 0.05, 0, Math.PI / 2),
-    V(0, 0.57),
-  ];
+// Salé : une boîte de conserve en fer-blanc, étiquette papier à la couleur du labo, bords sertis et anneau d'ouverture.
+const ACIER = '#C9CCD1';
+function Conserve({ corps, score }: Entree) {
   return (
     <>
-      <Tour profil={profil} couleur={corps} />
-      <CylindreStrie r={0.295} h={0.17} y={0.65} nb={26} couleur={sombre} />
+      <mesh position={[0, 0.31, 0]} castShadow>
+        <cylinderGeometry args={[0.27, 0.27, 0.6, 48]} />
+        <Metal c={ACIER} r={0.28} />
+      </mesh>
+      {[0.015, 0.615].map((y) => (
+        <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.27, 0.016, 10, 48]} />
+          <Metal c={ACIER} r={0.28} />
+        </mesh>
+      ))}
+      <Manchon r={0.274} y={0.31} h={0.44} c={corps} />
+      <mesh position={[0.08, 0.626, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.07, 0.014, 8, 24]} />
+        <Metal c={ACIER} r={0.25} />
+      </mesh>
+      <mesh position={[0, 0.622, 0]}>
+        <boxGeometry args={[0.1, 0.008, 0.05]} />
+        <Metal c={ACIER} r={0.25} />
+      </mesh>
       <EtiquetteScore
         score={score}
-        b={{ y: 0.3, h: 0.28, w: 0.5, rBas: 0.304, rHaut: 0.304 }}
+        b={{ y: 0.31, h: 0.24, w: 0.42, rBas: 0.277, rHaut: 0.277 }}
       />
     </>
   );
 }
 
+// Snacks : un paquet de chips gonflé, film métallisé, soudures crantées en haut et en bas.
 function Sachet({ corps, sombre, score }: Entree) {
   return (
     <>
-      <RoundedBox
-        args={[0.58, 0.82, 0.2]}
-        radius={0.09}
-        smoothness={5}
-        position={[0, 0.43, 0]}
-        castShadow
-      >
-        <Mat c={corps} />
-      </RoundedBox>
-      <Soudure l={0.58} h={0.08} p={0.06} y={0.9} couleur={sombre} />
-      <Soudure l={0.58} h={0.08} p={0.06} y={0.04} couleur={sombre} />
+      <Coussin l={0.6} h={0.84} p={0.28} y={0.46}>
+        <meshStandardMaterial
+          color={corps}
+          roughness={0.3}
+          metalness={0.35}
+          envMap={reflets()}
+        />
+      </Coussin>
+      <Soudure l={0.6} h={0.07} p={0.03} y={0.9}>
+        <Metal c={sombre} r={0.35} />
+      </Soudure>
+      <Soudure l={0.6} h={0.07} p={0.03} y={0.035}>
+        <Metal c={sombre} r={0.35} />
+      </Soudure>
       <EtiquetteScore
         score={score}
-        b={{ y: 0.45, h: 0.28, w: 0.4, plan: 0.104 }}
+        b={{ y: 0.46, h: 0.26, w: 0.38, plan: 0.145 }}
       />
     </>
   );
 }
 
+// Nutrition et santé : un pilulier verni, étiquette crème, bouchon strié, deux gélules posées à côté.
 function Flacon({ corps, score }: Entree) {
   const profil = [
     V(0, 0),
@@ -426,47 +617,63 @@ function Flacon({ corps, score }: Entree) {
   ];
   return (
     <>
-      <Tour profil={profil} couleur={corps} />
-      <CylindreStrie r={0.2} h={0.22} y={0.72} nb={22} couleur={CREME} />
+      <Tour profil={profil}>
+        <Vernis c={corps} r={0.35} />
+      </Tour>
+      <Manchon r={0.274} y={0.3} h={0.3} c={CREME} />
+      <CylindreStrie r={0.2} h={0.2} y={0.72} nb={22}>
+        <Vernis c={CREME} r={0.5} />
+      </CylindreStrie>
+      <mesh position={[0.36, 0.045, 0.2]} rotation={[0, 0.6, Math.PI / 2]}>
+        <capsuleGeometry args={[0.045, 0.1, 4, 12]} />
+        <Vernis c={corps} r={0.2} />
+      </mesh>
+      <mesh position={[0.24, 0.045, 0.33]} rotation={[0, -0.4, Math.PI / 2]}>
+        <capsuleGeometry args={[0.045, 0.1, 4, 12]} />
+        <Vernis c={CREME} r={0.2} />
+      </mesh>
       <EtiquetteScore
         score={score}
-        b={{ y: 0.3, h: 0.3, w: 0.5, rBas: 0.274, rHaut: 0.274 }}
+        b={{ y: 0.3, h: 0.24, w: 0.42, rBas: 0.277, rHaut: 0.277 }}
       />
     </>
   );
 }
 
+// Alimentation animale : un sac de croquettes à soufflets, tête pliée, quelques croquettes devant.
+const CROQUETTES: [number, number, number][] = [
+  [0.24, 0.03, 0.27],
+  [0.33, 0.03, 0.2],
+  [0.15, 0.03, 0.31],
+  [0.27, 0.075, 0.24],
+];
 function Sac({ corps, sombre, score }: Entree) {
   return (
     <>
-      <RoundedBox
-        args={[0.64, 0.8, 0.34]}
-        radius={0.06}
-        smoothness={4}
-        position={[0, 0.4, 0]}
-        castShadow
-      >
-        <Mat c={corps} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.66, 0.1, 0.22]}
-        radius={0.04}
-        smoothness={3}
-        position={[0, 0.84, 0]}
-      >
+      <Coussin l={0.62} h={0.8} p={0.36} y={0.4} mini={0.55} fondPlat>
+        <Mat c={corps} r={0.75} />
+      </Coussin>
+      <Soudure l={0.64} h={0.09} p={0.05} y={0.83}>
         <Mat c={sombre} />
-      </RoundedBox>
-      <RoundedBox
-        args={[0.66, 0.025, 0.36]}
-        radius={0.01}
-        smoothness={2}
-        position={[0, 0.77, 0]}
-      >
+      </Soudure>
+      <mesh position={[0, 0.78, 0.04]} rotation={[0.5, 0, 0]}>
+        <boxGeometry args={[0.62, 0.012, 0.12]} />
         <Mat c={sombre} />
-      </RoundedBox>
+      </mesh>
+      {CROQUETTES.map(([x, y, z]) => (
+        <mesh
+          key={x}
+          position={[x, y, z]}
+          scale={[1, 0.6, 1]}
+          rotation={[0, x * 9, 0]}
+        >
+          <torusGeometry args={[0.03, 0.022, 8, 14]} />
+          <Mat c="#9A6234" r={0.9} />
+        </mesh>
+      ))}
       <EtiquetteScore
         score={score}
-        b={{ y: 0.38, h: 0.28, w: 0.46, plan: 0.174 }}
+        b={{ y: 0.4, h: 0.28, w: 0.44, plan: 0.184 }}
       />
     </>
   );
@@ -476,13 +683,13 @@ const FORMES: Record<
   Pack,
   { Forme: (e: Entree) => React.JSX.Element; ombre: number }
 > = {
-  bouteille: { Forme: Bouteille, ombre: 0.62 },
+  bouteille: { Forme: Bouteille, ombre: 0.58 },
   pot: { Forme: Pot, ombre: 0.8 },
-  boite: { Forme: Boite, ombre: 1.0 },
-  bocal: { Forme: Bocal, ombre: 0.72 },
+  boite: { Forme: Cupcake, ombre: 0.8 },
+  bocal: { Forme: Conserve, ombre: 0.7 },
   sachet: { Forme: Sachet, ombre: 0.72 },
-  flacon: { Forme: Flacon, ombre: 0.66 },
-  sac: { Forme: Sac, ombre: 0.86 },
+  flacon: { Forme: Flacon, ombre: 0.82 },
+  sac: { Forme: Sac, ombre: 0.9 },
 };
 
 // L'ombre portée : un disque flou sous l'objet (pas de ShadowMap : le même rendu partout, même dans une <View>).
@@ -521,8 +728,8 @@ export interface PropsProduit3D extends Omit<
   'ref' | 'children'
 > {
   produit: Produit;
-  /** Pour afficher un autre score que celui du produit (le présentoir montre un score par palier). */
-  score?: number;
+  /** Pour afficher un autre score que celui du produit (le présentoir montre un score par palier) ; null : sans étiquette. */
+  score?: number | null;
   /** Multiplie la taille de l'objet (1 = environ 1 unité de haut). */
   echelle?: number;
   /** Le survol : l'objet se soulève un peu et grossit à peine. Sans effet sur la scène autour. */
@@ -559,7 +766,7 @@ export function Produit3D({
         <Forme
           corps={corps}
           sombre={sombre}
-          score={score ?? produit.scoreOpportunite}
+          score={score === undefined ? produit.scoreOpportunite : score}
         />
       </group>
     </group>

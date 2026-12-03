@@ -67,6 +67,7 @@ function Minis({
         <Produit3D
           key={p.id}
           produit={p}
+          score={null}
           echelle={0.42}
           ombre={false}
           position={[(i - (produits.length - 1) / 2) * pas, 0, 0]}
