@@ -1,20 +1,21 @@
 openapi: 3.1.0
 info:
   title: API du prototype
-  version: 0.1.0
+  version: 0.2.0
   description: >
     Contrat entre le front (web/) et l'API (api/). Fondation : les routes des
     écrans s'ajoutent une par une, par pull request, une fois les maquettes
-    validées. Toutes les données sont simulées. Toute adresse sous /api qui
-    n'est pas décrite ici répond 404 (voir components/responses/RouteInconnue),
-    et toute erreur non prévue répond 500 (ErreurInterne), avec le schéma
-    Erreur.
+    validées. Les tubes (/api/tubes) sont simulés. Les tendances
+    (/api/trends) sont les résultats du pipeline Data, chargés en base au
+    démarrage de l'API (ADR 0008). Toute adresse sous /api qui n'est pas
+    décrite ici répond 404 (voir components/responses/RouteInconnue), et
+    toute erreur non prévue répond 500 (ErreurInterne), avec le schéma Erreur.
 servers:
   - url: http://localhost:3000
     description: API dans le dev container
 
-# Pas d'authentification : l'API ne tourne qu'en local, le prototype n'est
-# jamais publié en ligne, et les données sont simulées.
+# Pas d'authentification : l'API ne fait que lire des résultats publics
+# (données simulées ou résultats du pipeline Data), sans aucune écriture.
 security: []
 
 paths:
@@ -140,6 +141,62 @@ paths:
               schema:
                 $ref: '#/components/schemas/Erreur'
 
+  /api/trends:
+    get:
+      summary: Lister les tendances suivies et leur verdict
+      description: >
+        Les tendances du dernier chargement du pipeline Data (ADR 0008), du
+        score le plus haut au plus bas, puis par nom. Les tendances viennent de
+        données réelles (Google Trends, GDELT, YouTube) ; le catalogue d'arômes
+        est simulé (voir mention).
+      responses:
+        '200':
+          description: Les tendances du dernier chargement
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrendList'
+        '500':
+          $ref: '#/components/responses/ErreurInterne'
+        '503':
+          $ref: '#/components/responses/PipelineIndisponible'
+
+  /api/trends/{id}:
+    get:
+      summary: Lire une tendance, son verdict et ses raisons
+      description: >
+        Une tendance du dernier chargement du pipeline Data : son verdict, ses
+        raisons source par source, ce qui ferait changer le verdict, ses preuves
+        et sa courbe (12 mois mesurés, puis 6 mois prévus).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identifiant de la tendance dans le pipeline Data
+          schema:
+            type: string
+            pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+            example: matcha
+      responses:
+        '200':
+          description: La tendance demandée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trend'
+        '404':
+          description: Aucune tendance ne porte cet identifiant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                erreur: 'Tendance introuvable : dubai-chocolate'
+        '500':
+          $ref: '#/components/responses/ErreurInterne'
+        '503':
+          $ref: '#/components/responses/PipelineIndisponible'
+
 components:
   responses:
     RouteInconnue:
@@ -160,6 +217,16 @@ components:
             $ref: '#/components/schemas/Erreur'
           example:
             erreur: "Erreur interne de l'API"
+    PipelineIndisponible:
+      description: >
+        La base de données ne répond pas, ou aucun résultat du pipeline Data
+        n'y est chargé
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erreur'
+          example:
+            erreur: 'Les résultats du pipeline Data ne sont pas chargés'
   schemas:
     Verdict:
       description: Classement d'un tube ou d'une goutte
@@ -322,6 +389,227 @@ components:
         whatWouldChange:
           type: string
           description: Ce qui ferait changer le verdict
+    PipelineRun:
+      description: Le chargement du pipeline Data d'où viennent les tendances
+      type: object
+      required: [computedOn, aiModel, origin, mention]
+      properties:
+        computedOn:
+          type: string
+          format: date
+          description: Date du calcul par la Data
+          example: '2026-12-02'
+        aiModel:
+          type: string
+          description: Le modèle local qui a lu les articles et les commentaires
+          example: qwen3:8b
+        origin:
+          type: string
+          enum: [pipeline, essai]
+          description: pipeline (vrai calcul) ou essai (données de test)
+        mention:
+          type: string
+          description: Ce qui est réel et ce qui est simulé, à afficher tel quel
+          example: >-
+            Tendances : données réelles (GDELT, Google Trends, YouTube). Produit
+            et catalogue d’arômes simulés.
+    TrendVerdict:
+      description: Verdict d'une tendance, calculé par les règles du pipeline
+      type: string
+      enum: [durable, a-confirmer, buzz]
+    TrendPhase:
+      description: Phase de la tendance, d'après la prévision
+      type: string
+      enum: [emergence, croissance, maturite, declin]
+    TrendSummary:
+      description: Une tendance et son verdict, sans le détail
+      type: object
+      required: [id, name, verdict, confidence, phase, score]
+      properties:
+        id:
+          type: string
+          example: matcha
+        name:
+          type: string
+          example: Matcha
+        verdict:
+          $ref: '#/components/schemas/TrendVerdict'
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Accord entre les sources multiplié par leur couverture
+          example: 1
+        phase:
+          $ref: '#/components/schemas/TrendPhase'
+        score:
+          type: number
+          minimum: -1
+          maximum: 1
+          description: Somme pondérée des signaux, de -1 (buzz) à +1 (durable)
+          example: 0.538
+    TrendList:
+      type: object
+      required: [run, trends]
+      properties:
+        run:
+          $ref: '#/components/schemas/PipelineRun'
+        trends:
+          type: array
+          description: Du score le plus haut au plus bas, puis par nom
+          items:
+            $ref: '#/components/schemas/TrendSummary'
+    Trend:
+      description: Une tendance, son verdict et tout ce qui l'explique
+      allOf:
+        - $ref: '#/components/schemas/TrendSummary'
+        - type: object
+          required: [signals, whatWouldChange, sources, evidence, curve, run]
+          properties:
+            signals:
+              type: array
+              minItems: 1
+              description: >
+                Pourquoi ce verdict : une raison chiffrée par source, dans
+                l'ordre du pipeline
+              items:
+                $ref: '#/components/schemas/TrendSignal'
+            whatWouldChange:
+              type: array
+              description: Ce qui ferait changer le verdict
+              items:
+                type: string
+            sources:
+              type: array
+              description: Les sources qui ont des données pour cette tendance
+              items:
+                type: string
+              example: [GDELT, Google Trends, YouTube]
+            evidence:
+              type: array
+              description: Les preuves, dans l'ordre du pipeline
+              items:
+                $ref: '#/components/schemas/Evidence'
+            curve:
+              description: La courbe des recherches Google, ou null si aucune
+              oneOf:
+                - $ref: '#/components/schemas/Curve'
+                - type: 'null'
+            run:
+              $ref: '#/components/schemas/PipelineRun'
+    TrendSignal:
+      description: Le vote d'une source
+      type: object
+      required:
+        [
+          source,
+          label,
+          family,
+          value,
+          weight,
+          effectiveWeight,
+          confidence,
+          reason,
+        ]
+      properties:
+        source:
+          type: string
+          example: google_trends
+        label:
+          type: string
+          example: Recherches Google (courbe)
+        family:
+          type: string
+          enum: [attention, content]
+          description: attention (combien on en parle) ou content (ce qu'on en dit)
+        value:
+          type: number
+          enum: [-1, 0, 1]
+          description: -1 (buzz), 0 (on ne conclut pas) ou +1 (durable)
+        weight:
+          type: number
+          minimum: 0
+          example: 0.3
+        effectiveWeight:
+          type: number
+          minimum: 0
+          description: Le poids multiplié par la confiance de la source
+          example: 0.15
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          example: 1
+        reason:
+          type: string
+          example: >-
+            Moyenne de la dernière année 81 sur 100, contre 21 la première année
+            : 3,8 fois plus haut
+    Evidence:
+      description: Une preuve qui appuie le verdict
+      type: object
+      required: [title, source, date, reliability, status, url, excerpt]
+      properties:
+        title:
+          type: string
+        source:
+          type: string
+          example: GDELT
+        date:
+          type: string
+          format: date
+          example: '2026-11-30'
+        reliability:
+          type: integer
+          minimum: 0
+          maximum: 100
+          example: 90
+        status:
+          type: string
+          enum: [Retenu, À confirmer]
+        url:
+          type: [string, 'null']
+          description: Le lien vers la source, ou null si aucun
+        excerpt:
+          type: [string, 'null']
+          description: Un extrait de la source, ou null si aucun
+    Curve:
+      description: 12 mois mesurés, puis 6 mois prévus avec leur zone
+      type: object
+      required: [measured, forecast]
+      properties:
+        measured:
+          type: array
+          items:
+            type: object
+            required: [month, value]
+            properties:
+              month:
+                type: string
+                pattern: '^\d{4}-\d{2}$'
+                example: '2026-11'
+              value:
+                type: number
+                example: 64.8
+        forecast:
+          type: array
+          items:
+            type: object
+            required: [month, value, low, high]
+            properties:
+              month:
+                type: string
+                pattern: '^\d{4}-\d{2}$'
+                example: '2026-12'
+              value:
+                type: number
+                example: 65.1
+              low:
+                type: number
+                example: 56.4
+              high:
+                type: number
+                example: 74.1
     Erreur:
       description: Format commun de toutes les erreurs de l'API
       type: object
