@@ -56,10 +56,21 @@ services:
           npm ci && cp package-lock.json node_modules/.compose-package-lock.json
         fi
 
-  # L'API Express, sur http://localhost:3000
+  # L'API Express, sur http://localhost:3000. Comme en production : migrations, puis
+  # chargement du pipeline, puis le serveur, même si une étape échoue (ADR 0008).
   api:
     <<: *node
-    command: npm run dev -w api
+    volumes:
+      - ./package.json:/workspace/package.json:ro
+      - ./package-lock.json:/workspace/package-lock.json:ro
+      - ./api:/workspace/api
+      - ./web:/workspace/web
+      - ./db/migrations:/workspace/db/migrations:ro
+      - node_modules:/workspace/node_modules
+    command:
+      - sh
+      - -c
+      - npm run migrate -w api; npm run load-pipeline -w api; exec npm run dev -w api
     # Valeurs par défaut sans secret, puis api/.env s'il existe (jamais commité)
     env_file:
       - path: api/.env.example
@@ -68,6 +79,8 @@ services:
     environment:
       # La base de ce compose, quel que soit le contenu de api/.env
       DATABASE_URL: postgres://app:app@db:5432/app
+      MIGRATIONS_DIR: /workspace/db/migrations
+      PIPELINE_DIR: /workspace/web/src/donnees/pipeline
     ports:
       - '3000:3000'
     extra_hosts:

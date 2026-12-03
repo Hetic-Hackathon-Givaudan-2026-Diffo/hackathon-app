@@ -32,5 +32,12 @@ COPY web/package.json web/
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY --from=build /app/api/dist api/dist
 COPY --from=build /app/web/dist web/dist
+# Les migrations et les résultats du pipeline (le contrat avec la Data), lus au démarrage (ADR 0008)
+COPY db/migrations db/migrations
+COPY web/src/donnees/pipeline web/src/donnees/pipeline
+ENV MIGRATIONS_DIR=/app/db/migrations
+ENV PIPELINE_DIR=/app/web/src/donnees/pipeline
 USER node
-CMD ["node", "api/dist/index.js"]
+# Migrations, puis chargement du pipeline, puis le serveur. « ; » et non « && » : si une étape
+# échoue, le serveur démarre quand même (santé et front disponibles) et l'erreur reste dans les logs.
+CMD ["sh", "-c", "node api/dist/scripts/migrate.js; node api/dist/scripts/loadPipeline.js; exec node api/dist/index.js"]
