@@ -10,8 +10,14 @@ name: hackathon
 # sont. node_modules vit dans un volume nommé, installé par le seul service deps.
 # Ainsi aucun node_modules n'est créé ni partagé dans le dossier du projet, que
 # le dev container installe de son côté.
+# Les services tournent en node (uid 1000, comme le dev container), jamais en
+# root : Vite écrit sa config compilée dans le node_modules le plus proche de
+# web/vite.config.ts, soit web/node_modules quand le dev container l'a créé,
+# donc dans le dossier monté. En root, ce dossier devenait illisible pour le
+# build du dev container.
 x-node: &node
   image: node:24-trixie-slim
+  user: node
   working_dir: /workspace
   volumes:
     - ./package.json:/workspace/package.json:ro
@@ -39,6 +45,21 @@ services:
       ia:
         condition: service_started
 
+  # Donne le volume node_modules à l'utilisateur node, puis s'arrête. Seul
+  # service Node en root : il ne monte que le volume, jamais le projet.
+  node-modules-owner:
+    image: node:24-trixie-slim
+    user: root
+    volumes:
+      - node_modules:/workspace/node_modules
+    command:
+      - sh
+      - -c
+      - |
+        if [ "$$(stat -c %U /workspace/node_modules)" != node ]; then
+          chown -R node:node /workspace/node_modules
+        fi
+
   # Installe les dépendances une fois, puis s'arrête. Il ne réinstalle que si
   # package-lock.json a changé depuis la dernière installation.
   deps:
@@ -46,6 +67,9 @@ services:
     environment:
       # Pas de hooks git ici : le dépôt n'est pas monté
       HUSKY: '0'
+    depends_on:
+      node-modules-owner:
+        condition: service_completed_successfully
     command:
       - sh
       - -c
@@ -148,13 +172,21 @@ services:
 
   db:
     image: postgres:17
+    # Même uid que node : db/data appartient à l'utilisateur du dev container,
+    # qui peut le supprimer sans sudo. Sans user, l'entrypoint passe en root
+    # pour créer et donner db/data à l'uid 999 du conteneur.
+    user: '1000:1000'
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
       POSTGRES_DB: app
+      # db/data est créé par Postgres lui-même, en 1000, dans db/ monté : un
+      # montage direct de ./db/data le ferait créer par Docker, en root, s'il
+      # n'existe pas encore
+      PGDATA: /var/lib/postgresql/project/data
     volumes:
-      # Les données, dans un dossier du projet (ignoré par git)
-      - ./db/data:/var/lib/postgresql/data
+      # Les données, dans db/data (ignoré par git)
+      - ./db:/var/lib/postgresql/project
       # Schéma et données de test, joués au premier démarrage
       - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
