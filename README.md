@@ -89,6 +89,6 @@ On ne pousse jamais directement sur `main` ni sur `develop` : GitHub le refuse. 
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md) : les règles du projet.
-- [`docs/adr/`](docs/adr/) : les décisions, de 0001 à 0007.
+- [`docs/adr/`](docs/adr/) : les décisions, de 0001 à 0009.
 - [`docs/data/`](docs/data/) : les sources de données et le pipeline.
 - [`openapi.yaml`](openapi.yaml) : le contrat de l'API.
