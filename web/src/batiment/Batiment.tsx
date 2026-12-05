@@ -65,7 +65,7 @@ export type Depuis = 'rayon' | 'poste'; // d'où l'on a ouvert une fiche : la ca
 
 const AUCUN = new Set<string>();
 
-// Test du 01/12 : les étiquettes des étapes sont masquées par défaut (retours de Flora) ; chaque labo porte une pastille
+// Test du 01/12 : les étiquettes des étapes sont masquées par défaut (retours des Products) ; chaque labo porte une pastille
 // (ses opportunités fortes, ou ce que la recherche y a trouvé) ; les labos sans résultat de recherche s'effacent.
 export function Batiment({
   lieu,

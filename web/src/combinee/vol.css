@@ -133,7 +133,7 @@
   );
 }
 
-/* 03/12 (retour de Flora) : la fenêtre prend presque tout l'écran ; les deux colonnes perdent leur fond et leur marge
+/* 03/12 (retour des Products) : la fenêtre prend presque tout l'écran ; les deux colonnes perdent leur fond et leur marge
    intérieure, pour que leur texte parte du même bord que le nom du produit (aligné à gauche). Les ombres de défilement
    reprennent le blanc de la fenêtre. */
 .fp-voile.fp-3d .fp {

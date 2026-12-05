@@ -65,7 +65,7 @@ export type Depuis = 'rayon' | 'poste'; // d'où l'on a ouvert une fiche : la ca
 
 const AUCUN = new Set<string>();
 
-// Test du 01/12 : les étiquettes des étapes sont masquées par défaut (retours de Flora) ; chaque labo porte une pastille
+// Test du 01/12 : les étiquettes des étapes sont masquées par défaut (retours des Products) ; chaque labo porte une pastille
 // (ses opportunités fortes, ou ce que la recherche y a trouvé) ; les labos sans résultat de recherche s'effacent.
 export function Batiment({
   lieu,
@@ -152,9 +152,9 @@ export function Batiment({
 
   return (
     <group>
-      {/* Retour de Flora (02/12) : plus de socle ni de trottoir, le fond fait office de sol, au niveau du sol des salles. */}
+      {/* Retour des Products (02/12) : plus de socle ni de trottoir, le fond fait office de sol, au niveau du sol des salles. */}
       {/* v2 : plus de mer ; la maquette est posée sur une grande table, et toute la donnée sort de la mine */}
-      {/* Retour de Flora (03/12) : le sol éclairé jaunissait le fond ; il ne garde que les ombres, sur le fond exact (#FBF8F5). */}
+      {/* Retour des Products (03/12) : le sol éclairé jaunissait le fond ; il ne garde que les ombres, sur le fond exact (#FBF8F5). */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, D.SOL - 0.002, -4]}

@@ -39,7 +39,7 @@ export function palier(score: number): Palier {
   };
 }
 
-// La couleur du liquide des tubes (2D), par palier (Juan-Salvador, 01/12) : vert à 75 et plus, ambre de 60 à 74,
+// La couleur du liquide des tubes (2D), par palier (les Products, 01/12) : vert à 75 et plus, ambre de 60 à 74,
 // neutre en dessous de 60 (« À surveiller », « Signal faible » : pas encore une tendance sur laquelle miser).
 // L'ambre reste distinct de l'orange du verdict buzz (#C9651E).
 export const COULEUR_PALIER: Record<Palier['ton'], string> = {
@@ -61,7 +61,7 @@ export const LEGENDE_PALIERS: {
   },
 ];
 
-// La recommandation en une phrase, en haut de chaque fiche (Nicolas, 30/11 : « la recommandation devrait être plus haute »).
+// La recommandation en une phrase, en haut de chaque fiche (retour du test, 30/11 : « la recommandation devrait être plus haute »).
 export function recommandation(p: Produit): string {
   const seg = LABOS.find((l) => l.id === p.labo)!.court;
   const e = etiquette(p);
@@ -110,7 +110,7 @@ export const dateClaire = (d: string) =>
     year: 'numeric',
   });
 
-// La recherche (retours de Flora) : par produit ou par arôme, sans tenir compte des accents ni de la casse.
+// La recherche (retours des Products) : par produit ou par arôme, sans tenir compte des accents ni de la casse.
 export const sansAccent = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 export function cherche(q: string): Produit[] {

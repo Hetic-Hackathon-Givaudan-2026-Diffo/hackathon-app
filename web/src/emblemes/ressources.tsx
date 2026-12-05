@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ThreeElements } from '@react-three/fiber';
 
-// Retour de Flora (03/12) : les emblèmes des ressources (la mine et les trois étages de la tour), dans le même contrat que
+// Retour des Products (03/12) : les emblèmes des ressources (la mine et les trois étages de la tour), dans le même contrat que
 // ceux des labos (labos.tsx) : 1 de haut, posé sur sa base, centré. En gris chaud avec une touche de beige : la tour et la
 // mine restent monochromes.
 export type EmblemeRessource = 'pioche' | 'etiquette' | 'entonnoir' | 'loupe';

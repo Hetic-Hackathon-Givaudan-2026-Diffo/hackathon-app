@@ -17,7 +17,7 @@ import { Courbe } from '../commun/Courbe';
 import { BoutonRetenir } from '../commun/selection';
 import { MOT_VERDICT } from '../ui/mots';
 
-// La petite carte d'un produit (Nicolas, 30/11 : « une petite carte, pas un gros panneau ») : la recommandation en haut,
+// La petite carte d'un produit (retour du test, 30/11 : « une petite carte, pas un gros panneau ») : la recommandation en haut,
 // le score, le verdict de sa tendance et deux sources datées ; le reste se déplie à la demande.
 // Audit UX du 30/11 : Échap la ferme, « Retenir » l'ajoute à la sélection, le bouton du détail reste en haut du détail,
 // et la courbe de prévision fait partie du détail.

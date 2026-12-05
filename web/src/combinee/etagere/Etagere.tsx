@@ -37,7 +37,7 @@ import './etagere.css';
 
 export type ModeEtagere = 'ensemble' | 'labo';
 export type Filtre = 'tout' | Etiquette;
-// Les mesures de l'étagère, reprises de la maquette de Flora du 03/12 (Figma, 1920 × 970), en pixels fixes : une colonne de
+// Les mesures de l'étagère, reprises de la maquette des Products du 03/12 (Figma, 1920 × 970), en pixels fixes : une colonne de
 // 190 de large tous les 211, l'objet dans une vue de 190 × 150, l'étiquette de 190 × 73. Elles ne dépendent pas de la vue :
 // la scène s'en sert aussi pour garder ses marges (AppCombinee). `hauteur` va du haut du titre au bas de la fenêtre.
 export const ETAGERE = {

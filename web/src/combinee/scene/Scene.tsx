@@ -30,7 +30,7 @@ import { DECOR } from '../../style/palette';
 
 // Copie de la scène pour la combinée (refonte du 01/12) : les vagues suivantes y changent la caméra et les vues.
 // Ajout de la vague 1 : la pause du parcours (le bâtiment s'arrête, l'horloge de la scène aussi).
-// La scène 3D, à l'origine commune à la v2 3D et à la version combinée : l'usine à 7 labos, en vue fixe (retours de Flora :
+// La scène 3D, à l'origine commune à la v2 3D et à la version combinée : l'usine à 7 labos, en vue fixe (retours des Products :
 // « vue fixe en isométrie ») ; on ne tourne pas autour, on passe d'un lieu à l'autre par l'interface ou par un clic.
 // La caméra place le sujet au centre de la partie libre de l'écran (hors des volets).
 
@@ -48,7 +48,7 @@ export const zoomDeDistance = (distance: number, hauteur: number) =>
 // L'angle de la vue d'ensemble, en degrés : à peu près isométrique (35° d'élévation, 30° d'azimut). On l'ajuste sans toucher
 // au code par l'adresse : ?azimut=30&elevation=35.
 // 02/12 : élévation abaissée à 22° pour voir l'intérieur des labos du rez-de-chaussée sous ceux de l'étage.
-// Retour de Flora (02/12) : 42° d'azimut, l'angle de sa capture, d'où l'enseigne « Trend Lab » se lit.
+// Retour des Products (02/12) : 42° d'azimut, l'angle de leur capture, d'où l'enseigne « Trend Lab » se lit.
 const ANGLE_DEFAUT = { azimut: 42, elevation: 22 };
 function angleVue() {
   const q = new URLSearchParams(window.location.search);
@@ -72,7 +72,7 @@ function directionAngle(azimut: number, elevation: number) {
   );
 }
 // La boîte d'un labo (la même que celle du survol, Labos.tsx) ; on y ajoute de quoi loger le titre et la pastille au-dessus.
-// Retour de Flora (02/12) : la vue d'ensemble pivote autour du centre de l'usine (glisser, ou les boutons quart de tour).
+// Retour des Products (02/12) : la vue d'ensemble pivote autour du centre de l'usine (glisser, ou les boutons quart de tour).
 // Le zoom est celui où l'usine entière tient à l'écran sous l'angle courant.
 function emprise(azimut: number, elevation: number) {
   const dir = directionAngle(azimut, elevation);
@@ -83,7 +83,7 @@ function emprise(azimut: number, elevation: number) {
     y0 = Infinity,
     y1 = -Infinity;
   const c = new THREE.Vector3();
-  // 03/12 (retour de Flora) : l'enseigne n'est plus dans USINE (plan.ts) : le centrage et la rotation ne tiennent compte que
+  // 03/12 (retour des Products) : l'enseigne n'est plus dans USINE (plan.ts) : le centrage et la rotation ne tiennent compte que
   // de l'usine.
   for (const b of USINE)
     for (let i = 0; i < 8; i++) {
@@ -166,9 +166,9 @@ function ajusterZoom(
   return zoom;
 }
 const SENSIBILITE = 0.35; // degrés par pixel glissé
-const PAS_ROTATION = 45; // un clic sur un bouton : un huitième de tour (retour de Flora, 02/12 : avant, un quart)
+const PAS_ROTATION = 45; // un clic sur un bouton : un huitième de tour (retour des Products, 02/12 : avant, un quart)
 
-// Retour de Flora (02/12) : une légère perspective plutôt que l'isométrie stricte. La caméra est perspective, au champ étroit ;
+// Retour des Products (02/12) : une légère perspective plutôt que l'isométrie stricte. La caméra est perspective, au champ étroit ;
 // les vues gardent leur « zoom » (pixels par unité à la cible) et on en tire la distance qui donne la même taille à la cible.
 const CHAMP = 18;
 const distancePour = (zoom: number, hauteur: number) =>
@@ -417,7 +417,7 @@ export function Scene({
     if (lieu === 'ensemble') {
       const { elevation } = angleVue();
       const dir = directionAngle(azimut, elevation);
-      // Retour de Flora (02/12) : l'usine remplit l'écran sous l'angle courant (le zoom suit la rotation, sans à-coup :
+      // Retour des Products (02/12) : l'usine remplit l'écran sous l'angle courant (le zoom suit la rotation, sans à-coup :
       // CameraControls l'amortit). Avant, il valait pour tous les angles à la fois et l'usine paraissait petite.
       const { l, h, centre } = emprise(azimut, elevation);
       const hauteurUtile = Math.max(1, fenetre.h - marges.haut - marges.bas);
@@ -508,7 +508,7 @@ export function Scene({
         <fog attach="fog" args={[DECOR.fond, 320, 700]} />{' '}
         {/* la caméra perspective recule plus loin que l'ancienne */}
         <SoftShadows size={22} samples={10} focus={0.4} />
-        {/* Retour de Flora (03/12) : lumières neutres, les teintes chaudes jaunissaient la couleur de base. */}
+        {/* Retour des Products (03/12) : lumières neutres, les teintes chaudes jaunissaient la couleur de base. */}
         <hemisphereLight args={['#FFFFFF', '#DCDCDC', 0.9]} />
         <directionalLight
           position={[-14, 28, 14]}
