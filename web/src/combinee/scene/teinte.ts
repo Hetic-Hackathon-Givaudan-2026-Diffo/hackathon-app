@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Lieu } from '../../batiment/plan';
 import { MONO } from '../../style/palette';
 
-// Retours de Flora (02/12 et 03/12) : un labo éteint (aucune opportunité dans le segment) garde 25 % de sa couleur,
+// Retours des Products (02/12 et 03/12) : un labo éteint (aucune opportunité dans le segment) garde 25 % de sa couleur,
 // chimistes compris ; au survol, elle revient en entier. Un labo avec des opportunités, même toutes sous 75, reste allumé. Seules les matières colorées changent : le mobilier et le carrelage sont déjà
 // dans la couleur de base.
 type Etat = 'gris' | 'attenue' | 'pastel' | 'plein';
@@ -49,7 +49,7 @@ type Teinte = {
 
 // Le groupe d'un labo : à chaque image, ses matières glissent vers l'état voulu (couleur d'origine mémorisée une fois).
 // Chaque matière est clonée à la première lecture : aucune n'est partagée avec un autre labo.
-// couleur : la couleur du labo. Retour de Flora (03/12) : l'intérieur (sol, mobilier) et la peau des chimistes en prennent
+// couleur : la couleur du labo. Retour des Products (03/12) : l'intérieur (sol, mobilier) et la peau des chimistes en prennent
 // une nuance, à leur propre clarté ; éteints, ils reviennent à leur couleur de base.
 export function useTeinte(
   groupe: React.RefObject<THREE.Group | null>,

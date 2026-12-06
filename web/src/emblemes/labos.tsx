@@ -262,7 +262,7 @@ function RoundedBoxSimple({
   );
 }
 
-// 03/12 (retour de Flora) : avec `couleur`, l'emblème passe dans les nuances du labo. Chaque pièce garde sa luminosité
+// 03/12 (retour des Products) : avec `couleur`, l'emblème passe dans les nuances du labo. Chaque pièce garde sa luminosité
 // d'origine (le dessin reste lisible) et prend la teinte du labo. Les matériaux sont clonés : les autres emblèmes ne
 // bougent pas. Calcul en sRGB, comme teinte.ts (three.js lit en linéaire par défaut).
 export function EmblemeDeLabo({

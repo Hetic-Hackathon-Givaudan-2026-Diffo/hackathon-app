@@ -8,7 +8,8 @@ Un outil qui dit au marketing de Givaudan si une tendance alimentaire est durabl
 
 - **L'usine des tendances** (la racine du site) : chaque segment est un labo, et les meilleures opportunités sont classées par score en bas de l'écran.
 - **La fiche d'un produit** : le verdict (durable, à confirmer ou buzz), ses raisons, un score sur 100, la courbe de la tendance, les preuves et les actions proposées.
-- **`/v2-2d/`** : une version de repli, sans 3D, sur les mêmes données.
+
+Les versions 2D et 3D de test sont archivées hors du dépôt (dernier état : commit 4274813 de develop).
 
 ## Ce qui est réel, ce qui est simulé
 
@@ -89,6 +90,6 @@ On ne pousse jamais directement sur `main` ni sur `develop` : GitHub le refuse. 
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md) : les règles du projet.
-- [`docs/adr/`](docs/adr/) : les décisions, de 0001 à 0007.
+- [`docs/adr/`](docs/adr/) : les décisions, de 0001 à 0009.
 - [`docs/data/`](docs/data/) : les sources de données et le pipeline.
 - [`openapi.yaml`](openapi.yaml) : le contrat de l'API.

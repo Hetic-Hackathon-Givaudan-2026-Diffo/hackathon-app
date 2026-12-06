@@ -1,8 +1,8 @@
-/* L'étagère de l'interface (vague 3, refondue au retour C26 du 01/12, puis à la maquette de Flora du 03/12). L'ordre d'empilement
+/* L'étagère de l'interface (vague 3, refondue au retour C26 du 01/12, puis à la maquette des Products du 03/12). L'ordre d'empilement
    est décrit dans Etagere.tsx : bois 1, cases 2, canvas 5, étiquettes 6, flèches 8, en-tête 10. « .etagere-ui » n'a ni z-index,
    ni transform, ni opacity (sinon le canvas passerait par-dessus ses étiquettes).
    Maquette du 03/12 (Figma, 1920 × 970), en pixels fixes : le titre, les onglets et les produits flottent sur l'usine (sans la zone
-   crème de la maquette, retirée à la demande de Flora), puis le bois (#E6DFCA) jusqu'en bas ; une colonne de 190 tous les 211 ; l'étiquette de 190 × 73.
+   crème de la maquette, retirée à la demande des Products), puis le bois (#E6DFCA) jusqu'en bas ; une colonne de 190 tous les 211 ; l'étiquette de 190 × 73.
    Les mesures viennent de ETAGERE (Etagere.tsx), passées en variables CSS. */
 .hud .etagere-ui {
   position: absolute;
@@ -96,7 +96,7 @@
   background: rgba(255, 255, 255, 0.7);
 }
 
-/* La bande qui défile : les produits sont posés sur le bois, sans fond derrière eux (retour de Flora, 03/12 : l'usine se voit). */
+/* La bande qui défile : les produits sont posés sur le bois, sans fond derrière eux (retour des Products, 03/12 : l'usine se voit). */
 .eta-bande {
   position: relative;
   box-sizing: border-box;

@@ -55,7 +55,7 @@ import * as D from './disposition';
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export const DUREE_CONCEPT = 9; // secondes : l'invité et son hôte préparent le concept ensemble
-// Retour de Flora (02/12) : un orbe reste noir jusqu'aux Juges, qui lui donnent la couleur du segment (labo) de sa tendance.
+// Retour des Products (02/12) : un orbe reste noir jusqu'aux Juges, qui lui donnent la couleur du segment (labo) de sa tendance.
 const NOIR = '#1E1C1A';
 export const couleurDeTendance = (t?: Tendance) => {
   const l = t && lieuDeTravail(t);

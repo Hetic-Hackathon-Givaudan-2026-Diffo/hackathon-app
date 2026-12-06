@@ -26,7 +26,7 @@ export const S = etageTri('sentinelles');
 export const G = etageTri('garde-fous');
 export const J = etageTri('juges');
 
-// La tour pivotée de 90° (retours de Flora, 02/12 : elle s'ouvre vers la droite). Ses points sont écrits dans son repère
+// La tour pivotée de 90° (retours des Products, 02/12 : elle s'ouvre vers la droite). Ses points sont écrits dans son repère
 // d'origine (face à la caméra, centrée en x = 0, z = TOUR_Z) ; monde() les tourne autour de son axe.
 // Le décor de la tour est dessiné dans ce repère, dans un groupe tourné (RepereTour.tsx) ; la simulation passe par monde().
 export const ROT_TOUR = Math.PI / 2;
@@ -76,7 +76,7 @@ export const GALERIE_CONDAMNEE = { x: 19.2, largeur: 0.9 };
 export const Y_RAIL = SOL + 0.04;
 export const PORTAIL = { x: MINE.x0, z: Z_RAIL };
 export const RAIL_DEPART_X = MINE.x1 - 1.1; // le bout des rails, au fond de la galerie (repère de la mine)
-// La mine pivotée (retours de Flora, 02/12) : au fond, dans le prolongement de la tour, ouverte vers la droite comme elle,
+// La mine pivotée (retours des Products, 02/12) : au fond, dans le prolongement de la tour, ouverte vers la droite comme elle,
 // le portail des rails tourné vers la tour. Ses points sont écrits dans son repère d'origine (ouverte face à la caméra,
 // portail à gauche) ; mondeMine() les tourne de 90°, comme monde() pour la tour (décor : Mine.tsx).
 const CENTRE_MINE = {
@@ -229,7 +229,7 @@ export const PREMIER_LABO: IdLaboPresent = LABOS[0].id;
 // La distribution vers les labos :
 // les autres sont servis par une conduite qui longe le haut des murs du fond, avec une descente par labo.
 export const Y_CONDUITE = 3.7;
-// 03/12 (retour de Flora) : la conduite passe À L'INTÉRIEUR des labos, sous le plafond, devant le mur du fond (face avant
+// 03/12 (retour des Products) : la conduite passe À L'INTÉRIEUR des labos, sous le plafond, devant le mur du fond (face avant
 // à -2,94) ; avant, elle courait derrière lui (-3,6), hors de la vue.
 export const Z_CONDUITE = -2.62 + Z_LABOS;
 // Elle part dans le jour entre la tour et les labos ; les labos de l'étage ont la leur, un étage plus haut (une montée).

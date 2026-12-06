@@ -49,10 +49,10 @@ const lienPreuve = (x: Preuve, q: string[]) =>
 
 // Copie pour la combinée (refonte du 01/12) de src/commun/FenetreProduit.tsx : sans « Retenir » (C3) et sans « Données
 // fictives » (C1) ; la 2D garde l'original. La vague 4 y mettra l'objet 3D du produit.
-// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit », revue le 03/12) : à gauche la courbe
+// La fenêtre d'un produit (maquette des Products, FigJam du 30/11, « Vue produit », revue le 03/12) : à gauche la courbe
 // de l'intérêt en tête, puis les preuves ; au centre le produit, son score, ses tendances et le détail du score ; à
 // droite l'action et la composition. Échap ou la croix ferment ; plus de navigation d'un produit à l'autre (retour de
-// Flora, 03/12 : ni flèches, ni ← →).
+// les Products, 03/12 : ni flèches, ni ← →).
 // Retour du jury (03/12) : 4 preuves au plus (les « Retenu » d'abord, puis par fiabilité), et un bouton déplie les
 // autres. La liste revient repliée quand on passe à un autre produit.
 // Données du pipeline (02/12) : chaque preuve est une carte cliquable qui ouvre sa source dans un nouvel onglet ;

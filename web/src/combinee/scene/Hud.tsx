@@ -14,7 +14,7 @@ import { etatParcours, etapeDeLieu, NB_ETAPES } from '../parcours';
 // recherche, et le menu « Les coulisses », qui remplace le bouton « Play me », la légende des étapes et le récit
 // du parcours (le panneau RecitEtapes disparaît).
 
-// ---------- Le choix du labo (retours de Flora : « filtre déroulant ; à la sélection, focus sur le segment ») ----------
+// ---------- Le choix du labo (retours des Products : « filtre déroulant ; à la sélection, focus sur le segment ») ----------
 // onSurvol : le labo survolé dans la liste, pour l'allumer dans la 3D (03/12).
 export function ChoixLabo({
   lieu,

@@ -4,7 +4,7 @@ import police from '../assets/anton-trendlab.typeface.json';
 import { ENSEIGNE } from './plan';
 import { MONO } from '../style/palette';
 
-// Retour de Flora (02/12) : « Trend Lab » en lettres 3D, debout au sol, à l'écart à gauche des labos, dans le sens de la tour, en couleur de base, sans effet au survol (03/12).
+// Retour des Products (02/12) : « Trend Lab » en lettres 3D, debout au sol, à l'écart à gauche des labos, dans le sens de la tour, en couleur de base, sans effet au survol (03/12).
 // Anton (licence OFL), une capitale condensée façon Bebas : aucune dépendance en plus.
 export function Enseigne() {
   // Center top : lettres centrées sur x et z, le pied posé au sol.
@@ -36,7 +36,7 @@ function Mot({ texte }: { texte: string }) {
       bevelSegments={3}
       curveSegments={6}
       // Projette son ombre au sol sans en recevoir : la face lue tourne le dos à la lumière principale,
-      // et l'ombre portée sur elle-même y faisait des stries (retour de Flora, 02/12).
+      // et l'ombre portée sur elle-même y faisait des stries (retour des Products, 02/12).
       castShadow
     >
       {texte}

@@ -6,7 +6,7 @@ import { Color } from 'three';
 // - les uniformes des agents du tri, en couleurs franches ;
 // - les blouses des chimistes (une par tendance), en pastels.
 
-// Retour de Flora (02/12) : seuls les labos, leurs chimistes et les signaux sont en couleur. La tour, la mine,
+// Retour des Products (02/12) : seuls les labos, leurs chimistes et les signaux sont en couleur. La tour, la mine,
 // leurs machines et leurs agents sont dans une seule couleur de base, plus foncée au survol (MONO.survol).
 export const MONO = {
   clair: '#F4F0EB',
@@ -78,7 +78,7 @@ export function nuance(hexa: string, f: number): string {
   return `#${c.getHexString()}`;
 }
 
-// Retour de Flora (03/12) : au survol, la tour et la mine prennent une légère teinte beige (au lieu de foncer).
+// Retour des Products (03/12) : au survol, la tour et la mine prennent une légère teinte beige (au lieu de foncer).
 const BEIGE = new Color('#E2C49A');
 export function auSurvol(hexa: string, survol: boolean): string {
   return survol ? `#${new Color(hexa).lerp(BEIGE, 0.4).getHexString()}` : hexa;

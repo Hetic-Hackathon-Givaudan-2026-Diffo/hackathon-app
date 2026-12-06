@@ -1,7 +1,7 @@
 import type { Pack as FormePack } from '../donnees/fictives';
 import type { Etiquette } from '../donnees/fictives';
 
-// Le pack d'un produit, dessiné à plat (retours de Flora, « Liste produit ») : une forme par segment (bouteille, pot,
+// Le pack d'un produit, dessiné à plat (retours des Products, « Liste produit ») : une forme par segment (bouteille, pot,
 // boîte, bocal, sachet, flacon, sac), à la couleur du segment, avec le score sur l'étiquette.
 // viewBox 60 × 90 : posé sur sa base, centré.
 
@@ -250,7 +250,7 @@ export function Pack({
   );
 }
 
-// Les deux étiquettes de Flora : l'éclair (sur étagère, une formule rapide) et la fiole (un nouvel arôme à développer).
+// Les deux étiquettes des Products : l'éclair (sur étagère, une formule rapide) et la fiole (un nouvel arôme à développer).
 export function IconeEtiquette({
   e,
   taille = 14,

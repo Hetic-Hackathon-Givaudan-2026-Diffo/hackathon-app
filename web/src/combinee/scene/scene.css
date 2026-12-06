@@ -1,6 +1,6 @@
 /* Copie pour la combinée (refonte du 01/12) de src/scene/scene.css ; les ajouts de la vague 1 sont en fin de fichier.
-   L'interface posée sur l'usine (v2 3D et combinée) : peu d'éléments, compacts, repliables (Nicolas, 30/11 :
-   « comme l'affichage d'un jeu vidéo »), sur le fond beige de la maquette de Flora. Polices de D13. */
+   L'interface posée sur l'usine (v2 3D et combinée) : peu d'éléments, compacts, repliables (retour du test, 30/11 :
+   « comme l'affichage d'un jeu vidéo »), sur le fond beige de la maquette des Products. Polices de D13. */
 html,
 body,
 #racine {
@@ -1181,7 +1181,7 @@ canvas {
   display: none !important;
 }
 
-/* Retour de Flora (02/12) : les deux boutons qui font pivoter la vue d'ensemble d'un quart de tour. */
+/* Retour des Products (02/12) : les deux boutons qui font pivoter la vue d'ensemble d'un quart de tour. */
 .pivot {
   position: fixed;
   z-index: 40;
@@ -1203,10 +1203,10 @@ canvas {
   background: #f3f1ee;
 }
 
-/* ---------- Maquette de Flora du 03/12 (Figma, 1920 × 970) ----------
+/* ---------- Maquette des Products du 03/12 (Figma, 1920 × 970) ----------
    En-tête : « TrendLab » en Barlow Semi Condensed 32 et sa phrase en Inter 16 ; au centre, le menu « Vue d'ensemble » (300 × 42) ;
    à droite, la recherche (200 × 42) ; les deux en pastilles blanches translucides, ombre douce. Au survol d'un labo, son nom en
-   haut au centre, sous une pastille « LABO » à sa couleur. « Les coulisses » et les boutons de rotation restent (choix de Flora). */
+   haut au centre, sous une pastille « LABO » à sa couleur. « Les coulisses » et les boutons de rotation restent (choix des Products). */
 .combinee .hud-haut {
   top: 25px;
   left: 28px;

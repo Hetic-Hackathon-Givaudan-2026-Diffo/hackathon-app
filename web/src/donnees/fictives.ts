@@ -2,7 +2,7 @@
 // Une seule base pour les trois : les mêmes produits, les mêmes scores, les mêmes preuves, pour comparer les
 // interfaces à égalité (adr D19). Tout est inventé (adr D10) : chiffres, titres, dates, scores, concurrence ;
 // les ingrédients sont de vrais noms ; aucune marque réelle n'est citée. À l'écran : « Données fictives ».
-// Les 7 segments reprennent ceux du site de Givaudan (retours de Flora sur le FigJam, 30/11) ; le labo du futur
+// Les 7 segments reprennent ceux du site de Givaudan (retours des Products sur le FigJam, 30/11) ; le labo du futur
 // disparaît (« au bout du compte, ce qu'on veut savoir, c'est ce qu'on lance et quand ») : chaque produit porte
 // l'étiquette « Sur étagère » (ses arômes existent déjà) ou « Nouvel arôme » (un arôme à développer).
 //
@@ -239,7 +239,7 @@ export const LABOS: (Labo & { id: IdLaboPresent })[] = [
     themes: ['Aliments pour chiens', 'Aliments pour chats'],
   },
 ];
-// Gardé pour la compilation des pièces de la v2 qui le nomment ; il n'est plus construit (retours de Flora).
+// Gardé pour la compilation des pièces de la v2 qui le nomment ; il n'est plus construit (retours des Products).
 export const LABO_FUTUR: Labo = {
   id: 'futur',
   titre: 'Labo du futur',
@@ -1813,7 +1813,7 @@ export const auPoste = (p: Produit) =>
   PRODUITS.find((x) => x.labo === p.labo && x.emplacement === p.emplacement) ===
   p;
 
-// L'étiquette de Flora : un produit dont tous les arômes sont au catalogue est « sur étagère » (formule rapide) ;
+// L'étiquette des Products : un produit dont tous les arômes sont au catalogue est « sur étagère » (formule rapide) ;
 // sinon, il demande un « nouvel arôme ».
 export type Etiquette = 'etagere' | 'nouvel-arome';
 export const etiquette = (p: Produit): Etiquette =>
@@ -2156,7 +2156,7 @@ export const REJETS: {
   },
 ];
 
-// ---------- Le labo du futur : retiré (retours de Flora, 30/11) ----------
+// ---------- Le labo du futur : retiré (retours des Products, 30/11) ----------
 export interface Dossier {
   tendance: string;
   horizon: string;
