@@ -17,14 +17,12 @@ export default defineConfig({
     host: true,
     proxy: { '/api': apiTarget },
   },
-  // Les trois versions du test utilisateur du 01/12, une page chacune, sur les mêmes données :
-  // / la version combinée (aussi servie en /combinee/ pour les anciens liens), /v2-2d/ les tubes, /v2-3d/ l'usine nettoyée, /combinee/ l'usine en haut et la liste en bas.
+  // / la version combinée (aussi servie en /combinee/ pour les anciens liens), et son présentoir.
+  // Les versions de test /v2-2d/ et /v2-3d/ sont archivées hors du dépôt : leurs anciens liens tombent sur index.html.
   build: {
     rolldownOptions: {
       input: {
         accueil: resolve(import.meta.dirname, 'index.html'),
-        v2_2d: resolve(import.meta.dirname, 'v2-2d/index.html'),
-        v2_3d: resolve(import.meta.dirname, 'v2-3d/index.html'),
         combinee: resolve(import.meta.dirname, 'combinee/index.html'),
         presentoir: resolve(
           import.meta.dirname,
