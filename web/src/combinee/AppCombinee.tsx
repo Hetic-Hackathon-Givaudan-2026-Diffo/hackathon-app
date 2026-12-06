@@ -27,15 +27,15 @@ import {
   NB_ETAPES,
 } from './parcours';
 
-// v1 combinée (test du 01/12) : la maquette de Flora (FigJam du 30/11, section 4), qui réunit les deux interfaces.
+// v1 combinée (test du 01/12) : la maquette des Products (FigJam du 30/11, section 4), qui réunit les deux interfaces.
 // - En haut, l'usine en vue fixe : les labos s'allument au survol, avec le nom du segment, et portent une pastille.
 // - Le filtre « Tous les labos » et la recherche (par arôme ou par produit) font le focus sur un segment ; une recherche
 //   présente dans plusieurs segments les marque d'une pastille ; la croix revient à la vue par défaut.
 // - En bas, « Les meilleures opportunités », classées par score, qui remplacent le panneau latéral : Tout, Sur étagère,
 //   Nouvel arôme. Depuis la vague 3 (01/12) c'est l'étagère de l'interface (src/combinee/etagere/) : objets 3D ; depuis le retour C26
 //   elle est la même, au même endroit, dans la vue labo (produits du labo, centrés), où le labo est flou derrière elle.
-// - Un produit s'ouvre dans la fenêtre de la maquette de Flora (« Vue produit (modale) ») : preuves, produit, action, avec
-//   les flèches ; l'écran n'est pas coupé en deux (Juan-Salvador, 01/12, après un essai de la petite carte de la 3D).
+// - Un produit s'ouvre dans la fenêtre de la maquette des Products (« Vue produit (modale) ») : preuves, produit, action, avec
+//   les flèches ; l'écran n'est pas coupé en deux (les Products, 01/12, après un essai de la petite carte de la 3D).
 // - Audit UX du 30/11 : la meilleure opportunité est mise en avant.
 // - Refonte du 01/12 (vague 1, travail/2026-12-01-refonte-combinee/contrat.md, C1 à C8) : le menu « Les coulisses » (en
 //   haut à gauche) réunit les quatre étapes et le parcours d'un signal, avec ses commandes ; l'étagère du bas se masque
@@ -125,7 +125,7 @@ export default function AppCombinee() {
       });
     return m;
   }, [recherche, trouves]);
-  // Retour de Flora (03/12) : un labo n'est éteint que si son segment n'a aucune opportunité (aucun résultat en recherche) ;
+  // Retour des Products (03/12) : un labo n'est éteint que si son segment n'a aucune opportunité (aucun résultat en recherche) ;
   // s'il en a, même toutes sous 75, il reste allumé, sans marqueur.
   const eteints = useMemo(
     () =>
@@ -202,7 +202,7 @@ export default function AppCombinee() {
     if (vol?.phase === 'montee') fermetureDemandee.current = true;
     setVol((v) => (v && v.phase === 'fenetre' ? { ...v, phase: 'retour' } : v));
   };
-  // Un clic sur un produit de l'étagère (retour de Flora, 03/12) : la fenêtre s'ouvre sur place, depuis la vue labo comme
+  // Un clic sur un produit de l'étagère (retour des Products, 03/12) : la fenêtre s'ouvre sur place, depuis la vue labo comme
   // depuis la vue d'ensemble, sans passer par le labo ; à la fermeture on retrouve la même vue.
   const choisirProduit = (id: string) => {
     if (!vol && CLASSEMENT.some((x) => x.id === id)) ouvrir(id);
@@ -246,7 +246,7 @@ export default function AppCombinee() {
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
   }, [lieu, suivi, ouvert, iLabo]);
-  // Recherche (Flora) : si elle ne trouve que dans un segment, on y entre ; sinon les pastilles disent où.
+  // Recherche (les Products) : si elle ne trouve que dans un segment, on y entre ; sinon les pastilles disent où.
   const changerQ = (s: string) => {
     setQ(s);
     const r = s.trim() ? cherche(s) : [];
@@ -264,10 +264,10 @@ export default function AppCombinee() {
   // l'étagère du bas est masquée et le menu « Les coulisses » occupe la gauche : la donnée suivie est centrée entre les deux.
   const marges: Marges = suivi
     ? { gauche: 330, droite: 0, haut: 110, bas: 30 }
-    : // Retour de Flora (03/12) : en vue labo, la salle prend tout l'écran, derrière l'interface.
+    : // Retour des Products (03/12) : en vue labo, la salle prend tout l'écran, derrière l'interface.
       estLaboPresent(lieu)
       ? { gauche: 0, droite: 0, haut: 0, bas: 0 }
-      : // Retour de Flora (03/12, capture annotée) : l'usine tient dans un cadre qui va de 24 % à 75 % de la largeur, sous la
+      : // Retour des Products (03/12, capture annotée) : l'usine tient dans un cadre qui va de 24 % à 75 % de la largeur, sous la
         // phrase d'accroche (170 px) et au-dessus du titre de l'étagère (322 px du bas). Haut et bas en pixels fixes : l'en-tête
         // et l'étagère ont une hauteur fixe.
         {

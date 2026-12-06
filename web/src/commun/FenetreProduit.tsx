@@ -19,7 +19,7 @@ import { Courbe } from './Courbe';
 import { IconeEtiquette, Pack } from './Pack';
 import { BoutonRetenir } from './selection';
 
-// La fenêtre d'un produit (maquette de Flora, FigJam du 30/11, « Vue produit ») : à gauche les preuves, au centre le
+// La fenêtre d'un produit (maquette des Products, FigJam du 30/11, « Vue produit ») : à gauche les preuves, au centre le
 // produit, son score et la recommandation, à droite l'action et la composition. Les flèches passent au produit voisin
 // dans la liste en cours (le classement filtré). Échap ou la croix ferment.
 export function FenetreProduit({

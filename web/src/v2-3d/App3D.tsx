@@ -28,7 +28,7 @@ import { LegendeEtiquettes } from '../commun/Legende';
 import { Etoile, useSelection } from '../commun/selection';
 import { PetiteCarte } from './PetiteCarte';
 
-// v2 3D (test du 01/12) : l'usine seule, nettoyée (Nicolas, 30/11 ; Flora, FigJam du 30/11).
+// v2 3D (test du 01/12) : l'usine seule, nettoyée (retour du test, 30/11 ; les Products, FigJam du 30/11).
 // - On arrive sur une vue fixe de toute l'usine ; on ne tourne pas autour. Les labos s'allument au survol, avec le nom
 //   du segment, et portent une pastille : le nombre de produits à développer en priorité.
 // - Un clic (ou le menu « Tous les labos ») plonge dans un labo ; on passe d'un labo à l'autre avec les flèches.
@@ -55,7 +55,7 @@ export default function App3D() {
 
   const trouves = useMemo(() => (q.trim() ? cherche(q) : []), [q]);
   const recherche = trouves.length > 0 || !!q.trim();
-  // La recherche (Flora) : une pastille par labo qui a des résultats ; les autres s'effacent.
+  // La recherche (les Products) : une pastille par labo qui a des résultats ; les autres s'effacent.
   const marqueurs = useMemo(() => {
     const m: Partial<Record<IdLaboPresent, number>> = {};
     if (recherche)
@@ -104,7 +104,7 @@ export default function App3D() {
       return () => clearTimeout(t);
     }
   }, []);
-  // Une recherche qui ne trouve que dans un segment y emmène directement (Flora) ; sinon les pastilles le disent.
+  // Une recherche qui ne trouve que dans un segment y emmène directement (les Products) ; sinon les pastilles le disent.
   const valider = () => {
     const segs = new Set(trouves.map((p) => p.labo));
     if (segs.size === 1) allerA([...segs][0]);

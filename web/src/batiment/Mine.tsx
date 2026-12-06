@@ -16,7 +16,7 @@ import type { Lieu } from './plan';
 // boîte Open Food Facts, journal plié pour la presse, pièce pour la Banque mondiale et la FAO). Au-dessus de chaque
 // veine, sa forme en grand, à l'encre : c'est elle qui apprend le code. Les rails sortent par le portail de gauche.
 
-// Retour de Flora (02/12) : la mine est monochrome, dans la couleur de base, et fonce au survol.
+// Retour des Products (02/12) : la mine est monochrome, dans la couleur de base, et fonce au survol.
 const ROCHE = MONO.base;
 const ROCHE_SOMBRE = MONO.fonce;
 const COLLINE = MONO.clair;

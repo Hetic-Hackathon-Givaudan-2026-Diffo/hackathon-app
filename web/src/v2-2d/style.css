@@ -1,4 +1,4 @@
-/* v2 2D : la mise en page du prototype TrendLab de Flora (cadre Figma 1280 × 800, mis à l'échelle de la fenêtre),
+/* v2 2D : la mise en page du prototype TrendLab des Products (cadre Figma 1280 × 800, mis à l'échelle de la fenêtre),
    avec les polices du projet (D13) à la place d'Inter (invariant de l'adr : pas de typographie par défaut des outils d'IA). */
 :root {
   --bg: #f5f5f5;

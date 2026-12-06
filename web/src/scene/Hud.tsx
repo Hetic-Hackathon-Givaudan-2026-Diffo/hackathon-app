@@ -17,7 +17,7 @@ import { useTic } from '../ui/Raisons';
 // Les pièces d'interface communes à la v2 3D et à la combinée : le choix du labo, la recherche, le récit de
 // « Play me » (le parcours d'un signal à travers les quatre étapes) et la légende des étapes.
 
-// ---------- Le choix du labo (retours de Flora : « filtre déroulant ; à la sélection, focus sur le segment ») ----------
+// ---------- Le choix du labo (retours des Products : « filtre déroulant ; à la sélection, focus sur le segment ») ----------
 export function ChoixLabo({
   lieu,
   onChoisir,

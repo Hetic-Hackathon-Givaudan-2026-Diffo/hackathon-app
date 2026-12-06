@@ -79,7 +79,7 @@ export function Enseigne({
   );
 }
 
-// Le cadre qui s'allume autour d'un labo survolé (retours de Flora : « highlight sur les labos au survol, avec le nom
+// Le cadre qui s'allume autour d'un labo survolé (retours des Products : « highlight sur les labos au survol, avec le nom
 // du segment ») : on voit ce qu'on peut cliquer avant de cliquer.
 function Cadre({ allume, couleur }: { allume: boolean; couleur: string }) {
   const ref = useRef<THREE.Group>(null);
@@ -127,7 +127,7 @@ function Cadre({ allume, couleur }: { allume: boolean; couleur: string }) {
 }
 
 // Un labo : un segment, ses trois postes, ses chimistes (pilotés par la chaîne). En vue d'ensemble, une pastille
-// au-dessus du toit compte ses opportunités fortes (retours de Flora : « style marker clustering ») ; pendant une
+// au-dessus du toit compte ses opportunités fortes (retours des Products : « style marker clustering ») ; pendant une
 // recherche, elle compte les produits trouvés, et les labos sans résultat s'effacent.
 export function LaboPresent({
   id,

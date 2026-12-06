@@ -5,7 +5,7 @@ import { courbe, moisDe } from '../donnees/opportunites';
 // L'intérêt pour le produit : 12 mois mesurés (trait plein), 6 mois prévus (pointillés) et la marge d'incertitude.
 // Repris du prototype TrendLab de l'équipe, en plus petit.
 // Données du pipeline (02/12) : la vraie courbe de la tendance (recherches Google, moyennes mensuelles), la prévision
-// d'Ayoub et sa zone à 80 % (bas, haut). Sans courbe du pipeline (données inventées), l'ancienne courbe calculée.
+// de la Data et sa zone à 80 % (bas, haut). Sans courbe du pipeline (données inventées), l'ancienne courbe calculée.
 // Une tendance du pipeline sans courbe (null) le dit, au lieu de montrer une courbe inventée.
 
 // « 2026-11 » décalé de k mois : « nov. » sans le point, comme moisDe.

@@ -9,7 +9,7 @@ import { PastilleEmbleme } from '../emblemes/ressources';
 import { Produit3D } from '../combinee/produits/Produit3D';
 
 // Une pièce de la maquette, vue en coupe : un sol épais et deux murs, comme une maison de poupée.
-// Retour de Flora (02/12) : les murs montent jusqu'au plancher de l'étage du dessus, sans jour entre les étages.
+// Retour des Products (02/12) : les murs montent jusqu'au plancher de l'étage du dessus, sans jour entre les étages.
 const L = 7.2,
   P = 5.6,
   HM = Y_ETAGE_LABO - 0.32 + 0.1;

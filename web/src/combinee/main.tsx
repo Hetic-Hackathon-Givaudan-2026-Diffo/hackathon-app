@@ -5,7 +5,7 @@ import '@fontsource/familjen-grotesk/600.css';
 import '@fontsource/familjen-grotesk/700.css';
 import '@fontsource/atkinson-hyperlegible-next/400.css';
 import '@fontsource/atkinson-hyperlegible-next/700.css';
-// Maquette de Flora du 03/12 (Figma) : Barlow Semi Condensed et Barlow Condensed pour les titres, Inter pour le texte (licence OFL).
+// Maquette des Products du 03/12 (Figma) : Barlow Semi Condensed et Barlow Condensed pour les titres, Inter pour le texte (licence OFL).
 import '@fontsource/barlow-semi-condensed/700.css';
 import '@fontsource/barlow-condensed/500.css';
 import '@fontsource/barlow-condensed/700.css';

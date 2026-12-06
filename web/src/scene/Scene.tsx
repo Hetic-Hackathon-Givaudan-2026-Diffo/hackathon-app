@@ -23,7 +23,7 @@ import {
 import { monde } from '../chaine/programmes';
 import { DECOR } from '../style/palette';
 
-// La scène 3D commune à la v2 3D et à la version combinée : l'usine à 7 labos, en vue fixe (retours de Flora :
+// La scène 3D commune à la v2 3D et à la version combinée : l'usine à 7 labos, en vue fixe (retours des Products :
 // « vue fixe en isométrie ») ; on ne tourne pas autour, on passe d'un lieu à l'autre par l'interface ou par un clic.
 // La caméra place le sujet au centre de la partie libre de l'écran (hors des volets).
 

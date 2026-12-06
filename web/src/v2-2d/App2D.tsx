@@ -14,8 +14,8 @@ import { IconeEtiquette, Pack } from '../commun/Pack';
 import { LegendeEtiquettes } from '../commun/Legende';
 import { Etoile, useSelection } from '../commun/selection';
 
-// v2 2D (test du 01/12) : le prototype TrendLab de Flora, la paillasse et ses tubes, repris sur les données communes.
-// Ce qui change (Nicolas, 30/11 ; Flora, FigJam du 30/11) : les 7 segments de Givaudan dans le filtre, les étiquettes
+// v2 2D (test du 01/12) : le prototype TrendLab des Products, la paillasse et ses tubes, repris sur les données communes.
+// Ce qui change (retour du test, 30/11 ; les Products, FigJam du 30/11) : les 7 segments de Givaudan dans le filtre, les étiquettes
 // « sur étagère » et « nouvel arôme », la recherche par produit ou par arôme, la fiche du produit en fenêtre avec la
 // recommandation en haut et les sources derrière le score, les polices du projet (D13), et une petite porte vers l'usine.
 
@@ -48,7 +48,7 @@ const teinte = (s: number) => {
 };
 
 function Alambic() {
-  // L'illustration de la distillerie, reprise telle quelle du prototype de Flora.
+  // L'illustration de la distillerie, reprise telle quelle du prototype des Products.
   return (
     <svg viewBox="0 0 560 610" aria-hidden="true">
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -685,7 +685,7 @@ export default function App2D() {
               </svg>
             </button>
           </div>
-          {/* La petite porte de Nicolas : l'usine en coulisses, pour qui veut voir comment le score se fabrique. */}
+          {/* La petite porte demandée au test : l'usine en coulisses, pour qui veut voir comment le score se fabrique. */}
           <a
             className="porte"
             href="../v2-3d/?play&depuis=2d"
